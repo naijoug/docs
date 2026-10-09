@@ -102,6 +102,7 @@ index: false
 - [解析链路测试优先级梯](parser-layer-test-ladder.md)
 - [薄 API 边界测试地图](thin-api-boundary-test-map.md)
 - [Agent Cron 下一块选择矩阵](agent-cron-next-slice-switchboard.md)
+- [Agent Cron 接力点过期衰减卡](agent-cron-stale-handoff-decay.md)
 - [Agent Preflight 脚本测试模板](agent-preflight-script-test-template.md)
 - [Agent Cron 门禁自测覆盖矩阵](agent-cron-gate-selftest-coverage-matrix.md)
 - [Skill Metadata Gate Before Linker](skill-metadata-gate-before-linker.md)
