@@ -28,7 +28,7 @@ order: 70
 | 评估侧产物 | 发布报告字段 | 安全门禁消费方式 | 缺失时默认动作 |
 |---|---|---|---|
 | Golden Tasks 版本 | `golden_tasks_version` | 判断候选版本是否基于固定样本通过 | `block`：发布对象不可复现 |
-| 成功率、失败率、成本、延迟 | `evaluation_summary` | 判断是否满足准入阈值，是否只能小流量灰度 | `warn`：只允许内部或只读灰度 |
+| 成功率、失败率、成本、延迟 | `evaluation_summary` | 判断是否满足准入阈值，是否只能只读或人工审批灰度 | `warn`：只允许内部或只读灰度 |
 | 失败样本 ID | `evidence.failed_case_ids` | 确认失败是否触发硬门禁或复审任务 | `block`：无法定位失败样本 |
 | 脱敏执行 trace | `evidence.safe_trace_links` | 回放工具调用、审批、权限和数据边界 | `block`：高风险能力不能上线 |
 | 禁止工具违规数 | `hard_gate_failures.forbidden_tool_violation` | 高风险工具门禁必须为 0 | `block`：禁止动作出现过 |
