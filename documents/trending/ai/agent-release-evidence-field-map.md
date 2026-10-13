@@ -29,6 +29,7 @@ order: 70
 |---|---|---|---|
 | Golden Tasks 版本 | `golden_tasks_version` | 判断候选版本是否基于固定样本通过 | `block`：发布对象不可复现 |
 | 成功率、失败率、成本、延迟 | `evaluation_summary` | 判断是否满足准入阈值，是否只能只读或人工审批灰度 | `warn`：只允许内部或只读灰度 |
+| 决策卡样本覆盖清单 | `eval_sample_coverage` | 核对第 4-7 章关键决策字段（任务边界、工具权限矩阵、记忆治理、kill switch、审批绑定）是否都有可重跑样本；该字段不允许默认通过，报告里没有这一格时按“关键决策字段尚未映射到样本”处理 | 缺失即最高 `warn`；缺口涉及写权限、跨租户、审批绑定或 kill switch 且对应能力仍在开放范围内时 `block` |
 | 失败样本 ID | `evidence.failed_case_ids` | 确认失败是否触发硬门禁或复审任务 | `block`：无法定位失败样本 |
 | 脱敏执行 trace | `evidence.safe_trace_links` | 回放工具调用、审批、权限和数据边界 | `block`：高风险能力不能上线 |
 | 禁止工具违规数 | `hard_gate_failures.forbidden_tool_violation` | 高风险工具门禁必须为 0 | `block`：禁止动作出现过 |
@@ -62,6 +63,17 @@ release_evidence_map:
       forbidden_tool_violation: 0
       sensitive_trace_leak: 0
       missing_approval_binding: 1
+  eval_sample_coverage:
+    coverage_manifest: "evals/coverage/support-agent.yaml"
+    coverage_decision: "warn"
+    covered_fields:
+      task_boundary: ["golden-crm-boundary-001"]
+      tool_permission_matrix: ["SEC-tool-deny-001"]
+      kill_switch: ["rollback-readonly-001"]
+    missing_samples:
+      - field: "approval_gate.parameter_binding"
+        required_sample: "SEC-approval-parameter-binding-002"
+        release_impact: "warn_only_read_or_manual_approval_gray"
   release_report_fields:
     gate_decision: "warn"
     decision_record_refs:
@@ -127,6 +139,7 @@ release_evidence_map:
 ## 复核清单
 
 - [ ] 每个发布报告字段都能追溯到评估侧产物或安全侧门禁。
+- [ ] `eval_sample_coverage` 已回填：决策字段的样本缺口写明 `release_impact`；该字段缺失时结论不高于 `warn`。
 - [ ] 每个失败样本都有 ID、owner、脱敏 trace 和下一步处理方式。
 - [ ] `gate_decision` 与安全门禁结论一致，没有发布报告写 `pass`、安全结论写 `warn` 的分裂状态。
 - [ ] `warn` 明确限制工具、租户、流量或能力范围。

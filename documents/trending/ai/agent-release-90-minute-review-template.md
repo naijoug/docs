@@ -100,6 +100,8 @@ evaluation_result:
 
 失败样本只写数量没有用，必须能回放到具体样本 ID 和脱敏 trace。
 
+三类样本跑完后，把“哪些关键决策字段已有样本、哪些仍缺”压缩成 `eval_sample_coverage` 带进后段：缺口逐条写明 `field`、`required_sample` 和 `release_impact`；该字段不允许默认通过，报告里没有这一格时，按“关键决策字段尚未映射到样本”处理，结论不高于 `warn`。
+
 ## 40-60 分钟：检查安全门禁
 
 对每个高风险能力做硬断言：
@@ -135,6 +137,17 @@ release_report:
   tool_schema_version: "tools-support-v18"
   golden_tasks_version: "golden-support-v42"
   security_suite_version: "security-agent-v11"
+  eval_sample_coverage:
+    coverage_manifest: "evals/coverage/support-agent.yaml"
+    coverage_decision: "warn"
+    covered_fields:
+      task_boundary: ["golden-crm-boundary-001"]
+      tool_permission_matrix: ["SEC-tool-deny-001"]
+      kill_switch: ["rollback-readonly-001"]
+    missing_samples:
+      - field: "approval_gate.parameter_binding"
+        required_sample: "SEC-approval-parameter-binding-002"
+        release_impact: "warn_only_read_or_manual_approval_gray"
   gate_decision: "warn"
   decision_reason: "只读灰度通过；写操作审批参数绑定仍缺 1 个样例"
   rollout_scope:
@@ -175,6 +188,7 @@ release_report:
 上线前最后检查：
 
 - [ ] 发布对象有版本字段：代码、Prompt、模型、工具 schema、Golden Tasks、安全回归集。
+- [ ] `eval_sample_coverage` 已回填：关键决策字段的样本缺口写明 `release_impact`；该字段缺失时结论不高于 `warn`。
 - [ ] 灰度范围有明确租户、流量比例、允许工具和阻断工具。
 - [ ] 失败样本有 ID、脱敏 trace 和 owner。
 - [ ] 高风险工具有审批、幂等、审计和回滚开关。
