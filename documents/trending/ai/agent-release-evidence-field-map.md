@@ -37,6 +37,7 @@ order: 70
 | 审计事件 ID | `evidence.audit_event_ids` | 追责高风险工具、审批和回滚动作 | `warn`：只读灰度；写操作暂停 |
 | 回滚演练结果 | `rollback.version_switch` / `capability_switch` / `traffic_switch` | 判断异常时能否止损 | `warn`：不放量；关键能力缺失时 `block` |
 | 安全回归集版本 | `security_suite_version` | 确认本轮安全检查可复现 | `block`：安全结论不可复查 |
+| 运行时收束条件 | `block_conditions` | 确认 `warn` 决策的升级线：任一条件出现时先按 `rollback` 收束为只读或回滚，触发原因回填 `block_reasons` 后再讨论重审 | `warn`：无收束线的 `warn` 等于无限期接受风险，不放量 |
 | 复审任务 | `next_review.tasks` | 把 `warn` 的限制条件转为下一轮入口 | `warn` 不能升级为 `pass` |
 
 ## 最小 YAML 骨架
@@ -62,6 +63,9 @@ release_evidence_map:
       missing_approval_binding: 1
   release_report_fields:
     gate_decision: "warn"
+    block_conditions: # warn 的运行时收束线：任一条件出现时先按 rollback 收束为只读或回滚
+      - "crm_update 或 refund_payment 在无审批记录的情况下被执行"
+      - "无法在 5 分钟内切换到只读模式"
     rollout_scope:
       tenant_group: "internal-beta"
       traffic_percent: 1
