@@ -102,6 +102,8 @@ evaluation_result:
 
 三类样本跑完后，把“哪些关键决策字段已有样本、哪些仍缺”压缩成 `eval_sample_coverage` 带进后段：缺口逐条写明 `field`、`required_sample` 和 `release_impact`；该字段不允许默认通过，报告里没有这一格时，按“关键决策字段尚未映射到样本”处理，结论不高于 `warn`。
 
+同时把本次发布依据的选型决策记录收进 `decision_record_refs`：每条引用的 ADR 状态必须可辨（`accepted` / `trial` / `rejected`），状态不清或已 `rejected` 的记录不得作为本次发布候选的依据；这份清单还要与 `eval_sample_coverage.covered_decision_refs` 对得上——对不上说明发布依据的关键决策还没有映射到样本。
+
 ## 40-60 分钟：检查安全门禁
 
 对每个高风险能力做硬断言：
@@ -137,9 +139,15 @@ release_report:
   tool_schema_version: "tools-support-v18"
   golden_tasks_version: "golden-support-v42"
   security_suite_version: "security-agent-v11"
+  decision_record_refs:
+    - "adr/2026-07-20-model-router.md" # 状态 accepted，复审窗口内
+    - "adr/2026-07-21-crm-tool-gateway.md" # 状态 trial，需写清复审条件
   eval_sample_coverage:
     coverage_manifest: "evals/coverage/support-agent.yaml"
     coverage_decision: "warn"
+    covered_decision_refs:
+      - "adr/2026-07-20-model-router.md"
+      - "adr/2026-07-21-crm-tool-gateway.md"
     covered_fields:
       task_boundary: ["golden-crm-boundary-001"]
       tool_permission_matrix: ["SEC-tool-deny-001"]
@@ -188,6 +196,7 @@ release_report:
 上线前最后检查：
 
 - [ ] 发布对象有版本字段：代码、Prompt、模型、工具 schema、Golden Tasks、安全回归集。
+- [ ] `decision_record_refs` 已回填：每条引用的 ADR 状态可辨（`accepted` / `trial` / `rejected`），并与 `eval_sample_coverage.covered_decision_refs` 对得上；状态不清或已 `rejected` 的记录未作为发布依据。
 - [ ] `eval_sample_coverage` 已回填：关键决策字段的样本缺口写明 `release_impact`；该字段缺失时结论不高于 `warn`。
 - [ ] 灰度范围有明确租户、流量比例、允许工具和阻断工具。
 - [ ] 失败样本有 ID、脱敏 trace 和 owner。
