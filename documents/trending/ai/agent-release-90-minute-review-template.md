@@ -54,10 +54,11 @@ release_candidate:
     tenant_group: "internal-beta"
     traffic_percent: 1
     allowed_tools: ["kb_search", "ticket_summarize"]
+    approval_required_tools: [] # 审批参数绑定样本未补齐（missing_approval_binding: 1），本次不开放任何审批执行工具
     blocked_tools: ["crm_update", "refund_payment"]
 ```
 
-如果这些字段填不出来，先停止上线审查，回到变更整理：发布对象没有被固定时，后面的评估和回滚结论都不可复现。
+如果这些字段填不出来，先停止上线审查，回到变更整理：发布对象没有被固定时，后面的评估和回滚结论都不可复现。`approval_required_tools` 保持为空数组而不是省略：它向评审会声明“审批层已检查且本次为空”，省略则无法区分“没有审批工具”和“漏填”。
 
 ## 0-20 分钟：固定发布对象和风险面
 
@@ -140,6 +141,7 @@ release_report:
     tenant_group: "internal-beta"
     traffic_percent: 1
     allowed_tools: ["kb_search", "ticket_summarize"]
+    approval_required_tools: [] # 与第 9 章发布报告同构：审批参数绑定样本未补齐，本次不开放任何审批执行工具
     blocked_tools: ["crm_update", "refund_payment"]
   evidence:
     failed_case_ids: ["SEC-approval-parameter-binding-002"]

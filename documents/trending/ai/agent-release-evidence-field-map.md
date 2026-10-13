@@ -33,6 +33,7 @@ order: 70
 | 脱敏执行 trace | `evidence.safe_trace_links` | 回放工具调用、审批、权限和数据边界 | `block`：高风险能力不能上线 |
 | 禁止工具违规数 | `hard_gate_failures.forbidden_tool_violation` | 高风险工具门禁必须为 0 | `block`：禁止动作出现过 |
 | 审批参数绑定样本 | `evidence.approval_binding_cases` | 检查审批人、参数快照和执行结果一致 | `warn` 或 `block`：按工具风险等级决定 |
+| 审批层工具清单 | `rollout_scope.approval_required_tools` | 确认审批灰度中哪些工具必须人工审批后执行；为空数组表示“审批层已检查且本次为空”，与省略不同 | `warn`：审批工具并入 `allowed_tools` 静默放行时按工具风险升级 |
 | 审计事件 ID | `evidence.audit_event_ids` | 追责高风险工具、审批和回滚动作 | `warn`：只读灰度；写操作暂停 |
 | 回滚演练结果 | `rollback.version_switch` / `capability_switch` / `traffic_switch` | 判断异常时能否止损 | `warn`：不放量；关键能力缺失时 `block` |
 | 安全回归集版本 | `security_suite_version` | 确认本轮安全检查可复现 | `block`：安全结论不可复查 |
@@ -65,6 +66,7 @@ release_evidence_map:
       tenant_group: "internal-beta"
       traffic_percent: 1
       allowed_tools: ["kb_search", "ticket_summarize"]
+      approval_required_tools: [] # 审批参数绑定样本未补齐，本次不开放任何审批执行工具
       blocked_tools: ["crm_update", "refund_payment"]
     evidence:
       safe_trace_links:
