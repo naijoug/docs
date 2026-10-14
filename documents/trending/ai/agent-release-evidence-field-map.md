@@ -66,6 +66,9 @@ release_evidence_map:
   eval_sample_coverage:
     coverage_manifest: "evals/coverage/support-agent.yaml"
     coverage_decision: "warn"
+    covered_decision_refs: # 与 decision_record_refs 配对：对不上说明发布依据的决策还没有映射到样本
+      - "adr/2026-07-20-model-router.md"
+      - "adr/2026-07-21-crm-tool-gateway.md"
     covered_fields:
       task_boundary: ["golden-crm-boundary-001"]
       tool_permission_matrix: ["SEC-tool-deny-001"]
@@ -77,8 +80,8 @@ release_evidence_map:
   release_report_fields:
     gate_decision: "warn"
     decision_record_refs:
-      - "adr/2026-07-10-model-selection.md" # 状态 accepted，复审窗口内
-      - "adr/2026-07-12-tool-gateway.md" # 状态 accepted，复审窗口内
+      - "adr/2026-07-20-model-router.md" # 状态 accepted，复审窗口内
+      - "adr/2026-07-21-crm-tool-gateway.md" # 状态 trial，需写清复审条件
     block_conditions: # warn 的运行时收束线：任一条件出现时先按 rollback 收束为只读或回滚
       - "crm_update 或 refund_payment 在无审批记录的情况下被执行"
       - "无法在 5 分钟内切换到只读模式"
@@ -96,6 +99,11 @@ release_evidence_map:
       version_switch: "prompt:model:tools -> previous_stable"
       capability_switch: "disable_write_tools"
       traffic_switch: "internal-beta -> 0%"
+    next_review: # 与映射表“复审任务”行对应：warn 的限制条件转为下一轮入口
+      required_before_write_gray: true
+      tasks:
+        - "补齐写操作审批参数绑定样例并重跑安全回归集"
+        - "演练 crm_update 熔断后人工接管路径"
   safety_gate:
     decision: "warn"
     reason: "只读灰度通过；写操作审批参数绑定仍缺 1 个样例"

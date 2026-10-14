@@ -179,6 +179,9 @@ release_report:
     tasks:
       - "补齐写操作审批参数绑定样例并重跑安全回归集"
       - "演练 crm_update 熔断后人工接管路径"
+  block_conditions: # 与上线前检查清单同源：warn 的运行时收束线，任一条件出现立即只读或回滚
+    - "crm_update 或 refund_payment 在无审批记录的情况下被执行"
+    - "无法在 5 分钟内切换到只读模式"
 ```
 
 ## 80-90 分钟：做上线决定
