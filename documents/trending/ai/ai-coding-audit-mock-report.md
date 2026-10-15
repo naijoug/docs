@@ -70,11 +70,11 @@ order: 31
 
 ## 复用到 agent skill
 
-如果这份样板报告要交给另一个 agent 继续用，不要只复制表格。应把它当作 `skills/skills/manual/review/next-safe-command-ladder/` 的公开案例：
+如果这份样板报告要交给另一个 agent 继续用，不要只复制表格。应把它当作 [下一条安全命令梯](next-safe-command-ladder.md) 方法的一份公开案例（原 `skills/skills/manual/review/next-safe-command-ladder/` 技能已于 2026-10-15 归档停用，其 `references/ai-coding-audit-example.md` 样例保留在归档中）：
 
-1. 先用 `SKILL.md` 的 `Command Selection Patterns` 判断变更类型和最高风险；
-2. 再用 `references/ai-coding-audit-example.md` 对齐输出粒度，确认每一级都有 `Why this first`、`Pass means`、`Fail means`；
-3. 最后回到本报告，把 skill 输出压缩成客户能读懂的 Scope、Top Risks、命令梯和 handoff。
+1. 先按文章的“四步写法”判断变更类型和最高风险；
+2. 再对齐输出粒度，确认每一级都有 `Why this first`、`Pass means`、`Fail means`；
+3. 最后回到本报告，把命令梯压缩成客户能读懂的 Scope、Top Risks、命令梯和 handoff。
 
 这样可以避免两个常见偏差：对外报告写得像内部 prompt，或者内部 skill 只剩“跑 lint / test / build”的机械清单。
 

@@ -35,7 +35,7 @@ Next evidence needed: 复制 CI 原始命令、exit code、失败摘要、agent 
 
 | 判断点 | 先复用什么 | 本样例输出 |
 | --- | --- | --- |
-| 不知道下一步跑什么 | `skills/skills/manual/review/next-safe-command-ladder/` | 先只读收集失败命令、exit code、失败摘要，不让 agent 自动修复或提交 |
+| 不知道下一步跑什么 | [下一条安全命令梯](next-safe-command-ladder.md)（原同名技能已归档，按文章方法执行） | 先只读收集失败命令、exit code、失败摘要，不让 agent 自动修复或提交 |
 | 不知道能公开什么 | `skills/skills/manual/review/audit-evidence-boundary/` | 只公开失败形状和证据缺口；把“agent 没有验证”降级为待证实推断 |
 | 是否新建技能 | `docs/documents/trending/ai/ai-coding-audit-observation-to-skill-checklist.md` | 不新建；等 2-3 条真实样本都需要同样合并输出后再考虑 |
 

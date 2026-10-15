@@ -73,7 +73,7 @@ Output:
 
 | 观察到的重复问题 | 优先复用的技能 | 复用方式 |
 | --- | --- | --- |
-| 报告里写了“建议测试”，但没有说明下一条最小安全命令 | `skills/skills/manual/review/next-safe-command-ladder/` | 从观察记录里的 `Command status`、`Workspace status`、`Risk summary`、`Change scope` 改写出 `Change type`、`Main risk` 和 2-3 步命令梯 |
+| 报告里写了“建议测试”，但没有说明下一条最小安全命令 | [下一条安全命令梯](next-safe-command-ladder.md)（原同名技能已于 2026-10-15 归档停用，直接按文章方法处理） | 从观察记录里的 `Command status`、`Workspace status`、`Risk summary`、`Change scope` 改写出 `Change type`、`Main risk` 和 2-3 步命令梯 |
 | 想把私有审查写成公开样例，但证据、授权和脱敏边界不清 | `skills/skills/manual/review/audit-evidence-boundary/` | 先把每条 claim 分成 `Fact / Inference / Unverified / Private / Stop`，再决定是否只发布方法样板 |
 | 同时缺命令梯和发布边界 | 先用 `next-safe-command-ladder`，再用 `audit-evidence-boundary` | 先证明“下一步怎么验证”，再判断“哪些内容能公开说” |
 
