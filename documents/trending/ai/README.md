@@ -49,6 +49,7 @@ index: false
 - [Unknown Dirty 时先切到安全资产](unknown-dirty-pivot-to-safe-asset.md)
 - [Format Churn 先隔离再审内容](format-churn-before-content-review.md)
 - [结构压缩不丢操作细节](structure-compression-keeps-operational-detail.md)
+- [术语漂移审计：同一概念多名并存的排查与收口](terminology-drift-audit.md)
 - [交付物打包不污染输出目录](delivery-package-output-cleanliness.md)
 - [测试契约先数据化再扩分支](test-contract-decision-table.md)
 - [Agent 任务先写权限与证据卡](agent-task-permission-evidence-card.md)
