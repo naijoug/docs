@@ -54,6 +54,7 @@ index: false
 - [跨仓库引用审计：归档重构后的悬空引用排查与门禁化](cross-repo-skill-reference-audit.md)
 - [编辑后锚点断言：用一行 Python 验证改动是否真的落盘](post-edit-anchor-assertions.md)
 - [Agent 并发写警告处置卡：从警告到三态判定](concurrent-write-warning-adjudication.md)
+- [Agent harness 选型卡：先选容器再选模型](agent-harness-selection-over-model.md)
 - [交付物打包不污染输出目录](delivery-package-output-cleanliness.md)
 - [测试契约先数据化再扩分支](test-contract-decision-table.md)
 - [Agent 任务先写权限与证据卡](agent-task-permission-evidence-card.md)
