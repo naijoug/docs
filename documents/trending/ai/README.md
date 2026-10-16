@@ -149,6 +149,18 @@ index: false
 
 如果要把这轮实验写进书稿，优先参考 `books/tech-cards-handbook/chapters/ai-agent/thirty-minute-route-before-productizing.md`、`books/tech-cards-handbook/chapters/ai-agent/first-report-before-consulting.md`、`books/tech-cards-handbook/chapters/ai-agent/public-case-separates-facts-inferences-unverified.md` 和 `books/tech-cards-handbook/chapters/ai-agent/publish-feedback-needs-evidence-shape.md`：先抽象原则和反馈证据形状，再决定是否公开案例。
 
+## pre-release audit path
+
+上面的 AI document change preflight 面向单次小改动。书稿章节、系列文章或服务样板在正式发布前，按下面顺序做一轮可复核审计；每一步都对应一篇已实战验证的方法文：
+
+1. **术语漂移**：用 [术语漂移审计](terminology-drift-audit.md) 找出同一概念多名并存的点位——先建分布图，再做桥接或改名决策，禁止无分布图的全局替换。
+2. **格式与渲染**：用 [发布前终检](pre-release-final-check.md) 的六项格式扫描查表格列差、孤立竖线、绝对路径与断链；扫描命令必须先在自家文档实测再交付。
+3. **引用真实性**：用 [跨仓库引用审计](cross-repo-skill-reference-audit.md) 对每条跨仓库引用做 target 存在/移动/归档三态判定，按 manifest 状态修复，修完把引用检查门禁化。
+4. **改动落盘证明**：每一轮修改后用 [编辑后锚点断言](post-edit-anchor-assertions.md) 验证新句存在、旧句清零、既有锚点未破坏；断言 FAIL 时先审断言本身，再审内容。
+5. **审计中的并发写**：审计进行中收到 [Agent 并发写警告](concurrent-write-warning-adjudication.md) 时，按 clean / mixed / clobbered 三态用 diff 取证处置，不要凭警告本身回滚。
+
+这条路径的交付标准是"每个维度的结论都附带可重复执行的命令或断言"，而不是"又完整通读了一遍"。审计产出的方法如果重复出现，按 [AI 程序员资产飞轮](ai-programmer-asset-flywheel.md) 判断是否沉淀为书稿卡片或技能。
+
 ## long dirty diff review path
 
 遇到大规模既有 dirty diff 时，不要把它当成一次普通“审校”。先按下面顺序做只读分诊，再决定是否接管：
