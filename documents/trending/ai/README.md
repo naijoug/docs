@@ -56,6 +56,7 @@ index: false
 - [Agent 并发写警告处置卡：从警告到三态判定](concurrent-write-warning-adjudication.md)
 - [Agent harness 选型卡：先选容器再选模型](agent-harness-selection-over-model.md)
 - [脚本半与人工半：把人工阻塞拆成可机器推进的一半](script-half-human-half-task-split.md)
+- [长跑 Agent 的两个防抖守卫：未推送备份债与瞬时失败误判](long-running-agent-debounce-guards.md)
 - [交付物打包不污染输出目录](delivery-package-output-cleanliness.md)
 - [测试契约先数据化再扩分支](test-contract-decision-table.md)
 - [Agent 任务先写权限与证据卡](agent-task-permission-evidence-card.md)
