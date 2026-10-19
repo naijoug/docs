@@ -22,8 +22,15 @@ order: 118
 ### 守卫设计：年龄判据 + 仓库分流
 
 ```bash
-if upstream="$(git rev-parse --abbrev-ref '@{upstream}' 2>/dev/null)" && [ -n "$upstream" ]; then
-  oldest="$(git rev-list --reverse '@{upstream}..HEAD' | head -n 1)"
+upstream="$(git rev-parse --abbrev-ref '@{upstream}' 2>/dev/null || true)"
+if [ -z "$upstream" ]; then
+  branch="$(git branch --show-current)"
+  # 回退本地已知的 origin/<branch>（不 fetch）
+  git rev-parse -q --verify "refs/remotes/origin/$branch" >/dev/null 2>&1 \
+    && upstream="origin/$branch"
+fi
+if [ -n "$upstream" ]; then
+  oldest="$(git rev-list --reverse "$upstream..HEAD" | head -n 1)"
   if [ -n "$oldest" ]; then
     age_days=$(( ($(date +%s) - $(git log -1 --format=%ct "$oldest")) / 86400 ))
     [ "$age_days" -ge 2 ] && { echo "unpushed backup debt: ${age_days}d" >&2; exit 1; }
@@ -37,10 +44,18 @@ fi
 | --- | --- |
 | 判据是**最老未推送 commit 的年龄**（≥2 天），不是数量 | ahead 1-2 是正常节奏，跨天积压才是债；按数量设阈值必然误报 |
 | 私有备份仓自动 push 清债，公开仓只 surface 数量 | 公开仓 push 触发部署或公开历史，是对外动作，留给 owner 决定 |
-| 无 upstream 时跳过而不是失败 | 沙箱、镜像环境没有 upstream；报错会破坏守卫可移植性 |
-| 守卫自身要有回归测试 | 临时 bare remote 模拟三态：3 天老 commit 必失败、push 后放行、新鲜 commit 放行 |
+| 无 @{upstream} 时回退 `origin/<branch>`，两者都无才跳过 | 只认 @{upstream} 会漏掉配置残缺的仓库（见下文"守卫自己的盲区"）；沙箱与无远端环境仍跳过而非失败 |
+| 守卫自身要有回归测试 | 临时 bare remote 模拟四态：3 天老 commit 必失败、push 后放行、新鲜 commit 放行、unset-upstream 但 `origin/<branch>` 存在仍要报告 |
 
 落地位置在周期检查脚本里（`summaries/scripts/check.sh`），不是偶尔跑的一次性脚本——**不进周期检查的守卫等于不存在**。
+
+### 守卫自己的盲区
+
+第一版守卫上线 14 小时后就复现了它要抓的盲区类型：全 workspace 最大的一笔备份债——books 仓库 175 个未推送 commit、积压 28 天——对通告完全不可见。原因不是年龄判据错了，而是 upstream 解析只认 `@{upstream}`：该仓库的 `branch.main.merge` 从未设置，`git rev-parse '@{upstream}'` 失败，守卫按"无 upstream 即跳过"的设计静默放行——而 `origin/main` 一直存在于本地远端跟踪 ref 里。
+
+修复是给解析加回退层：`@{upstream}` 失败后先查 `refs/remotes/origin/<branch>`（本地已知，不 fetch），两者都没有才跳过。回退生效当晚，另三笔同样隐身的债浮出水面：interview 1 条 137 天、math 1 条 151 天、pub_kit 16 条 59 天。
+
+教训和事件二惊人地同构：**每堵一种盲区，就有人问下一种在哪。** 守卫本身也是代码，也会犯"一次观测就行动"——把"`@{upstream}` 查不到"当成"没有远端"。守卫要按"它自己也可能有盲区"来设计：回退层配对应回归用例（unset-upstream 但 `origin/<branch>` 存在时必须报告），而不是上线即宣告盲区清零。
 
 ## 事件二：一次 525 就判死的外链巡检
 
@@ -99,7 +114,8 @@ HEAD/GET 双探后仍 5xx -> 再 GET 一次:
 - **公开仓自动 push 清债。** push 触发部署或公开历史，属对外动作；守卫只 gate 自己有权修复的仓库，其余 surface。
 - **把"非 soft"一律当稳态。** 5xx 和连接错误都可能是瞬时的；只有 404/410 这类资源语义状态码才是一次判死的可靠证据。
 - **防抖加在观测层。** 给所有请求加重试会拖慢巡检；只给绑定动作的分类加二次取证，收益密度最高。
-- **守卫没有回归测试。** 两个守卫都配了三态用例与 mock fetch 离线回归；不可回归的守卫在下一次重构里静默失效。
+- **守卫没有回归测试。** 备份债守卫配了四态回归（含 upstream 回退用例），误判 dead 守卫配了 mock fetch 离线回归；不可回归的守卫在下一次重构里静默失效。
+- **守卫上线即当盲区清零。** 第一版备份债守卫自己就漏了全 workspace 最大的一笔债；守卫也是代码，会复现它要抓的盲区类型——回退层、对应回归用例和"还有下一层盲区"的预期都要写进设计。
 
 ## Reference
 
