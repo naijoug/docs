@@ -129,3 +129,4 @@ HEAD/GET 双探后仍 5xx -> 再 GET 一次:
 - [脚本半与人工半：把人工阻塞拆成可机器推进的一半](script-half-human-half-task-split.md)——外链巡检正是"脚本半"的极致形态：四态分类 + 失败取证 + 去抖动，把人工压缩到只看可疑项。
 - [Agent Cron 规划-执行-验证闭环](agent-cron-planning-execution-verification-loop.md)——两个守卫都收口在"命令可复跑、结论可交付"的闭环里，本文是其在耐久性维度的展开。
 - [Agent Cron 工作日志资产提取器](agent-cron-worklog-asset-extractor.md)——本文本身即是从两轮 notebook 复盘中提取资产的一次执行。
+- 两张可携带的卡片形态：`books/tech-cards-handbook/chapters/ai-agent/unpushed-commits-are-backup-debt.md`（备份债四层守卫）与 `books/tech-cards-handbook/chapters/ai-agent/transient-failure-needs-debounce-before-dead.md`（动作型分类二次取证）——本文是两事件的合并复盘，卡片是单事件快查版；这里是跨仓库路径文本，不属于本文档站的链接校验范围。
