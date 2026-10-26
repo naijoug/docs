@@ -77,3 +77,12 @@ For an agent-authored PR, retain: starting status, owned paths, avoided dirty pa
 - **Continue**: scope and evidence support the next action, or the requested work is complete.
 - **Narrow**: identify the specific remaining scope/evidence gap and continue safe independent work.
 - **Stop**: pause the action that requires unavailable authorization, unknown dirty ownership, or an unsupported conclusion. This does not block unrelated authorized work.
+
+## Documentation and code discrepancies
+
+- When repository documentation conflicts with the existing code, follow the conventions in the code. Explicit changes requested by the user take precedence.
+- In the final response, report every documentation/code discrepancy found during the task individually, including the documentation location, corresponding code location, specific difference, and how it was handled. Report only verified differences; do not claim unchecked areas are consistent.
+
+## External account operations
+
+- Before external account operations, read and follow `/Users/guojian/Workspace/naijoug/AGENTS.md`. Preserve and follow this reference in worktrees and temporary checkouts created from this project.
