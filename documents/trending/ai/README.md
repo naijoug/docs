@@ -113,6 +113,7 @@ index: false
 - [Agent Cron 接力点过期衰减卡](agent-cron-stale-handoff-decay.md)
 - [Agent Preflight 脚本测试模板](agent-preflight-script-test-template.md)
 - [Agent Cron 门禁自测覆盖矩阵](agent-cron-gate-selftest-coverage-matrix.md)
+- [长文引文流水验证法](long-form-quotation-verification-pipeline.md)
 - [Skill Metadata Gate Before Linker](skill-metadata-gate-before-linker.md)
 - [历史快照标签先于当前配置反查](historical-snapshot-labels-before-current-lookup.md)
 - [Draft Manifest 先于 Release Gate](draft-manifest-before-release-gate.md)
