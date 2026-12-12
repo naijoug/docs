@@ -10,6 +10,7 @@ index: false
 
 ## catalog
 
+- [系统设计练习 · 让代码分享链接准时失效](service/share-snippet.md)
 - [服务器](server/README.md)
 - [数据库](database/README.md)
 - [服务框架](service/README.md)

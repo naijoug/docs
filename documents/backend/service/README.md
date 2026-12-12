@@ -8,6 +8,10 @@ index: false
 
 <!-- more -->
 
+## 设计练习
+
+- [让代码分享链接准时失效](share-snippet.md) · 先算容量，再决定缓存放在哪里。
+
 ## reference
 
 - [Supabase](https://supabase.com) 👉🏻 [🐙](https://github.com/supabase/supabase)

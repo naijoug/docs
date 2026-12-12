@@ -15,6 +15,10 @@ actions:
     link: ./guide.html
     type: primary
 
+  - text: 练习二分查找
+    icon: code
+    link: ./programmer/core/algorithm/0x02.search.html
+
   - text: 个人博客
     icon: blog
     link: https://naijoug.github.io/blog

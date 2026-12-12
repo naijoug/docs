@@ -14,6 +14,7 @@ index: false
 | --- | --- | --- |
 | [计算机基础](core/README.md) | [网络分层与协议](core/0x05.network.md) | [网络知识](../programmer/network/README.md) |
 | 后端 | [索引与缓存](core/0x06.database.md) | [Redis 命令](../backend/database/redis.md) |
+| 系统设计 | [代码分享服务的容量与过期](../backend/service/share-snippet.md) | [架构设计问答](core/0x12.architecture.md) |
 | [iOS](ios/README.md) | [Runtime 与消息发送](ios/0x06.runtime.md) | [从 SEL 到 IMP](../frontend/client/ios/advanced/runtime/0x04.message.md) |
 | [Flutter](flutter/README.md) | [热重载与编译方式](flutter/0x03.hot-reload.md) | [Flutter 学习资源](../frontend/client/flutter/README.md) |
 | Web | [React 组件与表单](web/0x03.react.md) | [React 笔记](../frontend/web/react/README.md) |
