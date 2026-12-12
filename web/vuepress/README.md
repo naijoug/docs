@@ -27,6 +27,8 @@ npx -y pnpm@8.15.9 run docs:clean-dev
 
 - 依赖版本以 [package.json](package.json) 和 [pnpm-lock.yaml](pnpm-lock.yaml) 为准。
 - 语言和站点 base 在 [.vuepress/config.ts](.vuepress/config.ts)：当前是 `zh-CN` 和 `/docs/`。
+- 开发服务器以 `documents/` 为根。Vue 和 `vuepress/client-app` 从渲染器的依赖目录解析。验证预览时打开页面并点击链接，确认客户端入口加载成功。
+- 站点路径只在 base 声明一次。主题的 hostname 使用 `https://naijoug.github.io`，检查生成的 `robots.txt`、站点地图与页面的 `og:url` 时应只出现一层 `/docs/`。
 - [.vuepress/theme/theme.ts](.vuepress/theme/theme.ts) 配置 hostname、`docsDir: "documents"`、FontAwesome 图标和 Giscus；Markdown 扩展位于 `markdown` 配置中。
 - 代码 tabs、details、include 等内容写法见 [贡献指南](../../CONTRIBUTING.md)。新增依赖某插件的语法前检查实际配置；例如 Mermaid 当前未启用。
 
@@ -52,5 +54,7 @@ Builder.page("Page Title", "page/")
 ## Verification and maintenance
 
 修改导航、排序、主题或特殊渲染语法后运行 `docs:build`，再用 `docs:dev` 检查受影响页面。普通 README 文案改动按根目录 AGENTS.md 的 Markdown 检查即可。只有出现缓存陈旧问题时才用 `docs:clean-dev`。
+
+改动 Vue 依赖解析时，直接查看 `.vuepress/dist/guide.html` 的正文，确认“选择面试方向”等站内链接在静态文件里已生成。再在开发预览中从首页点击“文档目录”，沿“练习”菜单进入面试与 LeetCode，确认题号链接能定位到具体标题。两步分别覆盖静态输出和客户端路由。
 
 只有任务包含依赖升级时才运行 `npx -y pnpm@8.15.9 run docs:update-package`，并审查 package/lockfile 变化。构建产物在 `.vuepress/dist/`；部署 workflow 设置 `NODE_OPTIONS=--max_old_space_size=8192`，并在产物中创建 `.nojekyll`。

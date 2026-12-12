@@ -13,11 +13,57 @@ order: 25
 
 <!-- more -->
 
-## Practice target
+## 动手复现两类错误
+
+假设助手说“题解文件还在，所以引用没问题”。先预测两个结果：如果目录链接指向不存在的文件，检查器会报什么？如果题库文件存在，但第 429 题结束时写成了 430 呢？
+
+在仓库根目录运行以下命令。练习只写临时目录，结束后自动清理。第一次检查应返回 1，修复两处后应返回 0。
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+with tempfile.TemporaryDirectory() as directory:
+    root = Path(directory)
+    guide = root / "guide.md"
+    bank = root / "documents/leetcode/problems/0x0400.md"
+    bank.parent.mkdir(parents=True)
+    guide.write_text("[题库](missing.md)\n"
+                     "<!-- @include: @leetcode/problems/0x0400.md#0429 -->\n",
+                     encoding="utf-8")
+    bank.write_text("---\ntitle: 题库\n---\n// #region 0429\n层序遍历\n// #endregion 0430\n",
+                    encoding="utf-8")
+    cmd = [sys.executable, "scripts/check-markdown-proof.py", "--root", directory,
+           "guide.md", "--list-files"]
+    if subprocess.run(cmd).returncode != 1:
+        raise SystemExit("没有复现预期错误，请检查运行目录和脚本版本")
+    guide.write_text(guide.read_text(encoding="utf-8").replace(
+        "missing.md", "documents/leetcode/problems/0x0400.md"), encoding="utf-8")
+    bank.write_text(bank.read_text(encoding="utf-8").replace(
+        "endregion 0430", "endregion 0429"), encoding="utf-8")
+    subprocess.run(cmd, check=True)
+PY
+```
+
+| 位置 | 第一次检查 | 最小修复 |
+| --- | --- | --- |
+| `guide.md:1` | `broken local link` | 链接指向已经存在的题库文件 |
+| `guide.md:2` | `broken include region`，源文件第 6 行的结束编号为 0430 | 把结束编号改为 0429，保留请求编号 |
+
+**交给同伴复核**　按[样板报告](ai-coding-audit-mock-report.md)写下检查文件、两条诊断和修复后的退出码。再把“层序遍历”换成错误题意，预测检查器能否识别。它能验证引用结构，仍需人核对题意、解法与实际页面。详细边界见[检查器说明](ai-doc-change-proof-checker.md)。
+
+## 原始练习记录
+
+下面保留最初只复现断链时的判断，便于对照工具后来新增的检查范围。
+
+### Practice target
 
 用一个临时 markdown proof 失败样本验证：当 checker 已经能给出 `path:line` 时，下一步不应该继续扩 checker，而应该把行号作为定位证据，收敛到最小修复或文档化练习。
 
-## Human hypothesis before agent
+### Human hypothesis before agent
 
 ```text
 Human hypothesis before agent:
@@ -27,7 +73,7 @@ Human hypothesis before agent:
 - Risk boundary: 不提交临时失败样本；不修改 `docs/scripts/check-markdown-proof.py`；不接管启动前已有的 `docs/AGENTS.md`。
 ```
 
-## Failure output observed
+### Failure output observed
 
 临时样本只用于生成失败输出，运行后已删除，不进入提交。实际观察到的输出是：
 
@@ -42,7 +88,7 @@ markdown proof failed: 1 issue(s) in 1 file(s)
 2. 文件集合：只有临时样本 1 个文件；
 3. 定位点：第 13 行的 `missing-proof-target.md`。
 
-## Agent proposal summary
+### Agent proposal summary
 
 本轮不修改 checker。把这次失败输出写成练习样例，并把“失败输出是否改变计划”记录成判断：
 
@@ -50,7 +96,7 @@ markdown proof failed: 1 issue(s) in 1 file(s)
 - 如果输出有行号，本轮计划从“改工具”切换为“沉淀练习样例”；
 - 如果失败来自启动前脏文件，应先排除或停止，而不是顺手修未知归属文件。
 
-## Verification
+### Verification
 
 ```text
 Verification:
@@ -61,7 +107,7 @@ Verification:
 - Did the failure output change the plan? yes：它证明现有 checker 足够定位，所以本轮不扩工具。
 ```
 
-## What I learned that the agent did not own
+### What I learned that the agent did not own
 
 失败输出的价值不在于“有红字”，而在于它是否足以改变计划：
 
@@ -70,12 +116,12 @@ Verification:
 - 失败来自临时或未知归属文件：先清理/排除，再验证本轮文件集合；
 - 验证命令通过但没有列出文件：在 dirty worktree 中仍要补 `--list-files` 证明检查集合。
 
-## Decision
+### Decision
 
 `Decision: Continue`
 
 理由：这次失败输出足以证明 checker 的定位能力，本轮继续沉淀练习资产，而不是扩大工具代码。
 
-## Next drill
+### Next drill
 
 找一个真实项目里的非临时边界条件，例如失败测试、构建 warning 或 CLI 参数误用。仍然先写 `Human hypothesis before agent`，再比较失败输出是否改变了实现、测试或文档计划。

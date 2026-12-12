@@ -23,6 +23,7 @@ IMAGE_RE = re.compile(r"!\[[^\]\n]*\]\(([^)\n]+)\)")
 REF_LINK_RE = re.compile(r"(?<!!)\[([^\]\n]+)\]\[([^\]\n]*)\]")
 REF_DEF_RE = re.compile(r"^ {0,3}\[([^\]\n]+)\]:\s+(.+)$", re.MULTILINE)
 INCLUDE_RE = re.compile(r"<!--\s*@include:\s+([^\s]+)")
+PROBLEM_MARKER_RE = re.compile(r"// ?#(region|endregion) ([\w-]+)")
 FRONTMATTER_RE = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
 TITLE_RE = re.compile(r"^title:\s*\S+", re.MULTILINE)
 FORBIDDEN_ABSOLUTE_RE = re.compile(r"(?<![A-Za-z0-9.:_-])/(Users|home)/[^\s)`]+")
@@ -251,6 +252,35 @@ def resolve_include_path(raw: str, source: Path, root: Path) -> Path:
     return source.parent / include_path
 
 
+def problem_regions(body: str) -> tuple[set[str], dict[str, str]]:
+    """Index the flat, named // #region pairs used by the problem bank."""
+    regions: set[str] = set()
+    errors: dict[str, str] = {}
+    start: tuple[str, int] | None = None
+    for line, text in enumerate(body.splitlines(), 1):
+        marker = PROBLEM_MARKER_RE.fullmatch(text.strip())
+        if not marker:
+            continue
+        kind, name = marker.groups()
+        if kind == "region":
+            if start:
+                errors[start[0]] = f"unclosed region at line {start[1]}"
+            if name in regions:
+                errors[name] = f"duplicate region at line {line}"
+            start = (name, line)
+        elif not start:
+            errors[name] = f"unexpected end at line {line}"
+        else:
+            if name != start[0]:
+                errors[start[0]] = f"expected end {start[0]}, got {name} at line {line}"
+            else:
+                regions.add(name)
+            start = None
+    if start:
+        errors[start[0]] = f"unclosed region at line {start[1]}"
+    return regions, errors
+
+
 def check_file(path: Path, root: Path) -> list[Issue]:
     text = path.read_text(encoding="utf-8")
     issues: list[Issue] = []
@@ -266,6 +296,12 @@ def check_file(path: Path, root: Path) -> list[Issue]:
         issues.append(issue_at(path, text, match.start(), f"contains absolute user path `{match.group(0)}`"))
 
     body = strip_code_fences(text)
+    bank = (root / "documents/leetcode/problems").resolve()
+    if path.resolve().parent == bank:
+        _, errors = problem_regions(body)
+        for name, reason in errors.items():
+            issues.append(Issue(path, f"invalid region `{name}`: {reason}"))
+
     for match in LINK_RE.finditer(body):
         raw = match.group(1)
         link = normalize_link(raw)
@@ -312,11 +348,23 @@ def check_file(path: Path, root: Path) -> list[Issue]:
         if not local_link_exists(path, link, root):
             issues.append(issue_at(path, text, match.start(), f"broken reference link `[{raw_ref}]`: `{ref_defs[ref_label]}`"))
 
+    region_indexes: dict[Path, tuple[set[str], dict[str, str]]] = {}
     for match in INCLUDE_RE.finditer(body):
         raw = match.group(1)
         include_path = resolve_include_path(raw, path, root)
         if not is_inside_root(include_path, root) or not include_path.is_file():
             issues.append(issue_at(path, text, match.start(1), f"broken include `{raw}`"))
+            continue
+        target = include_path.resolve()
+        name = raw.partition("#")[2].partition("{")[0]
+        if not name or target.parent != bank or target.suffix != ".md":
+            continue
+        if target not in region_indexes:
+            region_indexes[target] = problem_regions(strip_code_fences(target.read_text(encoding="utf-8")))
+        regions, errors = region_indexes[target]
+        if name in errors or name not in regions:
+            reason = errors.get(name, "region not found")
+            issues.append(issue_at(path, text, match.start(1), f"broken include region `{raw}`: {reason}"))
 
     return issues
 

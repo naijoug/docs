@@ -6,7 +6,7 @@ export const leetcode = arraySidebar([
     collapsible: true, children: "structure",
   },
   {
-    text: "Soltuions", icon: "lightbulb", link: "solutions/", prefix: "solutions/",
+    text: "Solutions", icon: "lightbulb", link: "solutions/", prefix: "solutions/",
     collapsible: true, children: "structure",
   },
   {

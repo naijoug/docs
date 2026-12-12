@@ -316,7 +316,7 @@ Use the [playbook](playbook "AI playbook") before publishing.
 def test_vuepress_include_alias_reports_missing_target(checker, root: Path) -> None:
     source = root / "documents/programmer/core/algorithm/0x01.sort.md"
     target = root / "documents/leetcode/problems/0x0000.md"
-    write(target, valid_page("LeetCode 0000"))
+    write(target, valid_page("LeetCode 0000") + "// #region 0088\nanswer\n// #endregion 0088\n")
     write(
         source,
         """---
@@ -333,6 +333,42 @@ title: Sort
     target.rename(root / "documents/leetcode/problems/0x0000-renamed.md")
     messages = [issue.message for issue in checker.check_file(source, root)]
     assert "broken include `@leetcode/problems/0x0000.md#0088`" in messages
+
+
+def test_problem_include_checks_exact_region_and_location(checker, root: Path) -> None:
+    source = root / "guide.md"
+    target = root / "documents/leetcode/problems/0x0400.md"
+    write(source, "# Guide\n\n<!-- @include: @leetcode/problems/0x0400.md#0429 -->\n")
+    for markers, reason in [
+        ("// #region 04290\n// #endregion 04290", "region not found"),
+        ("// #region 0429\n// #endregion 0000", "expected end 0429, got 0000"),
+        ("// #endregion 0429", "unexpected end"),
+        ("// #region 0429", "unclosed region"),
+        ("// #region 0429\n// #region 0430\n// #endregion 0430", "unclosed region"),
+        ("// #region 0429\n// #endregion 0429\n" * 2, "duplicate region"),
+        ("```text\n// #region 0429\n// #endregion 0429\n```", "region not found"),
+    ]:
+        write(target, markers)
+        issue, = checker.check_file(source, root)
+        assert issue.line == 3 and reason in issue.message, issue
+        assert "@leetcode/problems/0x0400.md#0429" in issue.message
+
+    write(target, "// #region 0429\nsolution\n// #endregion 0429\n")
+    write(source, "<!-- @include: ./documents/leetcode/problems/0x0400.md#0429{1-2} -->\n")
+    assert checker.check_file(source, root) == []
+
+
+def test_problem_file_detects_unreferenced_mismatch(checker, root: Path) -> None:
+    target = root / "documents/leetcode/problems/LCR.md"
+    write(target, "---\ntitle: LCR\n---\n// #region 147\n// #endregion 0000\n")
+    issue, = checker.check_file(target, root)
+    assert "expected end 147, got 0000 at line 5" in issue.message
+
+    # Other include formats and ordinary Markdown anchors are outside this rule.
+    write(root / "snippet.md", "## Heading\n")
+    source = root / "guide.md"
+    write(source, "<!-- @include: ./snippet.md#other -->\n[link](snippet.md#other)\n")
+    assert checker.check_file(source, root) == []
 
 
 def test_vuepress_include_line_ranges_use_existing_file_target(checker, root: Path) -> None:
@@ -708,6 +744,8 @@ def main() -> int:
         test_cross_directory_link_fails_after_target_rename,
         test_directory_readme_link_without_suffix_and_markdown_title,
         test_vuepress_include_alias_reports_missing_target,
+        test_problem_include_checks_exact_region_and_location,
+        test_problem_file_detects_unreferenced_mismatch,
         test_vuepress_include_line_ranges_use_existing_file_target,
         test_inline_code_examples_are_not_links_or_includes,
         test_local_links_must_not_escape_repo_root,

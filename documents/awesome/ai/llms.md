@@ -10,6 +10,8 @@ index: true
 
 ## reference
 
+- [GPT-5.5 Instant 系统卡](https://openai.com/index/gpt-5-5-instant-system-card/) · 2026-05-05
+    > 想核对模型评估覆盖了哪些任务，可从系统卡查测试范围和限制。结果对应特定版本，不能代替自己的业务测试。相关发布背景见 [5 月 9 日摘要](../../digest/daily/2026-05-09.md)。
 - [Independent analysis of AI](https://artificialanalysis.ai/)
     > Understand the AI landscape to choose the best model and provider for your use case
 - [LLM Stats](https://llm-stats.com/) 👉🏻 [🐙](https://github.com/JonathanChavezTamales/LLMStats)

@@ -24,7 +24,7 @@ AI 协作写文档时，最容易把“写完了”误判成“可交付”：�
 1. 发布源 `documents/` 下的 Markdown 是否有 YAML frontmatter；根目录指南、GitHub 模板、计划等不强制文章元数据；
 2. 发布文章的 frontmatter 是否包含 `title`；
 3. 正文中的本地 markdown 链接、图片链接和引用式链接是否能解析到真实文件、目录 `README.md` 或同名 `.md`；不会把只有目录存在但缺少 README 的链接误判为通过；引用式链接允许最多 3 个前导空格的定义写法；
-4. VuePress `<!-- @include: ... -->` 引用是否能解析到真实文件；当前只内置 `@leetcode` 别名，锚点部分只用于定位章节，不检查锚点是否存在；
+4. VuePress `<!-- @include: ... -->` 引用能否找到源文件。对题库还会核对片段名和起止标记，内置别名为 `@leetcode`。
 5. 内容中是否误写本机用户目录绝对路径；
 6. 指定的检查目标是否真实存在，避免 typo 造成 `checked 0 file(s)` 的假绿灯；
 7. 使用 `--changed-from` 时，检查工作区相对某个 git ref 的 Markdown 差异，并补上 untracked Markdown；这包含既有脏文件，不自动识别本轮 ownership；
@@ -45,7 +45,7 @@ python3 scripts/check-markdown-proof.py documents/trending/ai/README.md
 python3 scripts/check-markdown-proof.py AGENTS.md README.md .github/pull_request_template.md
 ```
 
-选中的所有文件仍检查本地链接、include 文件目标和本机路径；根目录指南免除的只有文章 frontmatter/title 要求。检查器不是完整 YAML 校验器，也不验证外链、锚点和 VuePress 站点根路径的全部映射。
+选中的所有文件都检查本地链接、include 文件目标和本机路径。根目录指南免除文章 frontmatter/title 要求。检查器不验证外链、普通 Markdown 标题锚点、完整 YAML 语义或 VuePress 的全部站点路径映射。
 
 只想检查当前分支相对某个 git ref 的 markdown 改动时，使用 `--changed-from`：
 
@@ -101,7 +101,13 @@ python3 scripts/test-check-markdown-proof.py
 
 跨目录链接本身也应该进入 checker 覆盖范围：如果本页链接到脚本源码或回归测试，命令必须能从 `documents/trending/ai/` 解析到 `scripts/` 下的真实文件；链接路径一旦写错，应先修链接或补最小回归样例，而不是直接跳到 VuePress build。当前回归测试已覆盖“跨目录链接目标存在时通过、目标重命名后失败”的最小场景，也覆盖目录链接省略 `README.md` 后缀并携带 markdown title 时仍能解析、目标 README 被移动后应失败的场景；失败输出还会带行号，便于在长文或 agent 日志中快速定位。
 
-VuePress include 是另一类容易被 markdown 链接检查漏掉的引用：例如算法页里的 `<!-- @include: @leetcode/problems/0x0000.md#0088 -->` 不会出现在普通 `[text](path)` 里。本 checker 现在会解析 include 文件目标和 `@leetcode` 别名；锚点仍交给 VuePress build 或人工检查，只把“目标文件不存在”作为轻量 preflight 的失败条件。
+## 题解引用为什么可能为空
+
+例如 `<!-- @include: @leetcode/problems/0x0000.md#0088 -->` 依赖文件和片段两者。文件不存在会报 `broken include`。文件存在但编号错误会报 `broken include region`，并标出引用方的行号、源文件和请求编号。
+
+检查范围限定在 `documents/leetcode/problems/` 直属 Markdown 文件。每个片段以独占一行的 `// #region 0088` 开始，以 `// #endregion 0088` 结束。编号按文本匹配，保留前导零。一个文件内的片段不嵌套、不重名。直接检查题库文件时，尚未被引用的错配也会报 `invalid region`。
+
+只检查题库文件不会反向查找引用它的页面。删除或改名后请运行 `python3 scripts/check-markdown-proof.py documents`。普通标题链接、行范围选出的内容、代码正确性和折叠效果仍需另行核对。可跟着[失败输出练习](failure-output-driven-ai-coding-drill.md)试一次。
 
 ## 何时还需要 VuePress build
 

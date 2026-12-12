@@ -63,6 +63,15 @@ export default navbar([
       "service/",
     ]
   },
+  {
+    text: "练习", icon: "book",
+    children: [
+      { text: "学习路线", link: "/guide.html" },
+      { text: "面试题", link: "/interview/" },
+      { text: "LeetCode", link: "/leetcode/" },
+      { text: "AI 编程审查练习", link: "/trending/ai/failure-output-driven-ai-coding-drill.html" },
+    ],
+  },
   { // 热门技术
     text: "", link: "/trending/", prefix: "/trending/",
     children: [

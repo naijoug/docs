@@ -15,15 +15,24 @@ export default defineUserConfig({
 
   bundler: viteBundler({
     viteOptions: {
+      // Keep SSR on the same Vue instance as VuePress's renderToString.
+      environments: {
+        ssr: {
+          build: {
+            rollupOptions: { external: ["vue", "vue/server-renderer"] },
+          },
+        },
+      },
       resolve: {
         alias: [
+          // Vite serves documents/ outside the renderer's node_modules tree.
+          {
+            find: /^vuepress\/client-app$/,
+            replacement: path.resolve(__dirname, "../node_modules/vuepress/dist/client-app.js"),
+          },
           {
             find: /^vue$/,
             replacement: path.resolve(__dirname, "../node_modules/vue/dist/vue.runtime.esm-bundler.js"),
-          },
-          {
-            find: /^vue\/server-renderer$/,
-            replacement: path.resolve(__dirname, "../node_modules/vue/server-renderer/index.js"),
           },
         ],
       },

@@ -72,7 +72,7 @@ Include an existing LeetCode problem section:
 <!-- @include: @leetcode/problems/0x0100.md#0125 -->
 ```
 
-The `@leetcode` alias points to `documents/leetcode/`. The proof checker checks the included file, while the selected section/region needs build or manual verification.
+The `@leetcode` alias points to `documents/leetcode/`. The proof checker verifies that the included file exists. In `documents/leetcode/problems/` it also checks flat `// #region 0125` and `// #endregion 0125` pairs and resolves named includes against them. Keep identifiers unique within a file, including leading zeros. Check the rendered result in preview. Ordinary heading anchors and line-range contents are outside this rule.
 
 ## Algorithm and LeetCode pages
 

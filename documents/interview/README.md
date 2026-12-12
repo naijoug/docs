@@ -8,6 +8,20 @@ index: false
 
 <!-- more -->
 
+## 选一个方向，先回答再展开
+
+| 方向 | 自测题 | 回查材料 |
+| --- | --- | --- |
+| [计算机基础](core/README.md) | [网络分层与协议](core/0x05.network.md) | [网络知识](../programmer/network/README.md) |
+| 后端 | [索引与缓存](core/0x06.database.md) | [Redis 命令](../backend/database/redis.md) |
+| [iOS](ios/README.md) | [Runtime 与消息发送](ios/0x06.runtime.md) | [从 SEL 到 IMP](../frontend/client/ios/advanced/runtime/0x04.message.md) |
+| [Flutter](flutter/README.md) | [热重载与编译方式](flutter/0x03.hot-reload.md) | [Flutter 学习资源](../frontend/client/flutter/README.md) |
+| Web | [React 组件与表单](web/0x03.react.md) | [React 笔记](../frontend/web/react/README.md) |
+
+**只有 10 分钟**　先画出浏览器发起请求的过程，标出 DNS、TCP 和 HTTP 的职责。以首次访问、没有缓存的 HTTP/1.1 连接为例，解释域名已经解析成功时，网页为什么仍可能打不开。再对照网络问答，把遗漏的一步补到图上。
+
+**有 45 分钟**　从[双指针题组](../leetcode/solutions/two-pointer.md)选第 26 题。用 5 分钟确认“原地修改”和返回值，25 分钟独立实现，10 分钟测试全相同和全不同的输入，最后 5 分钟解释为何不会覆盖尚未读取的元素。下次练第 80 题，比较允许重复两次时写入条件怎么变。
+
 ## reference
 
 - [Interview Cake](https://www.interviewcake.com)

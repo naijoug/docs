@@ -6,7 +6,7 @@ import sidebar from "./sidebar/sidebar.js";
 const __dirname = getDirname(import.meta.url);
 
 export default hopeTheme({
-  hostname: "https://naijoug.github.io/docs",
+  hostname: "https://naijoug.github.io",
 
   author: {
     name: "naijoug",

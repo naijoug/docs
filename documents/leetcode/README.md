@@ -10,6 +10,21 @@ index: false
 
 <!-- more -->
 
+## 站内题库
+
+- **知道题号**　从[题号索引](problems/README.md)选区间，再在页内查找四位编号，例如 0026。
+- **按方法练习**　从[解题专题](solutions/README.md)选方法，或从[算法目录](../programmer/core/algorithm/README.md)补原理。
+- **跟着书练**　[书籍题集](books/README.md)收录《剑指 Offer》和《程序员面试金典》的分章入口。
+
+## 两组入门练习
+
+| 先做 | 再做 | 核对重点 |
+| --- | --- | --- |
+| [704 · 二分查找](problems/0x0700.md#_0704-✅) | [35 · 搜索插入位置](problems/0x0000.md#_0035-✅) | 跟着[区间变化表](../programmer/core/algorithm/0x02.search.md)推演同一次未命中 |
+| [26 · 删除有序数组中的重复项](problems/0x0000.md#_0026-✅) | [80 · 每个值最多保留两次](problems/0x0000.md#_0080-✅) | 在[双指针专题](solutions/two-pointer.md)比较读写位置，说明返回长度以外的元素是否重要 |
+
+先用纸笔记录一个反例，再看解法。想做一次限时训练，可以用[面试页的时间安排](../interview/README.md)。
+
 ## reference
 
 - [LeetCode](https://leetcode.com)

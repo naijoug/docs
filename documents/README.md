@@ -12,7 +12,7 @@ tagline: 一个程序员的个人文档库
 actions:
   - text: 文档目录
     icon: lightbulb
-    link: ./guide/
+    link: ./guide.html
     type: primary
 
   - text: 个人博客
