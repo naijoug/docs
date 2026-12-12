@@ -79,6 +79,21 @@ def test_repository_guides_do_not_require_article_metadata(checker, root: Path) 
     assert checker.check_file(skill, root) == []
 
 
+def test_account_guide_exception_is_limited_to_root_directive(checker, root: Path) -> None:
+    guide = root / "AGENTS.md"
+    target = "/Users/guojian/Workspace/naijoug/AGENTS.md"
+    directive = f"- Before external account operations, read and follow `{target}`."
+    write(guide, f"# Rules\n\n{directive} Keep this reference.\n")
+    assert checker.check_file(guide, root) == []
+
+    write(guide, f"{directive} Also see `{target}`\n{directive.replace('naijoug', 'other')}\n")
+    assert [issue.line for issue in checker.check_file(guide, root)] == [1, 2]
+    article = root / "documents/AGENTS.md"
+    write(article, f"---\ntitle: Example\n---\n{directive}\n")
+    issue, = checker.check_file(article, root)
+    assert issue.message == f"contains absolute user path `{target}`"
+
+
 def test_repository_guides_still_check_links_and_user_paths(checker, root: Path) -> None:
     page = root / "AGENTS.md"
     write(page, "# Guide\n\n[missing](missing.md)\n\n/home/example/private\n")
@@ -733,6 +748,7 @@ def main() -> int:
         test_published_pages_still_require_frontmatter_and_title,
         test_repository_guides_do_not_require_article_metadata,
         test_repository_guides_still_check_links_and_user_paths,
+        test_account_guide_exception_is_limited_to_root_directive,
         test_reports_broken_link_and_absolute_user_path,
         test_rendered_issues_include_line_numbers,
         test_external_url_path_is_not_treated_as_absolute_user_path,

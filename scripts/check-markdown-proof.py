@@ -27,6 +27,10 @@ PROBLEM_MARKER_RE = re.compile(r"// ?#(region|endregion) ([\w-]+)")
 FRONTMATTER_RE = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
 TITLE_RE = re.compile(r"^title:\s*\S+", re.MULTILINE)
 FORBIDDEN_ABSOLUTE_RE = re.compile(r"(?<![A-Za-z0-9.:_-])/(Users|home)/[^\s)`]+")
+# The parent workspace requires this exact reference in the root agent guide,
+# including in temporary checkouts where a relative path would point elsewhere.
+ACCOUNT_GUIDE = "/Users/guojian/Workspace/naijoug/AGENTS.md"
+ACCOUNT_DIRECTIVE = f"- Before external account operations, read and follow `{ACCOUNT_GUIDE}`."
 PATH_ALIASES = {
     "@leetcode": Path("documents/leetcode"),
 }
@@ -293,6 +297,11 @@ def check_file(path: Path, root: Path) -> list[Issue]:
             issues.append(Issue(path, "frontmatter missing title"))
 
     for match in FORBIDDEN_ABSOLUTE_RE.finditer(text):
+        if path == root / "AGENTS.md" and match.group(0) == ACCOUNT_GUIDE:
+            line_start = text.rfind("\n", 0, match.start()) + 1
+            if (text.startswith(ACCOUNT_DIRECTIVE, line_start)
+                    and match.start() == line_start + ACCOUNT_DIRECTIVE.index(ACCOUNT_GUIDE)):
+                continue
         issues.append(issue_at(path, text, match.start(), f"contains absolute user path `{match.group(0)}`"))
 
     body = strip_code_fences(text)
