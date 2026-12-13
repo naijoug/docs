@@ -4,6 +4,8 @@
 
 - `documents/`：唯一的 Markdown / media 内容源。
 - `web/vuepress/`：当前 VuePress + Theme Hope 网站工程。
+- `docs/`：项目调研与参考资料（如 `docs/research/` 外部知识库/产品调研笔记，不作为站点发布源）。
+- `scripts/`：Markdown 链接/元数据校验脚本、AI 目录校对脚本及其回归测试。
 - `plans/`：迁移、重构和功能实施计划。
 
 内容源中的主要发布分区：
@@ -54,4 +56,4 @@ npx -y pnpm@8.15.9 run docs:build
 
 最小目标：下一位 reviewer 或 agent 能从 PR 说明复现第一条验证命令，并明确知道哪些结论还没有被验证。
 
-[verify-docs workflow](.github/workflows/verify-docs.yml) 在相关 PR 中运行轻量 Markdown/目录检查及检查器回归，覆盖发布内容和仓库指南。它不发布站点，也不替代涉及渲染器改动时的构建与页面预览。
+[verify-docs workflow](.github/workflows/verify-docs.yml) 在相关 `push` / `pull_request` 中运行 Markdown/目录检查、检查器回归以及 VuePress 构建与静态产物冒烟检查（覆盖搜索索引与关键页面链接）。它不发布站点，也不替代涉及渲染器或交互改动时的本地预览。

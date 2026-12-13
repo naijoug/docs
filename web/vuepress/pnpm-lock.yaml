@@ -8,6 +8,9 @@ devDependencies:
   '@vuepress/bundler-vite':
     specifier: 2.0.0-rc.28
     version: 2.0.0-rc.28(sass-embedded@1.99.0)
+  '@vuepress/plugin-slimsearch':
+    specifier: 2.0.0-rc.128
+    version: 2.0.0-rc.128(@vuepress/bundler-vite@2.0.0-rc.28)(vuepress@2.0.0-rc.28)
   sass-embedded:
     specifier: ^1.98.0
     version: 1.99.0
@@ -19,7 +22,7 @@ devDependencies:
     version: 2.0.0-rc.28(@vuepress/bundler-vite@2.0.0-rc.28)(vue@3.5.34)
   vuepress-theme-hope:
     specifier: 2.0.0-rc.106
-    version: 2.0.0-rc.106(@vuepress/bundler-vite@2.0.0-rc.28)(markdown-it@14.1.1)(sass-embedded@1.99.0)(vuepress@2.0.0-rc.28)
+    version: 2.0.0-rc.106(@vuepress/bundler-vite@2.0.0-rc.28)(@vuepress/plugin-slimsearch@2.0.0-rc.128)(markdown-it@14.1.1)(sass-embedded@1.99.0)(vuepress@2.0.0-rc.28)
 
 packages:
 
@@ -2254,6 +2257,23 @@ packages:
       - typescript
     dev: true
 
+  /@vuepress/plugin-slimsearch@2.0.0-rc.128(@vuepress/bundler-vite@2.0.0-rc.28)(vuepress@2.0.0-rc.28):
+    resolution: {integrity: sha512-CqgpW4IYI3txcoLBOtxWg58JDtLBN9FGjf/BCHgUi+CQWmL7ngLCojffXJNVsCXyCx/yTiDBlvi1f4/i3PRy0g==}
+    peerDependencies:
+      vuepress: 2.0.0-rc.28
+    dependencies:
+      '@vuepress/helper': 2.0.0-rc.128(@vuepress/bundler-vite@2.0.0-rc.28)(vuepress@2.0.0-rc.28)
+      '@vueuse/core': 14.3.0(vue@3.5.34)
+      cheerio: 1.2.0
+      slimsearch: 2.3.0
+      vue: 3.5.34
+      vuepress: 2.0.0-rc.28(@vuepress/bundler-vite@2.0.0-rc.28)(vue@3.5.34)
+    transitivePeerDependencies:
+      - '@vuepress/bundler-vite'
+      - '@vuepress/bundler-webpack'
+      - typescript
+    dev: true
+
   /@vuepress/plugin-theme-data@2.0.0-rc.128(vuepress@2.0.0-rc.28):
     resolution: {integrity: sha512-cFBaYVvxxq6fbWkeFi4jEbm4mo+AcKJa4PVIlQSpTun3Y+bEVlw+HPCgP9EP0Rm52OG+7byNBArHjjY7Ekh5DA==}
     peerDependencies:
@@ -3900,6 +3920,11 @@ packages:
       sax: 1.6.0
     dev: true
 
+  /slimsearch@2.3.0:
+    resolution: {integrity: sha512-e0L+ke+DGxptl2os/9DshoGVB+XkD2u1nSnRH4Jh0MNIfqkRUmLFLjvwVJiDT7grAYhpCEfHRv5nBNvcADZ4pw==}
+    engines: {node: '>=18.18.0'}
+    dev: true
+
   /source-map-js@1.2.1:
     resolution: {integrity: sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==}
     engines: {node: '>=0.10.0'}
@@ -4346,7 +4371,7 @@ packages:
       - typescript
     dev: true
 
-  /vuepress-theme-hope@2.0.0-rc.106(@vuepress/bundler-vite@2.0.0-rc.28)(markdown-it@14.1.1)(sass-embedded@1.99.0)(vuepress@2.0.0-rc.28):
+  /vuepress-theme-hope@2.0.0-rc.106(@vuepress/bundler-vite@2.0.0-rc.28)(@vuepress/plugin-slimsearch@2.0.0-rc.128)(markdown-it@14.1.1)(sass-embedded@1.99.0)(vuepress@2.0.0-rc.28):
     resolution: {integrity: sha512-JPytAi1OTv9Bco2uFEC8d/lyY7vZZLh7J6ZA8uQyliAqbL7CPOWBgnCGKMt3Yq7ZaABLQX4rrSBFO7ets9ZlmA==}
     engines: {node: '>= 20.19.0', npm: '>=8', pnpm: '>=7', yarn: '>=2'}
     peerDependencies:
@@ -4422,6 +4447,7 @@ packages:
       '@vuepress/plugin-seo': 2.0.0-rc.128(@vuepress/bundler-vite@2.0.0-rc.28)(vuepress@2.0.0-rc.28)
       '@vuepress/plugin-shiki': 2.0.0-rc.128(@vuepress/bundler-vite@2.0.0-rc.28)(@vueuse/core@14.3.0)(vuepress@2.0.0-rc.28)
       '@vuepress/plugin-sitemap': 2.0.0-rc.128(@vuepress/bundler-vite@2.0.0-rc.28)(vuepress@2.0.0-rc.28)
+      '@vuepress/plugin-slimsearch': 2.0.0-rc.128(@vuepress/bundler-vite@2.0.0-rc.28)(vuepress@2.0.0-rc.28)
       '@vuepress/plugin-theme-data': 2.0.0-rc.128(vuepress@2.0.0-rc.28)
       '@vueuse/core': 14.3.0(vue@3.5.34)
       balloon-css: 1.2.0

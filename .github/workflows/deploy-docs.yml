@@ -1,4 +1,3 @@
-
 name: deploy-docs
 
 on:
@@ -12,29 +11,43 @@ permissions:
 jobs:
   deploy-gh-pages:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: install pnpm
-        uses: pnpm/action-setup@v2
-        with:
-          run_install: false
-          version: 8
+      - name: Checker regressions
+        run: |
+          python3 -B scripts/test-check-markdown-proof.py
+          python3 -B scripts/test-check-ai-catalog.py
 
-      - name: setup Node.js
-        uses: actions/setup-node@v3
+      - name: Published content and repository guides
+        run: >-
+          python3 -B scripts/check-markdown-proof.py
+          documents AGENTS.md CONTRIBUTING.md README.md
+          web/vuepress/README.md .github/pull_request_template.md
+
+      - name: AI catalog
+        run: python3 -B scripts/check-ai-catalog.py
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 8.15.9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: pnpm
           cache-dependency-path: web/vuepress/pnpm-lock.yaml
 
-      - name: install dependencies
+      - name: Install dependencies
         run: pnpm install --dir web/vuepress --frozen-lockfile
 
-      - name: build
+      - name: Build
         working-directory: web/vuepress
         env:
           NODE_OPTIONS: --max_old_space_size=8192
@@ -42,7 +55,7 @@ jobs:
           pnpm run docs:build
           > .vuepress/dist/.nojekyll
 
-      - name: deploy
+      - name: Deploy
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages

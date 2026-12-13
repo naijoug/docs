@@ -15,7 +15,8 @@ npx -y pnpm@8.15.9 run docs:clean-dev
 
 ## Layout
 
-- `.vuepress/config.ts`：VuePress 主配置，显式设置 `public` 到本目录。
+- `.vuepress/config.ts`：VuePress 主配置，显式设置 `public` 到本目录，并在 `onGenerated` 中修补本地搜索 worker 产物以兼容经典 Web Worker 加载。
+- `.vuepress/components/`：页面中直接引入的自定义 Vue 交互组件（如 `BinarySearchDemo.vue`）。
 - `.vuepress/theme/`：Theme Hope 导航、侧边栏、插件配置；顶层内容包括 knowledge sections、`awesome/` 和 `digest/`。
 - `.vuepress/public/`：网站公共静态资源。
 - `.vuepress/styles/`：Theme Hope 样式配置，被 `documents/.vuepress/styles` symlink 引用。
@@ -29,7 +30,7 @@ npx -y pnpm@8.15.9 run docs:clean-dev
 - 语言和站点 base 在 [.vuepress/config.ts](.vuepress/config.ts)：当前是 `zh-CN` 和 `/docs/`。
 - 开发服务器以 `documents/` 为根。Vue 和 `vuepress/client-app` 从渲染器的依赖目录解析。验证预览时打开页面并点击链接，确认客户端入口加载成功。
 - 站点路径只在 base 声明一次。主题的 hostname 使用 `https://naijoug.github.io`，检查生成的 `robots.txt`、站点地图与页面的 `og:url` 时应只出现一层 `/docs/`。
-- [.vuepress/theme/theme.ts](.vuepress/theme/theme.ts) 配置 hostname、`docsDir: "documents"`、FontAwesome 图标和 Giscus；Markdown 扩展位于 `markdown` 配置中。
+- [.vuepress/theme/theme.ts](.vuepress/theme/theme.ts) 配置 hostname、`docsDir: "documents"`、FontAwesome 图标、`slimsearch` 本地全文搜索（基于 `@vuepress/plugin-slimsearch`，使用站点 `zh-CN` 语言与 `Intl.Segmenter` 分词，构建产物生成 `.vuepress/dist/slimsearch.worker.js`）和 Giscus；Markdown 扩展位于 `markdown` 配置中。
 - 代码 tabs、details、include 等内容写法见 [贡献指南](../../CONTRIBUTING.md)。新增依赖某插件的语法前检查实际配置；例如 Mermaid 当前未启用。
 
 ## Sidebar and navigation

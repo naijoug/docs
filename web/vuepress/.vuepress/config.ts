@@ -1,9 +1,33 @@
 import { defineUserConfig } from "vuepress";
 import { viteBundler } from "@vuepress/bundler-vite";
-import { getDirname, path } from "vuepress/utils";
+import { fs, getDirname, path } from "vuepress/utils";
 import theme from "./theme/theme.js";
 
 const __dirname = getDirname(import.meta.url);
+
+// @vuepress/plugin-slimsearch@2.0.0-rc.128 emits ESM import/export syntax and an
+// unreplaced second __SLIMSEARCH_SORT_STRATEGY__ token inside slimsearch.worker.js,
+// while createSearchWorker() loads the production worker as a classic script.
+const fixSlimsearchWorkerPlugin = () => ({
+  name: "fix-slimsearch-worker",
+  async onGenerated(app) {
+    const workerPath = app.dir.dest("slimsearch.worker.js");
+    if (!(await fs.pathExists(workerPath))) return;
+
+    const original = await fs.readFile(workerPath, "utf-8");
+    const patched = original
+      .replace(
+        /^import\s*\{\s*isPlainObject\s+as\s+(\w+)\s*\}\s*from\s*["']vuepress\/shared["'];?/,
+        'const $1=(v)=>Object.prototype.toString.call(v)==="[object Object]";',
+      )
+      .replaceAll("__SLIMSEARCH_SORT_STRATEGY__", JSON.stringify("max"))
+      .replace(/export\s*\{\s*\}\s*;?(\s*\/\/# sourceMappingURL=.*)?\s*$/, "$1");
+
+    if (patched !== original) {
+      await fs.writeFile(workerPath, patched, "utf-8");
+    }
+  },
+});
 
 export default defineUserConfig({
   base: "/docs/",
@@ -39,6 +63,7 @@ export default defineUserConfig({
     },
   }),
   theme,
+  plugins: [fixSlimsearchWorkerPlugin()],
 
   // Enable it with pwa
   // shouldPrefetch: false,

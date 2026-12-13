@@ -1,14 +1,27 @@
 name: verify-docs
 
 on:
-  pull_request:
+  push:
+    branches:
+      - main
     paths:
       - 'documents/**'
+      - 'web/vuepress/**'
       - 'scripts/**'
       - 'AGENTS.md'
       - 'CONTRIBUTING.md'
       - 'README.md'
-      - 'web/vuepress/README.md'
+      - '.github/pull_request_template.md'
+      - '.github/ISSUE_TEMPLATE/ai-coding-audit.yml'
+      - '.github/workflows/verify-docs.yml'
+  pull_request:
+    paths:
+      - 'documents/**'
+      - 'web/vuepress/**'
+      - 'scripts/**'
+      - 'AGENTS.md'
+      - 'CONTRIBUTING.md'
+      - 'README.md'
       - '.github/pull_request_template.md'
       - '.github/ISSUE_TEMPLATE/ai-coding-audit.yml'
       - '.github/workflows/verify-docs.yml'
@@ -34,9 +47,83 @@ jobs:
       # Do not compare against HEAD in a clean CI checkout: that selects no files.
       - name: Published content and repository guides
         run: >-
-          python3 scripts/check-markdown-proof.py
+          python3 -B scripts/check-markdown-proof.py
           documents AGENTS.md CONTRIBUTING.md README.md
           web/vuepress/README.md .github/pull_request_template.md
 
       - name: AI catalog
-        run: python3 scripts/check-ai-catalog.py
+        run: python3 -B scripts/check-ai-catalog.py
+
+  vuepress-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 8.15.9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+          cache-dependency-path: web/vuepress/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --dir web/vuepress --frozen-lockfile
+
+      - name: Build VuePress site
+        working-directory: web/vuepress
+        env:
+          NODE_OPTIONS: --max_old_space_size=8192
+        run: pnpm run docs:build
+
+      - name: Smoke-check generated search index and pages
+        run: |
+          python3 -B - <<'PY'
+          from pathlib import Path
+          import re
+
+          dist = Path("web/vuepress/.vuepress/dist")
+          worker = dist / "slimsearch.worker.js"
+          assert worker.is_file() and worker.stat().st_size > 0, "Missing slimsearch.worker.js"
+          worker_text = worker.read_text(encoding="utf-8")
+          for forbidden in ("vuepress/shared", "__SLIMSEARCH_SORT_STRATEGY__"):
+              assert forbidden not in worker_text, f"Unpatched token {forbidden} in slimsearch.worker.js"
+          assert not re.search(r"export\s*\{", worker_text[-200:]), "Trailing ESM export{} in slimsearch.worker.js"
+          for term in ("二分", "查找", "双指针"):
+              assert term in worker_text, f"Missing Chinese term {term!r} in slimsearch.worker.js"
+
+          key_pages = [
+              dist / "guide.html",
+              dist / "leetcode/solutions/two-pointer.html",
+              dist / "programmer/core/algorithm/0x02.search.html",
+          ]
+          for page in key_pages:
+              assert page.is_file(), f"Missing rendered page: {page}"
+              html = page.read_text(encoding="utf-8")
+              assert "slimsearch-button" in html, f"Missing search button in {page}"
+              assert 'href=""' not in html, f"Empty href found in {page}"
+
+          guide_html = (dist / "guide.html").read_text(encoding="utf-8")
+          assert "选择面试方向" in guide_html and 'href="/docs/interview/' in guide_html
+
+          for name in ("robots.txt", "sitemap.xml"):
+              f = dist / name
+              assert f.is_file(), f"Missing {name}"
+              assert "/docs/docs/" not in f.read_text(encoding="utf-8"), f"Broken /docs/docs/ in {name}"
+
+          bad_pages = [
+              str(p.relative_to(dist))
+              for p in dist.rglob("*.html")
+              if "/docs/docs/" in p.read_text(encoding="utf-8")
+          ]
+          assert not bad_pages, f"Broken /docs/docs/ links in: {bad_pages[:5]}"
+          print(f"Smoke check passed: slimsearch.worker.js ({worker.stat().st_size:,} bytes), key pages valid, 0 /docs/docs/ paths.")
+          PY

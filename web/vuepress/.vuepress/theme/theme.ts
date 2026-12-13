@@ -122,6 +122,12 @@ export default hopeTheme({
       // prefix: "fas fa-", // 设置图标前缀
     },
 
+    // 本地全文搜索（基于 @vuepress/plugin-slimsearch，按 zh-CN Intl.Segmenter 分词）
+    slimsearch: {
+      indexContent: true,
+      suggestion: true,
+    },
+
     // Giscus 评论系统
     comment: {
       provider: "Giscus",
