@@ -13,6 +13,8 @@ index: false
 - [AI Awesome](../../awesome/ai/)
 - [AI 综合资源](../../awesome/ai/resources.md)
 - [Agent 工作流设计](agent-workflow.md)
+- [Agent 工程面试 40 题](agent-interview-questions.md)
+- [Agent 面试题来源与核查说明](agent-interview-sources.md)
 - [AI 编程验证优先工作流](verification-first-ai-coding.md)
 - [AI 程序员资产飞轮](ai-programmer-asset-flywheel.md)
 - [AI 程序员刻意练习闭环](ai-programmer-deliberate-practice-loop.md)

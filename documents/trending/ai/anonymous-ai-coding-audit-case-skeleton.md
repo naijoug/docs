@@ -124,7 +124,7 @@ order: 32
 
 ## 复用到 agent skill
 
-公开案例写作前，可以先用 `skills/skills/manual/review/audit-evidence-boundary/` 做一次内部证据边界审查：
+公开案例写作前，可以先用 `skills/skills/manual/review/handoff-receipt/references/evidence-boundary.md` 做一次内部证据边界审查：
 
 1. 把每条想写进案例的 claim 标成 `Fact`、`Inference`、`Unverified`、`Private` 或 `Stop`；
 2. 只把 `Fact` 和已标明依据的 `Inference` 带进公开版本；

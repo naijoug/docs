@@ -94,7 +94,7 @@ Next evidence needed:
 | `客户仓库路径` | 私有 repo URL | `Private` | 改成 `src/features/[domain]/...` | 脱敏确认 |
 | `生产日志含用户数据` | 原始日志 | `Stop` | 不公开，不复制 | 重新提供脱敏日志 |
 
-内部执行时可复用 `skills/skills/manual/review/audit-evidence-boundary/` 做 claim 分层。公开报告只使用 `Fact` 和有明确依据的 `Inference`；`Unverified` 必须写进 `Next evidence needed`。
+内部执行时可复用 `skills/skills/manual/review/handoff-receipt/references/evidence-boundary.md` 做 claim 分层。公开报告只使用 `Fact` 和有明确依据的 `Inference`；`Unverified` 必须写进 `Next evidence needed`。
 
 ## 3. 产出首份 1 页报告
 

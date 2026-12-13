@@ -41,25 +41,27 @@ order: 33
 
 我不会公开：客户名、私有仓库、绝对路径、密钥、用户数据、截图头像、内部 issue 编号或未经授权的代码片段。
 
-我希望拿到的最小材料：
-1. 这次 AI 改动想解决什么问题；
-2. 可以脱敏描述的文件类型或模块范围；
-3. 当前最不确定的点；
-4. 已经跑过的命令和结果；
-5. 你允许公开到什么程度。
+我希望拿到的最小材料，不是完整仓库，而是 5 个可脱敏字段：
+1. Command status：最后跑过的命令、exit code、pass/fail/not run；
+2. Workspace status：PR / diff / git status 或文件范围摘要；
+3. Risk summary：当前最担心的一点；
+4. Agent claim：AI/agent 声称已经完成或验证了什么；
+5. Change scope：改动涉及的模块、文件类型或相对路径范围。
+
+另请说明公开边界：哪些内容可以匿名复盘，哪些必须删除或泛化。
 
 产出会是一份匿名审查复盘：范围、最高风险、证据、下一条安全命令，以及哪些结论仍未验证。没有证据的地方我会明确写成 Next evidence needed，不会包装成成功案例。
 ```
 
 ## 渠道变体
 
-同一份征集不要原样复制到所有渠道。先按对方能提供的证据形状改写开头，再保留相同的安全边界。
+同一份征集不要原样复制到所有渠道。先按对方能提供的 5 项最小证据字段改写开头，再保留相同的安全边界。
 
 | 渠道 | 开头要强调 | CTA | 不要承诺 |
 | --- | --- | --- | --- |
-| 朋友圈 / 社群 | “我只征集 1 个可脱敏样本” | 回复一个 PR、失败命令或 agent log 的类型 | 不承诺免费长期咨询 |
-| 开源项目 issue | “我可以做一次只读审查，帮忙定位下一条安全命令” | 贴出失败命令、相关 PR 和已知限制 | 不要求 maintainer 给私有上下文 |
-| 潜在客户私信 | “先做 30 分钟证据审查，不接触生产权限” | 发送脱敏 diff 摘要、CI 摘要或 reviewer 疑问 | 不承诺修复或接管代码 |
+| 朋友圈 / 社群 | “我只征集 1 个可脱敏样本” | 回复一个 PR、失败命令或 agent log，并标出可补哪个字段 | 不承诺免费长期咨询 |
+| 开源项目 issue | “我可以做一次只读审查，帮忙定位下一条安全命令” | 贴出 `Command status`、相关 PR 和已知限制 | 不要求 maintainer 给私有上下文 |
+| 潜在客户私信 | “先做 30 分钟证据审查，不接触生产权限” | 发送脱敏 `Workspace status`、`Risk summary` 或 reviewer 疑问 | 不承诺修复或接管代码 |
 | 文章结尾 | “需要真实样本校准方法，而不是展示战报” | 留下一个可公开边界明确的样本 | 不暗示已有客户成功案例 |
 
 如果一个渠道只能带来点赞、收藏或泛泛交流，而不能带来最小证据，把它记为 `Narrow`：保留为内容分发渠道，但不要据此修改 offer。
@@ -72,9 +74,11 @@ order: 33
 | --- | --- | --- | --- |
 | Source | PR、issue、agent log、失败命令或构建摘要 | 生产数据、密钥、完整私有仓库镜像 | `Narrow` 到一条可复核证据 |
 | Goal | AI 改动原本要解决的问题 | 商业机密、客户名单 | 改成方法咨询，不写案例 |
-| Scope | Included / Excluded 文件类型、模块和命令 | 绝对路径、内部目录结构 | 先补范围，不下风险结论 |
-| Current uncertainty | 对方最担心的失败点或 reviewer 疑问 | 人身评价、团队内部归因 | 用它选择第一条验证命令 |
-| Existing evidence | 命令、exit code、关键失败类型、diff 摘要 | token、host、用户数据、未经授权截图 | 缺证据的 claim 标为 `Unverified` |
+| Command status | 最后运行的命令、exit code、pass/fail/not run | 截图里的密钥、完整日志、生产主机名 | 缺它时先只请求命令形状和退出码 |
+| Workspace status | PR / diff / git status、文件范围、dirty 边界摘要 | 绝对路径、完整私有源码、内部目录树 | 先补相对路径或模块范围，不下风险结论 |
+| Risk summary | 对方最担心的失败点或 reviewer 疑问 | 人身评价、团队内部归因 | 用它选择第一条验证命令 |
+| Agent claim | AI/agent 声称完成、验证、修复或部署了什么 | 原始长对话、敏感 prompt、内部截图 | 缺它时不要把 agent 说法当事实 |
+| Change scope | Included / Excluded 文件类型、模块和命令 | 绝对路径、完整业务结构 | 先补范围，不扩大到完整仓库 |
 | Public boundary | 可公开范围、脱敏要求、是否允许引用摘要 | 客户名、仓库名、工单号、头像 | 授权不清则 `Stop` |
 
 ## 首次回复模板
@@ -85,15 +89,17 @@ order: 33
 为了避免误用信息，我会先按这 4 个边界处理：
 1. 只审查你明确授权的范围；
 2. 不需要生产数据、密钥、完整仓库或用户信息；
-3. 公开版本只保留证据形状，例如命令、exit code、失败类型和脱敏路径；
+3. 公开版本只保留 5 项字段的证据形状，例如命令、exit code、失败类型、脱敏路径和模块范围；
 4. 任何无法验证的结论都会写成 Unverified / Next evidence needed，不会包装成结果。
 
-请补充：
-- 这次 AI 改动的目标；
-- 当前最担心的一个点；
-- 已经跑过的命令和结果；
-- 哪些内容不能公开；
-- 是否允许我发布一版匿名方法复盘。
+请补充 5 项最小证据字段：
+- Command status：最后跑过的命令、exit code、pass/fail/not run；
+- Workspace status：PR / diff / git status 或文件范围摘要；
+- Risk summary：当前最担心的一点；
+- Agent claim：AI/agent 声称已经完成或验证了什么；
+- Change scope：改动涉及的模块、文件类型或相对路径范围。
+
+如果只能先补一项，请先补 Command status。另请说明哪些内容不能公开，以及是否允许我发布一版匿名方法复盘。
 ```
 
 ## 审查前闸门
@@ -112,15 +118,15 @@ order: 33
 
 样本通过闸门后，再进入 [匿名 AI 编程审查案例骨架](anonymous-ai-coding-audit-case-skeleton.md)：
 
-- `Scope` 来自样本接收表的 Source、Goal 和 Scope；
+- `Scope` 来自样本接收表的 Source、Goal、Workspace status 和 Change scope；
 - `Top Risks` 只使用已有证据和可解释推断；
 - `Next Safe Command Ladder` 从当前最高风险开始，而不是机械列 lint / test / build；
-- `Public version notes` 写明删除、泛化和保留的证据形状。
+- `Public version notes` 写明删除、泛化和保留的 5 项字段证据形状。
 
-如果对方只是回复了一个模糊场景，先用 [AI 编程审查首次回复模板](ai-coding-audit-first-reply-template.md) 补齐目标、范围、证据、公开边界和期望输出，再进入案例写作。发布前再回到 [AI 编程审查服务交付指南](ai-coding-audit-service.md) 与 [AI 编程审查样板报告](ai-coding-audit-mock-report.md)，确认它既能作为可信内容，也能复用为服务交付物。
+如果对方只是回复了一个模糊场景，先用 [AI 编程审查证据请求模板](ai-coding-audit-evidence-request-template.md) 和 [AI 编程审查首次回复模板](ai-coding-audit-first-reply-template.md) 补齐 5 项字段、公开边界和期望输出，再进入案例写作。发布前再回到 [AI 编程审查服务交付指南](ai-coding-audit-service.md) 与 [AI 编程审查样板报告](ai-coding-audit-mock-report.md)，确认它既能作为可信内容，也能复用为服务交付物。
 
 ## Continue / Narrow / Stop
 
-- `Continue`：对方提供了可复核证据、范围和公开授权；进入匿名案例骨架。
-- `Narrow`：只有局部证据或授权不完整；只写方法片段、命令梯或样本征集复盘。
+- `Continue`：对方提供了 5 项字段中的足够证据、范围和公开授权；进入匿名案例骨架。
+- `Narrow`：只有局部字段或授权不完整；只写方法片段、命令梯或样本征集复盘，并明确 `Next evidence needed`。
 - `Stop`：包含生产数据、密钥、用户信息，或对方无法确认公开边界；不审查、不发布。

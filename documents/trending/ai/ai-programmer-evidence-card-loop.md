@@ -107,7 +107,7 @@ AI 被允许和禁止做什么？
 | 字段 | 示例 |
 | --- | --- |
 | 真实任务 | 为 `docs/documents/trending/ai/` 新增一页 AI 程序员成长方法文档 |
-| 输入材料 | 已有技能 `skills/skills/manual/growth/evidence-card-loop/SKILL.md` 和同目录既有 AI 文档风格 |
+| 输入材料 | 已有技能 `skills/skills/manual/growth/evidence-card-loop/SKILL.md`（已归档，2026-10-28 并入 personal-coach）和同目录既有 AI 文档风格 |
 | 允许动作 | 新增一页 markdown；只使用相对路径；不接管既有 dirty README |
 | 禁止动作 | 不伪造外部反馈；不把无关 dirty 文件一起提交 |
 | 人工判断 | 选择先写独立页面，而不是在脏 README 中混入目录改动 |
@@ -129,7 +129,7 @@ AI 被允许和禁止做什么？
 - Success standard: 页面里出现一张可复制的完整卡片，字段覆盖任务、输入、边界、AI 参与、人工判断、验证证据、资产和下一步决策。
 
 ### Inputs and boundary
-- Input materials: 已有教程正文、`skills/skills/manual/growth/evidence-card-loop/SKILL.md`、`docs/documents/trending/ai/README.md` 的目录风格。
+- Input materials: 已有教程正文、`skills/skills/manual/growth/evidence-card-loop/SKILL.md`（已归档，并入 personal-coach）、`docs/documents/trending/ai/README.md` 的目录风格。
 - Redacted / excluded materials: 不使用用户私密材料；不写绝对路径。
 - Allowed AI actions: 修改这一页 markdown；补充样例；运行 markdown proof 和 diff check。
 - Disallowed AI actions: 不接管 `docs/` 中已有的其他 dirty 文件；不伪造外部读者反馈；不改 VuePress 配置。
