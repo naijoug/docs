@@ -1,6 +1,6 @@
 # 006 · JavaGuide
 
-[返回排名与横向对比](README.md) · 后端知识库 · [Snailclimb/JavaGuide](https://github.com/Snailclimb/JavaGuide) · **159,859 Stars**（2026-12-12）
+[返回排名与横向对比](README.md) · 后端知识库 · [Snailclimb/JavaGuide](https://github.com/Snailclimb/JavaGuide) · **159,859 Stars**（2026-12-12） · [查找本项目原文](official-docs.html#006)
 
 适合有后端目标、复习周期明确的人。这里值得研究的是如何给同一批材料排出不同的优先级。
 
@@ -11,6 +11,26 @@
 3. 后段包含模拟面试和查漏补缺。读者可以据自己的项目筛选分布式、JVM 和排查题，计划还给出阶段产出和自测方式。
 
 依据为[仓库首页](https://github.com/Snailclimb/JavaGuide/blob/2396368b87f709950cac95fe9eea75afa9230515/README.md)和[后端面试通关计划](https://github.com/Snailclimb/JavaGuide/blob/2396368b87f709950cac95fe9eea75afa9230515/docs/interview-preparation/backend-interview-plan.md)。链接固定在默认分支 2026-12-11 的提交。
+
+## 同一项能力如何安排两档训练
+
+[在线计划](https://javaguide.cn/interview-preparation/backend-interview-plan.html)先让候选人界定目标和项目，再安排知识复习、模拟与面试后复盘。可以用 Redis 检查两种计划的差别。
+
+| 场景 | 可进入的材料 | 读者留下的证据示例 |
+| --- | --- | --- |
+| 四周内赶进度 | 从简历中挑一次缓存使用，查[缓存基础](https://github.com/Snailclimb/JavaGuide/blob/2396368b87f709950cac95fe9eea75afa9230515/docs/database/redis/cache-basics.md) | 能说出为何加缓存、失效后哪个请求会回源 |
+| 八周内补原理 | 用[三种读写策略](https://github.com/Snailclimb/JavaGuide/blob/2396368b87f709950cac95fe9eea75afa9230515/docs/database/redis/3-commonly-used-cache-read-and-write-strategies.md)对照项目 | 画出读写顺序，标出哪一步失败会读到旧值 |
+| 被问到项目故障 | 回到[阻塞问题专题](https://github.com/Snailclimb/JavaGuide/blob/2396368b87f709950cac95fe9eea75afa9230515/docs/database/redis/redis-common-blocking-problems-summary.md) | 记下当时缺少的观测信息，下一次用项目数据补答 |
+
+表中产出是把计划用于同一案例的示范。周期由读者按文章选择，没有据此推断站点会依据简历自动排课。
+
+## 同一内容如何被导航、搜索和发布
+
+1. [VuePress 配置](https://github.com/Snailclimb/JavaGuide/blob/2396368b87f709950cac95fe9eea75afa9230515/docs/.vuepress/config.ts)采用 Vite 和 [Hope 主题](https://github.com/Snailclimb/JavaGuide/blob/2396368b87f709950cac95fe9eea75afa9230515/docs/.vuepress/theme.ts)。[侧栏](https://github.com/Snailclimb/JavaGuide/blob/2396368b87f709950cac95fe9eea75afa9230515/docs/.vuepress/sidebar/index.ts)按路径组织学科、路线、AI 等材料。计划页只需引用文章，日程调整与正文更新可以独立完成。
+2. [阅读开关](https://github.com/Snailclimb/JavaGuide/blob/2396368b87f709950cac95fe9eea75afa9230515/docs/.vuepress/components/LayoutToggle.vue)切换页面布局，并把偏好放在 localStorage。这个状态能延续阅读习惯，不能表示某一阶段已学完。
+3. [索引脚本](https://github.com/Snailclimb/JavaGuide/blob/2396368b87f709950cac95fe9eea75afa9230515/scripts/docsearch-index.mjs)从站点地图取 URL，读取 HTML，按标题层级、正文和锚点构造搜索记录。主题只在 DocSearch 参数齐全时启用该入口。[构建工作流](https://github.com/Snailclimb/JavaGuide/blob/2396368b87f709950cac95fe9eea75afa9230515/.github/workflows/test.yml)保存主站产物，[发布工作流](https://github.com/Snailclimb/JavaGuide/blob/2396368b87f709950cac95fe9eea75afa9230515/.github/workflows/main-site.yml)另行支持发布、回滚和同步搜索索引。
+
+因此验收一次文章改名需要分别检查计划里的链接、学科侧栏和搜索落点。只确认首页能打开，无法发现旧索引仍指向已改名的小节。
 
 ## 与本站及同类项目的异同
 

@@ -1,6 +1,6 @@
 # 009 · 科技爱好者周刊
 
-[返回排名与横向对比](README.md) · 周期内容 · [ruanyf/weekly](https://github.com/ruanyf/weekly) · **109,776 Stars**（2026-12-12）
+[返回排名与横向对比](README.md) · 周期内容 · [ruanyf/weekly](https://github.com/ruanyf/weekly) · **109,776 Stars**（2026-12-12） · [查找本项目原文](official-docs.html#009)
 
 适合有固定阅读习惯、希望快速了解技术变化的读者。时间索引解决找回旧内容的问题，编辑判断决定一条信息为什么值得读。
 
@@ -12,14 +12,31 @@
 
 依据为[仓库首页](https://github.com/ruanyf/weekly/blob/2343e724bfd1b93a3867ac35316e0ce8b892fb44/README.md)和[第 423 期正文](https://github.com/ruanyf/weekly/blob/2343e724bfd1b93a3867ac35316e0ce8b892fb44/docs/issue-423.md)。链接固定在默认分支 2026-12-11 的提交。
 
+## 同一条信息如何被发现和找回
+
+| 读者记得什么 | 入口和阅读动作 | 能核实到哪里 |
+| --- | --- | --- |
+| 记得大约哪一周 | GitHub 年月索引或[作者博客归档](https://www.ruanyifeng.com/blog/weekly/) | 从题名回到一期完整上下文 |
+| 记得一条讨论 | 从当期主题、文章、工具、资源、文摘等栏目进入原链接 | 区分原作者的陈述与编辑选取的理由 |
+| 记得一个工具的用途 | 翻[开发工具](https://github.com/ruanyf/weekly/blob/2343e724bfd1b93a3867ac35316e0ce8b892fb44/docs/subjects/dev.md)、[Web 工具](https://github.com/ruanyf/weekly/blob/2343e724bfd1b93a3867ac35316e0ce8b892fb44/docs/subjects/web.md)或[免费软件](https://github.com/ruanyf/weekly/blob/2343e724bfd1b93a3867ac35316e0ce8b892fb44/docs/free-software.md) | 直接到工具主页，未必能反查首次出现的期号 |
+| 想看观点变化 | 第 423 期末尾的往年回顾链接到第 376、326、276、226 期等 | 能沿作者挑选的旧文比较当时的问题 |
+
+供稿从 Issue 进入，首页还单独链接招聘讨论。投稿、刊出和长期收录有各自的入口，没有证据说明提交 Issue 就会自动进入下一期。
+
+## 内容仓库本身就是可审查的数据结构
+
+固定提交的 436 个文件由根 README、423 份期刊、8 份专题、3 份免费资源清单和一个忽略文件组成。年月属于索引层，`issue-N.md` 是正文地址，往年回顾直接链接博客，图片也可来自外部域名。复制仓库可以保存文字和链接，无法保证离线看到全部配图。
+
+这个仓库没有随刊提交独立的站点构建或自动分发脚本。不能从发布时间推断博客如何排期，也没有看到期刊到[专题资料](https://github.com/ruanyf/weekly/tree/2343e724bfd1b93a3867ac35316e0ce8b892fb44/docs/subjects)的一对一生成关系。若要支持「这条工具推荐后来怎样了」，应保存首次期号、原始 URL 和单独的复核日期，避免用今天的评价覆盖历史。
+
 ## 与本站及同类项目的异同
 
-本站 [Digest](../../documents/digest/README.md) 已有日、周、月三种入口。当前提交只有[一篇独立日报](../../documents/digest/daily/2026-05-09.md)，列有来源名称，正文中没有可点击的 HTTP Markdown 链接。周、月目录仍标为待整理，无法据此认定已有固定出刊节奏。
+本站 [Digest](../../documents/digest/README.md) 已有日、周、月三种入口。当前提交只有[一篇独立日报](../../documents/digest/daily/2026-05-09.md)，已经补上直接来源。周、月目录仍标为待整理，无法据此认定已有固定出刊节奏。
 
 **对照 [Awesome](001-awesome.md)**　Awesome 便于按主题找长期资源，周刊便于还原某个时间点的关注重点。把每期全文搬入资源页会让长期索引失去筛选作用。
 
 ## 可以在本站试什么
 
-先整理一期有原文链接的摘要，每条写清“发生了什么、为什么在意、以后去哪里查”。只有仍值得追踪的项目才加入 Awesome 或专题文章。
+现有日报与[大模型资料库](../../documents/awesome/ai/llms.md)已经双向引用。给长期条目追加复核日期和变化说明，保留原日报当时的判断。
 
 **验收方式**　一个月后，仅靠期号或标题能找到原文，并能辨认当时的观察与后续修订。先验证这一期，再决定是否承诺固定频率。
