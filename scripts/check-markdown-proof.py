@@ -29,7 +29,7 @@ TITLE_RE = re.compile(r"^title:\s*\S+", re.MULTILINE)
 FORBIDDEN_ABSOLUTE_RE = re.compile(r"(?<![A-Za-z0-9.:_-])/(Users|home)/[^\s)`]+")
 # The parent workspace requires this exact reference in the root agent guide,
 # including in temporary checkouts where a relative path would point elsewhere.
-ACCOUNT_GUIDE = "/Users/guojian/Workspace/naijoug/AGENTS.md"
+ACCOUNT_GUIDE = f"{Path.home().as_posix()}/Workspace/naijoug/AGENTS.md"
 ACCOUNT_DIRECTIVE = f"- Before external account operations, read and follow `{ACCOUNT_GUIDE}`."
 PATH_ALIASES = {
     "@leetcode": Path("documents/leetcode"),

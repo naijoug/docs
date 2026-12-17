@@ -81,7 +81,7 @@ def test_repository_guides_do_not_require_article_metadata(checker, root: Path) 
 
 def test_account_guide_exception_is_limited_to_root_directive(checker, root: Path) -> None:
     guide = root / "AGENTS.md"
-    target = "/Users/guojian/Workspace/naijoug/AGENTS.md"
+    target = checker.ACCOUNT_GUIDE
     directive = f"- Before external account operations, read and follow `{target}`."
     write(guide, f"# Rules\n\n{directive} Keep this reference.\n")
     assert checker.check_file(guide, root) == []
