@@ -10,6 +10,8 @@ index: false
 
 ## catalog
 
+- [iOS 启动时间与首屏可用性](launch.md)
+
 - [命令行](command.md)
 - [编译器](compiler.md)
 - [GCD](dispatch.md)

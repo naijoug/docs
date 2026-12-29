@@ -8,6 +8,14 @@ index: false
 
 <!-- more -->
 
+## catalog
+
+- [Flutter 手势识别与命中测试](0x07.gesture.md)
+- [Flutter 动画与可见性](0x08.animation.md)
+- [Flutter 自定义绘制与重绘边界](0x09.painting.md)
+- [Flutter 导航与返回值](0x10.navigation.md)
+- [Flutter Builder 与异步快照](0x11.builder.md)
+
 ## reference
 
 - [Flutter Widget](https://flutter.cn/docs/reference/widgets) 
@@ -19,8 +27,8 @@ index: false
 | 核心库 | 说明
 | --- | ---
 | foundation    | 基础库
-| weidgets      | 基础组件
-| meterial      | 谷歌(`Android`) 风格组件
+| widgets      | 基础组件
+| material      | 谷歌(`Android`) 风格组件
 | cupertino     | 苹果(`iOS`) 风格组件
 | gestures      | 手势
 | painting      | 绘图

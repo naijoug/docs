@@ -6,6 +6,11 @@ index: false
 
 ---
 
+## catalog
+
+- [Vue 3 响应式状态与组件生命周期](basic.md)
+- [Vue Router 参数变化与组件复用](router.md)
+
 ## reference
 
 - [Vue](https://vuejs.org) 👉🏻 [🐙](https://github.com/vuejs/core)

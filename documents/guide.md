@@ -43,6 +43,20 @@ index: false
 | 列表刷新后，状态跟着谁走？ | [Swift Codable](programming/lang/swift/basic/codable.md) → [Flutter 渲染](frontend/client/flutter/basic/0x06.rendering.md) → [JavaScript 模块化](programming/lang/javascript/basic/0x03.module.md) | 分别找出消息标识、列表项的 Key 和模块实例的作用范围。 |
 | 怎样选算法？ | [图](programmer/core/data-structure/0x09.graph.md) → [并查集](programmer/core/data-structure/0x12.union-find-disjoint-set.md) → [堆](programmer/core/data-structure/0x10.heap.md) → [动态规划](programmer/core/algorithm/0x08.dynamic-programming.md) | 求连通性、最短路径、前 k 大和最少硬币数，各需要记住哪些信息？ |
 
+## 跨语言与客户端练习
+
+从消息列表出发，每行选择两种熟悉的实现做对照。先写预期，再运行示例，最后改变一个输入检查边界。
+
+| 问题 | 阅读顺序 | 动手验证 |
+| --- | --- | --- |
+| 同一份数据如何跨语言传递？ | [五种语言对照](programming/topic/language-comparison.md) → [Swift 可选值](programming/lang/swift/basic/0x01.guide.md) → [Dart JSON](programming/lang/dart/advanced/0x05.serializable.md) → [JavaScript 空值](programming/lang/javascript/basic/javascript-x.md) → [TypeScript 收窄](programming/lang/typescript/basic/0x01.guide.md) → [Python 异常](programming/lang/python/basic/0x05.error.md) | 从 7 开始，依次输入 0、缺字段、null 和非法值，列出每步的状态。 |
+| 怎样隔离两份草稿？ | [Swift 值与引用](programming/lang/swift/basic/0x02.object-oriented.md) → [API 设计](programming/lang/swift/advanced/code-style.md) → [JavaScript 原型](programming/lang/javascript/basic/0x02.object-oriented.md) → [TypeScript 接口](programming/lang/typescript/basic/0x02.object-oriented.md) → [泛型](programming/lang/typescript/advanced/generics.md) → [Python 实例](programming/lang/python/basic/0x02.object-oriented.md) | 修改一份草稿，验证另一个用户的内容不变。 |
+| 请求乱序时保留哪份结果？ | [Swift 并发](programming/lang/swift/advanced/concurrency.md) → [Dart 超时](programming/lang/dart/advanced/0x06.network.md) → [事件循环](programming/lang/javascript/advanced/event-loop.md) → [Python 任务组](programming/lang/python/advanced/asyncio.md) | 让旧请求最后完成，再观察取消、失败和成功分别如何处理。 |
+| 列表打开慢，切换后还会丢状态？ | [iOS 启动](frontend/client/ios/advanced/launch.md) → [SwiftUI 状态](frontend/client/ios/basic/0x05.swiftui.md) → [Flutter 路由](frontend/client/flutter/basic/0x04.route.md) → [页面返回](frontend/client/flutter/widget/0x10.navigation.md) → [异步快照](frontend/client/flutter/widget/0x11.builder.md) | 记录首行可点击的时刻，再验证重排、重建和返回空值。 |
+| 提示条消失后为什么点不动？ | [手势](frontend/client/flutter/widget/0x07.gesture.md) → [动画](frontend/client/flutter/widget/0x08.animation.md) → [绘制](frontend/client/flutter/widget/0x09.painting.md) | 在动画起点、中点和终点分别检查命中区域与绘制范围。 |
+| 浏览器里如何更新一行数据？ | [浏览器](frontend/web/topic/browser.md) → [Dart Web](programming/lang/dart/advanced/0x07.web.md) → [Vue](frontend/web/vue/basic.md) → [Vue Router](frontend/web/vue/router.md) → [React](frontend/web/topic/react.md) | 分别验证点击、筛选、快速切换会话和连续更新。 |
+| 换个目录还能运行吗？ | [开发环境](programming/topic/env.md) → [Python 模块](programming/lang/python/basic/0x03.module.md) → [文件读写](programming/lang/python/basic/0x04.io.md) → [Vite 部署](frontend/web/topic/vite.md) | 区分进程工作目录、模块导入起点和浏览器资源路径。 |
+
 ## 按主题查阅
 
 - [程序员必备技能](programmer/README.md)
