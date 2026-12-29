@@ -1,12 +1,54 @@
 ---
-title: Go
-icon: hashtag
-
+title: Go 接口、协程与取消
+icon: code
 index: true
-
 ---
 
+同一段汇总代码既要读取真实上传大小，也要接入内存样本。让消费方声明一个只包含必要方法的接口，再约定谁创建通道、谁负责关闭。
+
 <!-- more -->
+
+## 让发送方拥有关闭权
+
+保存为 main.go 后运行 `go run main.go`。计数器只在接收端更新，生产者对每条记录都检查取消路径。
+
+```go
+package main
+import ("context"; "fmt")
+
+type Source interface { Sizes() []int }
+type Batch []int
+func (b Batch) Sizes() []int { return b }
+
+func total(ctx context.Context, source Source) (int, error) {
+    items := make(chan int)
+    go func() {
+        defer close(items)
+        for _, n := range source.Sizes() {
+            select {
+            case items <- n:
+            case <-ctx.Done(): return
+            }
+        }
+    }()
+    sum := 0
+    for n := range items { sum += n }
+    return sum, ctx.Err()
+}
+func main() {
+    n, err := total(context.Background(), Batch{8,8,3})
+    if err != nil || n != 19 { panic("sum") }
+    fmt.Println(n)
+}
+```
+
+Batch 是具有方法的切片类型，满足 Source 的方法集合即可传入。无缓冲通道要求收发双方配合。关闭后 range 结束，接收者可以统一检查是否取消。若返回非空错误，调用方不应把部分和当成完整结果。
+
+## 取消不是强制终止
+
+若发送和取消同时就绪，select 仍可能选中发送。若 Sizes 自身长期阻塞，只检查发送阶段也不能及时停止。真实数据源要把上下文传到实际 I/O。用 `go run -race main.go` 检查运行中遇到的共享读写，不能据一次无报告断言所有路径都安全。
+
+继续读 [Go Web 测试](../../backend/service/go.md) 和 [Go 通道](https://go.dev/tour/concurrency/2)。
 
 ## reference
 

@@ -36,6 +36,10 @@ index: false
 - [链路追踪与关键路径](traces.md)
 - [尾部延迟与线上故障定位](latency-triage.md)
 
+## 实战练习
+
+- [Go Web 请求与处理器测试](go.md)
+
 ## reference
 
 - [Supabase](https://supabase.com) 👉🏻 [🐙](https://github.com/supabase/supabase)

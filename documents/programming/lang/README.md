@@ -10,6 +10,11 @@ index: false
 
 先用[五种语言读同一份消息](../topic/language-comparison.md)比较字段缺失、空值和零。再按语言选择练习。
 
+## 实战练习
+
+- [Go 接口、协程与取消](go.md)
+- [Rust 所有权、借用与并发](rust.md)
+
 ## catalog
 
 - [Swift](swift/README.md) · [类型](swift/basic/0x01.guide.md) → [协议](swift/basic/0x02.object-oriented.md) → [并发](swift/advanced/concurrency.md) → [命名](swift/advanced/code-style.md)

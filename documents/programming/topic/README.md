@@ -16,6 +16,10 @@ icon: mug-saucer
 - [安全重构与行为对照](safe-refactoring.md)
 - [从模块边界到服务拆分](architecture-evolution.md)
 
+## 实战练习
+
+- [分片上传实验 · 三种客户端恢复同一次传输](upload-clients.md)
+
 ## catalog
 
 - [五种语言读同一份消息](language-comparison.md)

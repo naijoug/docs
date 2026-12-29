@@ -96,6 +96,14 @@ index: false
 | 软件工程 | 依次验证行为、环境和模块边界 | [单元测试与集成测试的边界](programming/topic/test-boundaries.md) · [全部章节](programming/topic/README.md) |
 | 可观测性 | 用同一批请求比较错误率和尾部延迟 | [日志、指标与服务目标](backend/service/service-signals.md) · [全部章节](backend/service/README.md) |
 
+## 客户端与语言实验
+
+先运行[分片上传实验 · 三种客户端恢复同一次传输](programming/topic/upload-clients.md)，按分片确认、丢失确认、取消三条路径比较行为。再选一个方向继续。
+
+- [iOS 内存排查与页面生命周期](frontend/client/ios/advanced/memory-lab.md) · [Flutter 卡顿定位与布局实验](frontend/client/flutter/basic/performance.md)
+- [TypeScript 接口边界与类型映射](programming/lang/typescript/advanced/api-client.md) · [Python 装饰器、生成器与资源管理](programming/lang/python/advanced/pipeline.md)
+- [Go 接口、协程与取消](programming/lang/go.md) · [Go Web 请求与处理器测试](backend/service/go.md) · [Rust 所有权、借用与并发](programming/lang/rust.md)
+
 ## 按主题查阅
 
 - [程序员必备技能](programmer/README.md)
