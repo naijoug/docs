@@ -16,6 +16,14 @@ index: false
 - **按方法练习**　从[解题专题](solutions/README.md)选方法，或从[算法目录](../programmer/core/algorithm/README.md)补原理。
 - **跟着书练**　[书籍题集](books/README.md)收录《剑指 Offer》和《程序员面试金典》的分章入口。
 
+## 从题目差异选择方法
+
+[十组解题练习](solutions/README.md)收录 30 道对照题。每次选一组，先独立推演再看代码。
+
+- 先看一个字符如何改变答案。比较[有效括号和最长有效片段](solutions/bracket-boundaries.md)。
+- 再改一条输出规则。比较[同坐标节点的两种顺序](solutions/vertical-order.md)。
+- 最后改变交易约束。用[同一组价格](solutions/stock-states.md)分别加入次数限制、冷冻期和手续费。
+
 ## 两组入门练习
 
 | 先做 | 再做 | 核对重点 |

@@ -57,6 +57,16 @@ index: false
 | 浏览器里如何更新一行数据？ | [浏览器](frontend/web/topic/browser.md) → [Dart Web](programming/lang/dart/advanced/0x07.web.md) → [Vue](frontend/web/vue/basic.md) → [Vue Router](frontend/web/vue/router.md) → [React](frontend/web/topic/react.md) | 分别验证点击、筛选、快速切换会话和连续更新。 |
 | 换个目录还能运行吗？ | [开发环境](programming/topic/env.md) → [Python 模块](programming/lang/python/basic/0x03.module.md) → [文件读写](programming/lang/python/basic/0x04.io.md) → [Vite 部署](frontend/web/topic/vite.md) | 区分进程工作目录、模块导入起点和浏览器资源路径。 |
 
+## 算法对照练习
+
+[十组专题与 30 道题](leetcode/solutions/README.md)按解题时需要作出的判断分组。第一遍先预测，第二遍换一个条件再做。
+
+| 可用时间 | 练习 | 核对方法 |
+| --- | --- | --- |
+| 10 分钟 | [括号与边界](leetcode/solutions/bracket-boundaries.md) | 对同一个串分别回答全串是否合法、最长有效片段有多长 |
+| 20 分钟 | [连续区间与窗口](leetcode/solutions/window-and-prefix.md) | 逐窗扫描一次，再与单调队列的每一步比较 |
+| 30 分钟 | [从遍历重建树](leetcode/solutions/tree-intervals.md) → [垂直遍历](leetcode/solutions/vertical-order.md) | 重建后生成输入序列，再把两个同位置的值对调，检查输出顺序 |
+
 ## 按主题查阅
 
 - [程序员必备技能](programmer/README.md)
