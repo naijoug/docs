@@ -16,6 +16,7 @@ npx -y pnpm@8.15.9 run docs:clean-dev
 ## Layout
 
 - `.vuepress/config.ts`：VuePress 主配置，显式设置 `public` 到本目录，并在 `onGenerated` 中修补本地搜索 worker 产物以兼容经典 Web Worker 加载。
+- `.vuepress/client.ts` 通过 `clientConfigFile` 加载。搜索结果按完整页名、完整小标题、部分页名、其余命中依次显示，组内保留原有排序。
 - `.vuepress/components/`：页面中直接引入的自定义 Vue 交互组件（如 `BinarySearchDemo.vue`）。
 - `.vuepress/theme/`：Theme Hope 导航、侧边栏、插件配置；顶层内容包括 knowledge sections、`awesome/` 和 `digest/`。
 - `.vuepress/public/`：网站公共静态资源。
@@ -53,6 +54,14 @@ Builder.page("Page Title", "page/")
 `children: "structure"` 自动读取文件结构；手动数组需要显式维护条目。自动侧边栏之外，文章内的 README catalog 仍需要同步。
 
 ## Verification and maintenance
+
+### 检查全文搜索
+
+用 `docs:dev` 打开文档目录。搜索“进程与线程”，第一项应为同名文章。再搜“手算单核调度”，点击第一条结果应定位到该小节。用正文中的“缺页”确认仍能查到内存管理文章。
+
+开发环境中，浏览器直接请求 Slimsearch 的 `dist/worker/dev.js`。Vite 文件访问范围保留文档根目录，并额外允许该入口文件的真实路径。升级插件后若搜索没有响应，核对入口文件位置、开发服务器日志和浏览器请求状态。生产构建使用单独生成的 `slimsearch.worker.js`。
+
+### 构建和维护
 
 修改导航、排序、主题或特殊渲染语法后运行 `docs:build`，再用 `docs:dev` 检查受影响页面。普通 README 文案改动按根目录 AGENTS.md 的 Markdown 检查即可。只有出现缓存陈旧问题时才用 `docs:clean-dev`。
 

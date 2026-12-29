@@ -4,6 +4,10 @@ import { fs, getDirname, path } from "vuepress/utils";
 import theme from "./theme/theme.js";
 
 const __dirname = getDirname(import.meta.url);
+const searchWorker = path.resolve(
+  __dirname,
+  "../node_modules/@vuepress/plugin-slimsearch/dist/worker/dev.js",
+);
 
 // @vuepress/plugin-slimsearch@2.0.0-rc.128 emits ESM import/export syntax and an
 // unreplaced second __SLIMSEARCH_SORT_STRATEGY__ token inside slimsearch.worker.js,
@@ -31,6 +35,7 @@ const fixSlimsearchWorkerPlugin = () => ({
 
 export default defineUserConfig({
   base: "/docs/",
+  clientConfigFile: path.resolve(__dirname, "./client.ts"),
   public: path.resolve(__dirname, "./public"),
 
   lang: "zh-CN",
@@ -39,6 +44,12 @@ export default defineUserConfig({
 
   bundler: viteBundler({
     viteOptions: {
+      server: {
+        fs: {
+          // The browser requests this worker directly at its real pnpm path.
+          allow: [".", fs.realpathSync(searchWorker)],
+        },
+      },
       // Keep SSR on the same Vue instance as VuePress's renderToString.
       environments: {
         ssr: {
