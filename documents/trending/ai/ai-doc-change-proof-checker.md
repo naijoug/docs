@@ -32,7 +32,7 @@ AI 协作写文档时，最容易把“写完了”误判成“可交付”：�
 
 ## 使用方式
 
-脚本源码放在 [scripts/check-markdown-proof.py](../../../scripts/check-markdown-proof.py)。在 `docs/` 仓库内运行：
+脚本源码放在 [scripts/check-markdown-proof.py](https://github.com/naijoug/docs/blob/main/scripts/check-markdown-proof.py)。在 `docs/` 仓库内运行：
 
 ```bash
 python3 scripts/check-markdown-proof.py

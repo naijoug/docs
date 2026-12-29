@@ -1,5 +1,5 @@
 ---
-title: HMTL
+title: HTML
 icon: hashtag
 
 index: false
@@ -7,6 +7,8 @@ index: false
 ---
 
 <!-- more -->
+
+[HTML 基础与表单](0x01.html.md)
 
 ## reference
 

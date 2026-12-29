@@ -90,6 +90,30 @@ The `@leetcode` alias points to `documents/leetcode/`. The proof checker verifie
 4. For a new top-level section, consult the renderer guide for sidebar and navbar configuration.
 5. Run checks for the changed scope from the matrix in AGENTS.md. Review the content itself; passing path checks does not prove factual accuracy.
 
+## Content quality checks
+
+Run these from the repository root. The inventory and link checks read files only. The example runner executes the selected article code, so review changes to its inputs first.
+
+```bash
+python3 -B scripts/check-content-health.py
+python3 -B scripts/test-doc-quality.py
+python3 -B scripts/check-examples.py
+# After the VuePress build
+python3 -B scripts/check-built-links.py
+```
+
+### Review the backlog
+
+The inventory scans `documents/` for empty fenced blocks, empty leaf headings, placeholder text and empty articles. In the problem bank it compares the heading, region, linked number, difficulty marker, explanation, code and ✅ status. A checked solution needs both an explanation and nonempty code. Review unmarked implementations before adding a check mark. These are structural checks. They cannot prove that an answer is correct.
+
+Use `--list` to see every finding with its source line. The default command fails for additions to [the reviewed inventory](scripts/content-health-baseline.txt). Entries are keyed by path, rule and section or problem number, with duplicates counted separately. Resolving an issue in one section does not excuse a new issue elsewhere. After fixing old entries, run `python3 -B scripts/check-content-health.py --prune` and review the removed lines. This command never accepts new findings. Use `--strict` to treat all remaining findings as failures.
+
+### Verify executable examples
+
+The [example runner](scripts/check-examples.py) selects standalone Python blocks by article and Java solutions by problem number. Use Python 3.11+ and JDK 17 or newer. Pass `--only python` or `--only java` to run one group. Registered Python blocks must contain assertions. Java cases supply imports, judge data types and expected results. Register new examples only when they run offline without user data or credentials. Missing blocks, failed assertions, compilation errors and timeouts fail the check.
+
+Temporary directories and a minimal environment keep test runs independent. They do not sandbox arbitrary code. CI runs the examples in a separate read-only job without persisted checkout credentials. The [renderer guide](web/vuepress/README.md) covers built links and local preview.
+
 ## Reviewing instruction changes
 
 Use representative tasks to assess a changed rule. This table is a review/evaluation checklist, not a requirement to execute all six tasks after every edit.

@@ -31,7 +31,6 @@ index: true
 
 - [Skills For Real Engineers](https://github.com/mattpocock/skills)
     > Skills for Real Engineers. Straight from my .claude directory.
-- []()
     
 ------
 

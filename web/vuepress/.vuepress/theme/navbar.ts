@@ -20,7 +20,7 @@ export default navbar([
           "swift/",
           "java/",
           "dart/",
-          "python",
+          "python/",
         ]
       },
       { // 概念知识
@@ -49,8 +49,8 @@ export default navbar([
         text: "", link: "web/", prefix: "web/",
         children: [
           "html/",
-          "vue",
-          "react",
+          "vue/",
+          "react/",
         ],
       },
     ],

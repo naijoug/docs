@@ -14,6 +14,8 @@ on:
       - '.github/pull_request_template.md'
       - '.github/ISSUE_TEMPLATE/ai-coding-audit.yml'
       - '.github/workflows/verify-docs.yml'
+      - '.github/workflows/docs-examples.yml'
+      - '.github/workflows/deploy-docs.yml'
   pull_request:
     paths:
       - 'documents/**'
@@ -25,12 +27,19 @@ on:
       - '.github/pull_request_template.md'
       - '.github/ISSUE_TEMPLATE/ai-coding-audit.yml'
       - '.github/workflows/verify-docs.yml'
+      - '.github/workflows/docs-examples.yml'
+      - '.github/workflows/deploy-docs.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  examples:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/docs-examples.yml
+
   markdown-proof:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -42,6 +51,7 @@ jobs:
         run: |
           python3 -B scripts/test-check-markdown-proof.py
           python3 -B scripts/test-check-ai-catalog.py
+          python3 -B scripts/test-doc-quality.py
 
       # A full lightweight baseline also catches incoming links to deleted pages.
       # Do not compare against HEAD in a clean CI checkout: that selects no files.
@@ -50,6 +60,9 @@ jobs:
           python3 -B scripts/check-markdown-proof.py
           documents AGENTS.md CONTRIBUTING.md README.md
           web/vuepress/README.md .github/pull_request_template.md
+
+      - name: Content health
+        run: python3 -B scripts/check-content-health.py
 
       - name: AI catalog
         run: python3 -B scripts/check-ai-catalog.py
@@ -83,6 +96,9 @@ jobs:
         env:
           NODE_OPTIONS: --max_old_space_size=8192
         run: pnpm run docs:build
+
+      - name: Verify all rendered links and anchors
+        run: python3 -B scripts/check-built-links.py
 
       - name: Smoke-check generated search index and pages
         run: |

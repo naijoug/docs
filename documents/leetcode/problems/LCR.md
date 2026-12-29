@@ -137,7 +137,7 @@ class Solution {
 
 ------
 
-## 147
+## 147 ✅
 
 // #region 147
 
@@ -160,6 +160,8 @@ class Solution {
 
 @tab dart
 ```dart
+import 'dart:math' show min;
+
 class MinStack {
 
   List<int> _list = [];

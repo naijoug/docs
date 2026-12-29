@@ -18,8 +18,8 @@ export const frontend = arraySidebar([
     text: "Web 端", icon: "globe", link: "web/", prefix: "web/",
     collapsible: true, children: [
       Builder.structure("HTML", "html/"),
-      "vue",
-      "react",
+      Builder.structure("Vue", "vue/"),
+      Builder.structure("React", "react/"),
       Builder.structure("专题", "topic/"),
       Builder.structure("包管理", "package/"),
       Builder.structure("工具箱", "tool/"),

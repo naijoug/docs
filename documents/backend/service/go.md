@@ -27,7 +27,7 @@ index: true
     
 ## frameworks
 
-- [go-zero](https://go-zero.dev) 👉🏻 [🐙]()
+- [go-zero](https://go-zero.dev) 👉🏻 [🐙](https://github.com/zeromicro/go-zero)
     > A cloud-native Go microservices framework with cli tool for productivity.
 - [Gorm](https://gorm.io/) 👉🏻 [🐙](https://github.com/go-gorm/gorm)
     > The fantastic ORM library for Golang, aims to be developer friendly

@@ -5,8 +5,8 @@ export const programmer = arraySidebar([
   {
     text: "数据结构 + 算法", icon: "infinity", link: "core/", prefix: "core/",
     collapsible: true, children: [
-      Builder.structure("数据结构", "data-structure"),
-      Builder.structure("算法", "algorithm"),
+      Builder.structure("数据结构", "data-structure/"),
+      Builder.structure("算法", "algorithm/"),
     ]
   },
   {

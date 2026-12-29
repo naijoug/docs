@@ -119,7 +119,7 @@ highlights:
       - title: Vue
         icon: hashtag
         details: 
-        link: /frontend/web/vue
+        link: /frontend/web/vue/
       
       - title: React
         icon: hashtag

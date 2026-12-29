@@ -10,7 +10,7 @@ export const trending = arraySidebar([
     text: "区块链", icon: "boxes-stacked", link: "blockchain/", prefix: "blockchain/",
     collapsible: true, children: [
       Builder.structure("比特币", "bitcoin/"),
-      Builder.structure("以太坊", "ethereum"),
+      Builder.structure("以太坊", "ethereum/"),
       Builder.structure("EOS", "eos/"),
     ],
   },

@@ -59,7 +59,13 @@ Builder.page("Page Title", "page/")
 
 用 `docs:dev` 打开文档目录。搜索“进程与线程”，第一项应为同名文章。再搜“手算单核调度”，点击第一条结果应定位到该小节。用正文中的“缺页”确认仍能查到内存管理文章。
 
-开发环境中，浏览器直接请求 Slimsearch 的 `dist/worker/dev.js`。Vite 文件访问范围保留文档根目录，并额外允许该入口文件的真实路径。升级插件后若搜索没有响应，核对入口文件位置、开发服务器日志和浏览器请求状态。生产构建使用单独生成的 `slimsearch.worker.js`。
+开发服务器刚启动时，浏览器可能在 Vite 分析客户端依赖之前直接请求路由表或搜索脚本。除文档根目录外，配置逐个放行生成的 `.vuepress/.temp/internal/routes.js` 和 Slimsearch 的 `dist/worker/dev.js` 真实路径。首次打开页面或搜索失败时先检查这两个请求的响应和开发服务器日志。生产构建使用单独生成的 `slimsearch.worker.js`。
+
+### 核对静态页面和锚点
+
+构建后回到仓库根目录运行 `python3 -B scripts/check-built-links.py`。检查器遍历构建目录中所有 HTML 的链接，解析相对路径、`/docs/` 站内路径和本站完整地址。目录链接要有对应的 `index.html`，HTML 片段要能匹配目标页的 ID 或具名锚点。空地址、缺失文件和缺失锚点会使检查失败。相同错误合并报告，并附来源页。检查器不会请求外站，也不会执行客户端脚本。
+
+目录导航使用末尾带斜杠的路径，例如 `python/`。HTML 教程保留源文件 `0x01.html.md`，通过 permalink 发布到 `/frontend/web/html/0x01.html`，旧的双后缀地址通过 redirectFrom 跳转。调整页面地址时，还要在本地预览中验证菜单、目录页和旧地址。
 
 ### 构建和维护
 

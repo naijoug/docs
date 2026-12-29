@@ -9,7 +9,13 @@ permissions:
   contents: write
 
 jobs:
+  examples:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/docs-examples.yml
+
   deploy-gh-pages:
+    needs: examples
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -22,12 +28,16 @@ jobs:
         run: |
           python3 -B scripts/test-check-markdown-proof.py
           python3 -B scripts/test-check-ai-catalog.py
+          python3 -B scripts/test-doc-quality.py
 
       - name: Published content and repository guides
         run: >-
           python3 -B scripts/check-markdown-proof.py
           documents AGENTS.md CONTRIBUTING.md README.md
           web/vuepress/README.md .github/pull_request_template.md
+
+      - name: Content health
+        run: python3 -B scripts/check-content-health.py
 
       - name: AI catalog
         run: python3 -B scripts/check-ai-catalog.py
@@ -54,6 +64,9 @@ jobs:
         run: |-
           pnpm run docs:build
           > .vuepress/dist/.nojekyll
+
+      - name: Verify all rendered links and anchors
+        run: python3 -B scripts/check-built-links.py
 
       - name: Deploy
         uses: JamesIves/github-pages-deploy-action@v4

@@ -4,6 +4,7 @@ import { fs, getDirname, path } from "vuepress/utils";
 import theme from "./theme/theme.js";
 
 const __dirname = getDirname(import.meta.url);
+const base = "/docs/";
 const searchWorker = path.resolve(
   __dirname,
   "../node_modules/@vuepress/plugin-slimsearch/dist/worker/dev.js",
@@ -34,7 +35,8 @@ const fixSlimsearchWorkerPlugin = () => ({
 });
 
 export default defineUserConfig({
-  base: "/docs/",
+  base,
+  head: [["link", { rel: "icon", href: `${base}favicon.ico` }]],
   clientConfigFile: path.resolve(__dirname, "./client.ts"),
   public: path.resolve(__dirname, "./public"),
 
@@ -46,8 +48,13 @@ export default defineUserConfig({
     viteOptions: {
       server: {
         fs: {
-          // The browser requests this worker directly at its real pnpm path.
-          allow: [".", fs.realpathSync(searchWorker)],
+          // A cold browser can request the routes and worker before Vite
+          // discovers them through the client import graph.
+          allow: [
+            ".",
+            path.resolve(__dirname, ".temp/internal/routes.js"),
+            fs.realpathSync(searchWorker),
+          ],
         },
       },
       // Keep SSR on the same Vue instance as VuePress's renderToString.
