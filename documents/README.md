@@ -15,6 +15,10 @@ actions:
     link: ./guide.html
     type: primary
 
+  - text: 学习中心
+    icon: lightbulb
+    link: ./learn.html
+
   - text: 练习二分查找
     icon: code
     link: ./programmer/core/algorithm/0x02.search.html

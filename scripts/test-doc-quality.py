@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Disposable fixtures for the source inventory, example runner and built site."""
 import importlib.util
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -64,6 +65,13 @@ class RenderedLinks(Fixture):
         self.assertIn("missing anchor: page.html#lost", errors)
         self.assertIn("missing file: empty/index.html", errors)
 
+    def test_publish_link_summary(self):
+        self.write("index.html", '<a href="/docs/#ok">go</a><h1 id="ok">title</h1>')
+        subprocess.run([sys.executable, "-B", links.__file__, "--report", str(self.root)],
+                       check=True, capture_output=True)
+        self.assertEqual(json.loads((self.root / "link-health.json").read_text()),
+                         {"pages": 1, "targets": 1, "errors": 0})
+
     def test_missing_build_is_not_success(self):
         self.assertTrue(links.check(self.root)[2])
 
@@ -124,6 +132,8 @@ class Health(Fixture):
         key = next(health.findings("guide.md", source)).key
         base = self.write("content-health-baseline.txt", key + "\n")
         self.assertEqual(run().returncode, 0)
+        report = json.loads(run("--json").stdout)
+        self.assertEqual(report, [dict(rule="empty-code", scope="A / js", path="guide.md", line=2)])
         self.assertNotEqual(run("--strict").returncode, 0)
         self.write("documents/guide.md", source + source)
         self.assertNotEqual(run().returncode, 0)

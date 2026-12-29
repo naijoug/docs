@@ -98,13 +98,14 @@ jobs:
         run: pnpm run docs:build
 
       - name: Verify all rendered links and anchors
-        run: python3 -B scripts/check-built-links.py
+        run: python3 -B scripts/check-built-links.py --report
 
       - name: Smoke-check generated search index and pages
         run: |
           python3 -B - <<'PY'
           from pathlib import Path
           import re
+          import json
 
           dist = Path("web/vuepress/.vuepress/dist")
           worker = dist / "slimsearch.worker.js"
@@ -116,7 +117,20 @@ jobs:
           for term in ("二分", "查找", "双指针"):
               assert term in worker_text, f"Missing Chinese term {term!r} in slimsearch.worker.js"
 
+          hub = (dist / "learn.html").read_text(encoding="utf-8")
+          assert "知识地图" in hub and "knowledge.json" not in hub, "Learning hub preload regression"
+          assert json.loads((dist / "knowledge.json").read_text(encoding="utf-8")), "Missing answer passages"
+          assert json.loads((dist / "link-health.json").read_text(encoding="utf-8"))["errors"] == 0
+          questions = json.loads((dist.parent / ".temp/practice.json").read_text(encoding="utf-8"))
+          assert questions, "Missing practice questions"
+          for q in questions:
+              page_path, anchor = q["url"].split("#", 1)
+              page = (dist / page_path.removeprefix("/docs/")).read_text(encoding="utf-8")
+              assert f'id="{anchor}"' in page, f'Unreachable question: {q["id"]}'
+
           key_pages = [
+              dist / "learn.html",
+              dist / "leetcode/training.html",
               dist / "guide.html",
               dist / "leetcode/solutions/two-pointer.html",
               dist / "programmer/core/algorithm/0x02.search.html",

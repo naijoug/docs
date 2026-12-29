@@ -2,7 +2,7 @@ import { navbar } from "vuepress-theme-hope";
 
 export default navbar([
   { // 程序员必备技能
-    text: "", link: "/programmer/", prefix: "/programmer/",
+    text: "基础", link: "/programmer/", prefix: "/programmer/",
     children: [
       { text: "数据结构 + 算法", icon: "infinity", link: "core/" },
       { text: "网络知识", icon: "sitemap", link: "network/" },
@@ -12,19 +12,21 @@ export default navbar([
     ]
   },
   { // 编程知识
-    text: "", link: "/programming/", prefix: "/programming/",
+    text: "编程", link: "/programming/", prefix: "/programming/",
     children: [
       { // 编程语言
-        text: "", link: "lang/", prefix: "lang/",
+        text: "编程语言", link: "lang/", prefix: "lang/",
         children: [
           "swift/",
           "java/",
           "dart/",
           "python/",
+          "javascript/",
+          "typescript/",
         ]
       },
       { // 概念知识
-        text: "", link: "topic/", prefix: "topic/",
+        text: "概念知识", link: "topic/", prefix: "topic/",
         children: [
           "paradigm",
           "code-style",
@@ -35,10 +37,10 @@ export default navbar([
     ]
   },
   { // 前端知识
-    text: "", link: "/frontend/", prefix: "/frontend/",
+    text: "前端", link: "/frontend/", prefix: "/frontend/",
     children: [
       { // 客户端
-        text: "", link: "client/", prefix: "client/",
+        text: "客户端", link: "client/", prefix: "client/",
         children: [
           "ios/",
           "android/",
@@ -46,7 +48,7 @@ export default navbar([
         ],
       },
       { // Web 端
-        text: "", link: "web/", prefix: "web/",
+        text: "Web 端", link: "web/", prefix: "web/",
         children: [
           "html/",
           "vue/",
@@ -56,7 +58,7 @@ export default navbar([
     ],
   },
   { // 后端知识
-    text: "", "link": "/backend/", prefix: "/backend/",
+    text: "后端", "link": "/backend/", prefix: "/backend/",
     children: [
       "server/",
       "database/",
@@ -66,6 +68,7 @@ export default navbar([
   {
     text: "练习", icon: "book",
     children: [
+      { text: "学习中心", icon: "lightbulb", link: "/learn.html" },
       { text: "学习路线", link: "/guide.html" },
       { text: "刷题训练", link: "/leetcode/training.html" },
       { text: "面试题", link: "/interview/" },
@@ -74,7 +77,7 @@ export default navbar([
     ],
   },
   { // 热门技术
-    text: "", link: "/trending/", prefix: "/trending/",
+    text: "热门", link: "/trending/", prefix: "/trending/",
     children: [
       "ai/",
       "blockchain/",

@@ -1,3 +1,5 @@
+import { defineClientConfig } from "vuepress/client";
+import ReadingActions from "./components/ReadingActions.vue";
 import { defineSearchConfig } from "@vuepress/plugin-slimsearch/client";
 
 // Slimsearch separates Chinese query terms with spaces after segmentation.
@@ -31,4 +33,8 @@ defineSearchConfig({
   },
 });
 
-export default {};
+export default defineClientConfig({
+  enhance({ app }) {
+    app.component("ReadingActions", ReadingActions);
+  },
+});

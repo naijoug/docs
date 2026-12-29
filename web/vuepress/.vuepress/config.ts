@@ -2,6 +2,7 @@ import { defineUserConfig } from "vuepress";
 import { viteBundler } from "@vuepress/bundler-vite";
 import { fs, getDirname, path } from "vuepress/utils";
 import { preparePractice } from "./study-data.js";
+import { learningPages, prepareLearning } from "./learning-data.js";
 import theme from "./theme/theme.js";
 
 const __dirname = getDirname(import.meta.url);
@@ -38,7 +39,14 @@ const fixSlimsearchWorkerPlugin = () => ({
 export default defineUserConfig({
   base,
   head: [["link", { rel: "icon", href: `${base}favicon.ico` }]],
-  onPrepared: preparePractice,
+  extendsPage: learningPages,
+  async onPrepared(app) {
+    await Promise.all([preparePractice(app), prepareLearning(app)]);
+  },
+  async onGenerated(app) {
+    // A separate file keeps the full-text index out of VuePress's module preloads.
+    await fs.copyFile(app.dir.temp("knowledge.json"), app.dir.dest("knowledge.json"));
+  },
   clientConfigFile: path.resolve(__dirname, "./client.ts"),
   public: path.resolve(__dirname, "./public"),
 

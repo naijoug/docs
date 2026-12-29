@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
@@ -140,6 +141,7 @@ def scan(root):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--json", action="store_true", help="emit the current inventory as JSON")
     cli.add_argument("--list", action="store_true", help="show existing findings too")
     cli.add_argument("--strict", action="store_true", help="ignore baseline and report all debt")
     cli.add_argument("--prune", action="store_true", help="remove resolved exceptions only")
@@ -150,6 +152,9 @@ def main():
         rows = list(scan(Path("documents")))
     except ValueError as exc:
         cli.error(str(exc))
+    if args.json:
+        print(json.dumps([vars(row) for row in rows], ensure_ascii=False))
+        return 0
     existing = Counter(BASELINE.read_text(encoding="utf-8").splitlines())
     current = Counter(r.key for r in rows)
     if args.prune:

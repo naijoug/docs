@@ -34,6 +34,16 @@ npx -y pnpm@8.15.9 run docs:clean-dev
 - [.vuepress/theme/theme.ts](.vuepress/theme/theme.ts) 配置 hostname、`docsDir: "documents"`、FontAwesome 图标、`slimsearch` 本地全文搜索（基于 `@vuepress/plugin-slimsearch`，使用站点 `zh-CN` 语言与 `Intl.Segmenter` 分词，构建产物生成 `.vuepress/dist/slimsearch.worker.js`）和 Giscus；Markdown 扩展位于 `markdown` 配置中。
 - 代码 tabs、details、include 等内容写法见 [贡献指南](../../CONTRIBUTING.md)。新增依赖某插件的语法前检查实际配置；例如 Mermaid 当前未启用。
 
+## 学习中心与刷题训练
+
+- `documents/learn.md` 加载学习中心。首页和“练习”菜单都可进入。知识路线与自测题放在 `.vuepress/components/lessons.ts`，按顺序定义先修关系。构建会检查每个目标页面是否存在。
+- `documents/leetcode/training.md` 使用 `.vuepress/study-data.ts` 在准备阶段从题库生成训练索引。新增题目时，题头、region 和原题链接的编号需一致。新题解以加粗的方法名开头，历史题目在 methods 中维护分类。训练页的前四批按方法和题号取样，其余保留在进阶组。
+- `.vuepress/learning-data.ts` 给文章添加阅读记录和关联阅读。目录、模板和根页面不记录。进度按站点页面路径和题号分别保存在浏览器，切换域名、端口或浏览器后不会同步。存储受限时界面会提示。改变文章路径时应考虑旧进度的迁移。
+- 问答索引在构建时从已发布文章中提取段落与列表，跳过资源集合、简报、代码块与过短片段。构建时发布为单独的 knowledge.json，首次提问时按需加载，浏览器用中文相邻双字和英文词在标题、章节及正文中检索。显示最多三份原文和出处，不向模型提交问题。搜索结果可能漏掉同义词，也不保证原文仍有效。
+- 构建与开发预览需要 Python 3.11+。准备页面时调用 `scripts/check-content-health.py --json` 读取当前内容清单。若编辑过程中新索引没有更新，重新启动预览。生产构建后从仓库根目录执行 `python3 -B scripts/check-built-links.py --report`，会在构建目录写入 link-health.json。CI 和发布工作流都执行这一步。开发预览或没有报告时不宣称链接已通过。
+
+验证时从首页进入学习中心，选择路线、展开答案、标记并刷新。用“错题”与“掌握”确认题库记录独立。问答用“什么是 KV Cache”检查原文与小节链接。动手实验先试窗口大于数组的错误输入，再把窗口设为 3，确认默认数组的最大值输出为 4、5、5、5、6、6。
+
 ## Sidebar and navigation
 
 入口是 [.vuepress/theme/sidebar/sidebar.ts](.vuepress/theme/sidebar/sidebar.ts)，各知识分区有独立配置。新增顶层分区时也检查 [.vuepress/theme/navbar.ts](.vuepress/theme/navbar.ts)。

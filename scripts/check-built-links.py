@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from collections import defaultdict
 from html.parser import HTMLParser
 from pathlib import Path
@@ -86,7 +87,12 @@ def check(dist: Path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dist", nargs="?", type=Path, default=DIST)
-    count, links, errors = check(parser.parse_args().dist)
+    parser.add_argument("--report", action="store_true", help="publish summary in dist")
+    args = parser.parse_args()
+    count, links, errors = check(args.dist)
+    if args.report and args.dist.is_dir():
+        summary = dict(pages=count, targets=links, errors=len(errors))
+        (args.dist / "link-health.json").write_text(json.dumps(summary) + "\n", encoding="utf-8")
     for problem, sources in sorted(errors.items()):
         print(f"{problem} ({len(sources)} pages): {', '.join(sorted(sources)[:3])}")
     print(f"Built links: {count} pages, {links} local targets, {len(errors)} errors")
