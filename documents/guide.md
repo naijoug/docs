@@ -83,6 +83,19 @@ index: false
 
 **动手入口**　[用 Python 在本地排查四道问答题](trending/ai/offline-rag-lab.md)。无需联网和模型账号，先预测第 3 到第 6 行输出，再运行对照。
 
+## 从操作系统到线上排障
+
+以团队资料库为例，每次选择一个现象，先记录能推翻自己判断的观察结果，再打开入口做对照。
+
+| 方向 | 任务 | 入口 |
+| --- | --- | --- |
+| 操作系统 | 从等待时间判断任务在排队、阻塞还是计算 | [CPU 调度与排队时间](programmer/system/cpu-scheduling.md) · [全部章节](programmer/system/README.md) |
+| 网络 | 定位一次切换地址后的慢请求 | [DNS 解析与切换延迟](programmer/network/dns-resolution.md) · [全部章节](programmer/network/README.md) |
+| 数据库 | 复现名额争抢并检查查询计划 | [B+ 树索引与页面访问](backend/database/btree-pages.md) · [全部章节](backend/database/README.md) |
+| 分布式系统 | 推演重复投递和部分成功 | [复制延迟与写后读](backend/service/replica-consistency.md) · [全部章节](backend/service/README.md) |
+| 软件工程 | 依次验证行为、环境和模块边界 | [单元测试与集成测试的边界](programming/topic/test-boundaries.md) · [全部章节](programming/topic/README.md) |
+| 可观测性 | 用同一批请求比较错误率和尾部延迟 | [日志、指标与服务目标](backend/service/service-signals.md) · [全部章节](backend/service/README.md) |
+
 ## 按主题查阅
 
 - [程序员必备技能](programmer/README.md)

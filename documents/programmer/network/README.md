@@ -8,6 +8,16 @@ index: false
 
 <!-- more -->
 
+## 网络原理与实践
+
+定位一次切换地址后的慢请求。
+
+- [DNS 解析与切换延迟](dns-resolution.md)
+- [TCP 拥塞控制与流量控制](tcp-congestion.md)
+- [HTTP/2 与 HTTP/3 的多路复用](http-multiplexing.md)
+- [CDN 缓存键与失效](cdn-cache.md)
+- [反向代理与负载均衡](proxy-balancing.md)
+
 ## reference
 
 - [IANA](https://www.iana.org/)

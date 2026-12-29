@@ -7,6 +7,15 @@ icon: mug-saucer
 
 <!-- more -->
 
+## 软件工程原理与实践
+
+依次验证行为、环境和模块边界。
+
+- [单元测试与集成测试的边界](test-boundaries.md)
+- [依赖锁定与可复现构建](dependency-locks.md)
+- [安全重构与行为对照](safe-refactoring.md)
+- [从模块边界到服务拆分](architecture-evolution.md)
+
 ## catalog
 
 - [五种语言读同一份消息](language-comparison.md)

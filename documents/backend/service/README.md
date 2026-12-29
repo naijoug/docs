@@ -19,6 +19,23 @@ index: false
 
 **验证方法**　给每一条链路选一个操作，假设服务端刚刚成功、客户端还没收到响应就断网。写下重试时沿用的标识、需要回查的权威记录和不能重复产生的结果。
 
+## 分布式系统原理与实践
+
+推演重复投递和部分成功。
+
+- [复制延迟与写后读](replica-consistency.md)
+- [分片键与热点迁移](sharding.md)
+- [消息队列的确认、重投与积压](queue-delivery.md)
+- [分布式事务与 Saga 补偿](saga.md)
+
+## 可观测性原理与实践
+
+用同一批请求比较错误率和尾部延迟。
+
+- [日志、指标与服务目标](service-signals.md)
+- [链路追踪与关键路径](traces.md)
+- [尾部延迟与线上故障定位](latency-triage.md)
+
 ## reference
 
 - [Supabase](https://supabase.com) 👉🏻 [🐙](https://github.com/supabase/supabase)

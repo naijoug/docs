@@ -9,6 +9,17 @@ icon: microchip
 
 <!-- more -->
 
+## 操作系统原理与实践
+
+从等待时间判断任务在排队、阻塞还是计算。
+
+- [CPU 调度与排队时间](cpu-scheduling.md)
+- [虚拟内存与缺页](virtual-memory.md)
+- [页表、TLB 与地址翻译](page-tables.md)
+- [系统调用与短读取](system-calls.md)
+- [文件系统与可靠替换](filesystem-durability.md)
+- [I/O 多路复用与事件循环](io-multiplexing.md)
+
 ## catalog
 
 - [进程与线程](process-thread.md)
