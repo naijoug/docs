@@ -1,6 +1,7 @@
 import { defineUserConfig } from "vuepress";
 import { viteBundler } from "@vuepress/bundler-vite";
 import { fs, getDirname, path } from "vuepress/utils";
+import { preparePractice } from "./study-data.js";
 import theme from "./theme/theme.js";
 
 const __dirname = getDirname(import.meta.url);
@@ -37,6 +38,7 @@ const fixSlimsearchWorkerPlugin = () => ({
 export default defineUserConfig({
   base,
   head: [["link", { rel: "icon", href: `${base}favicon.ico` }]],
+  onPrepared: preparePractice,
   clientConfigFile: path.resolve(__dirname, "./client.ts"),
   public: path.resolve(__dirname, "./public"),
 

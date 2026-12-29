@@ -57,6 +57,10 @@ index: false
 | 浏览器里如何更新一行数据？ | [浏览器](frontend/web/topic/browser.md) → [Dart Web](programming/lang/dart/advanced/0x07.web.md) → [Vue](frontend/web/vue/basic.md) → [Vue Router](frontend/web/vue/router.md) → [React](frontend/web/topic/react.md) | 分别验证点击、筛选、快速切换会话和连续更新。 |
 | 换个目录还能运行吗？ | [开发环境](programming/topic/env.md) → [Python 模块](programming/lang/python/basic/0x03.module.md) → [文件读写](programming/lang/python/basic/0x04.io.md) → [Vite 部署](frontend/web/topic/vite.md) | 区分进程工作目录、模块导入起点和浏览器资源路径。 |
 
+## 每日训练
+
+进入[刷题训练](leetcode/training.md)，按难度和方法选题。先写下预期结果，尝试后标记需要复习的题目。进度只保存在当前浏览器。
+
 ## 算法对照练习
 
 [十组专题与 30 道题](leetcode/solutions/README.md)按解题时需要作出的判断分组。第一遍先预测，第二遍换一个条件再做。
