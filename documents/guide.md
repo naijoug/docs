@@ -67,6 +67,22 @@ index: false
 | 20 分钟 | [连续区间与窗口](leetcode/solutions/window-and-prefix.md) | 逐窗扫描一次，再与单调队列的每一步比较 |
 | 30 分钟 | [从遍历重建树](leetcode/solutions/tree-intervals.md) → [垂直遍历](leetcode/solutions/vertical-order.md) | 重建后生成输入序列，再把两个同位置的值对调，检查输出顺序 |
 
+## 设计一个带 AI 助手的团队资料库
+
+选一个故障，先写下用户看到的现象，再沿着服务流程找出需要记录的证据。各篇中的示例数据、时限和成本均为教学假设。
+
+| 场景 | 推荐顺序 | 验收方法 |
+| --- | --- | --- |
+| 撤销链接后仍能读到资料 | [账号与成员](programmer/biz/account-identity.md) → [短链接](backend/service/short-link.md) → [索引更新](trending/ai/rag-chunking.md) | 列出原文、旧地址、AI 引用三条读取路径 |
+| 会议录音断网后重复上传 | [实时通话](programmer/biz/voip.md) → [码率与缓冲](programmer/biz/media.md) → [分片上传](backend/service/resumable-upload.md) | 估算十分钟文件大小，写出缺片清单 |
+| 续期后又收到过期提醒 | [订阅权益](backend/service/subscription-entitlements.md) → [通知投递](backend/service/notification-delivery.md) → [本地化](programmer/biz/localization.md) | 在时间线上标明生效时间、收到时间和用户当地时间 |
+| 长文问答首字慢、重连后重复 | [分词与预算](trending/ai/token-context-budget.md) → [注意力](trending/ai/attention-transformer.md) → [KV 缓存](trending/ai/prefill-kv-cache.md) → [流式响应](backend/service/chat-stream.md) | 计算缓存占用，再验证重复事件不会多写一段 |
+| 回答援引了错误资料 | [向量表示](trending/ai/embedding-similarity.md) → [混合检索](trending/ai/hybrid-retrieval.md) → [采样](trending/ai/training-and-sampling.md) → [问答评测](trending/ai/answer-evaluation.md) | 固定问题，分别替换证据和回答 |
+| 工单创建后进程退出 | [工具调用](trending/ai/structured-tool-calls.md) → [任务恢复](trending/ai/agent-state-recovery.md) | 指出哪个操作必须先核对结果再重试 |
+| 换模型后费用下降，问题解决了吗？ | [产品指标](programmer/biz/product-metrics.md) → [模型路由](trending/ai/model-routing-cost.md) | 用相同分母计算通过率和有效回答成本 |
+
+**动手入口**　[用 Python 在本地排查四道问答题](trending/ai/offline-rag-lab.md)。无需联网和模型账号，先预测第 3 到第 6 行输出，再运行对照。
+
 ## 按主题查阅
 
 - [程序员必备技能](programmer/README.md)

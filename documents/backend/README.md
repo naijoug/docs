@@ -15,6 +15,15 @@ index: false
 - [数据库](database/README.md)
 - [服务框架](service/README.md)
 
+## 系统设计案例
+
+| 要解决的问题 | 设计与验证 |
+| --- | --- |
+| 访问控制 | [账号归属](../programmer/biz/account-identity.md) → [分享撤销](service/short-link.md) |
+| 文件交付 | [分片续传](service/resumable-upload.md) → [事务发件箱](service/notification-delivery.md) |
+| 多次通知同一订单 | [用周期记录计算权益](service/subscription-entitlements.md) |
+| AI 回答只收到半段 | [恢复事件流](service/chat-stream.md) → [区分等待与生成耗时](../trending/ai/prefill-kv-cache.md) |
+
 ## reference
 
 - [The System Design Primer](https://github.com/donnemartin/system-design-primer)
@@ -41,7 +50,6 @@ index: false
 | CMS   | Content Management System         | 内容管理系统
 | CRUD  | Create Read Update Delete         | 增删改查
 | CORS  | Cross-Origin Resource Sharing     | 跨域资源共享
-| NIO   | NoneBlocking IO                   |
-| BIO   | Blocking IO                       |
-| VPC   | Virtual Private Cloud             | 
-
+| NIO   | Non-blocking I/O                  | 非阻塞输入输出（此处指 I/O 模型）
+| BIO   | Blocking I/O                      | 阻塞输入输出
+| VPC   | Virtual Private Cloud             | 虚拟私有云

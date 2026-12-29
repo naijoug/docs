@@ -11,6 +11,13 @@ index: false
 ## 设计练习
 
 - [让代码分享链接准时失效](share-snippet.md) · 先算容量，再决定缓存放在哪里。
+- [短链接的跳转、撤销与缓存](short-link.md)
+- [分片上传、断点续传与最终确认](resumable-upload.md)
+- [消息通知与事务发件箱](notification-delivery.md)
+- [订阅事件、权益与乱序更新](subscription-entitlements.md)
+- [AI 聊天的流式响应、断线恢复与分支](chat-stream.md)
+
+**验证方法**　给每一条链路选一个操作，假设服务端刚刚成功、客户端还没收到响应就断网。写下重试时沿用的标识、需要回查的权威记录和不能重复产生的结果。
 
 ## reference
 

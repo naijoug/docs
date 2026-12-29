@@ -10,6 +10,26 @@ index: false
 
 ## catalog
 
+### 模型原理与推理成本
+
+- [Token、分词与上下文预算](token-context-budget.md)
+- [Embedding 与相似度检索](embedding-similarity.md)
+- [Transformer 与自注意力的计算过程](attention-transformer.md)
+- [下一词元训练与生成采样](training-and-sampling.md)
+- [Prefill、KV Cache 与首字延迟](prefill-kv-cache.md)
+
+### 检索、工具与评测
+
+- [RAG 分块、引用与索引更新](rag-chunking.md)
+- [关键词、向量召回与重排](hybrid-retrieval.md)
+- [结构化输出与工具调用的执行边界](structured-tool-calls.md)
+- [Agent 的任务状态与中断恢复](agent-state-recovery.md)
+- [AI 问答评测与错误归因](answer-evaluation.md)
+- [模型路由、延迟与有效回答成本](model-routing-cost.md)
+- [离线检索实验 · 资料找对了，回答为何还会错](offline-rag-lab.md)
+
+### 资源与工程实践
+
 - [AI Awesome](../../awesome/ai/)
 - [AI 综合资源](../../awesome/ai/resources.md)
 - [Agent 工作流设计](agent-workflow.md)
@@ -124,6 +144,12 @@ index: false
 - [生成验证产物先隔离再读状态](generated-artifact-quarantine-before-status.md)
 - [其他 Agent Summary 边界卡](foreign-agent-summary-boundary.md)
 
+## 从团队资料库开始练习
+
+- **只有 20 分钟**　运行[离线检索实验](offline-rag-lab.md)，用同一个问题重现证据缺失、回答遗漏和结论错误。
+- **想理解生成过程**　先手算注意力权重，再改变采样温度，最后把输入长度翻倍，算出 KV 缓存的增量。
+- **准备做完整功能**　从[上传资料](../../backend/service/resumable-upload.md)到[流式回答](../../backend/service/chat-stream.md)，分别模拟文档换版、成员退出和回答断线。再用 [Agent 面试题](agent-interview-questions.md)第 29 至 37 题复盘。
+
 ## 30-minute AI coding audit entry
 
 如果只是想马上验证一次 AI 编程审查机会，不要先读完整资料库。先按 [30 分钟 AI 编程审查收入实验](thirty-minute-ai-coding-audit-income-experiment.md) 发出一次只收样本的 CTA，再用下面这条最短路径跑一轮：
@@ -208,13 +234,13 @@ index: false
 | `NLP`     | Natural Language Processing           | 自然语言处理
 | `LLMs`    | Large Language Models                 | 大语言模型
 | `GLM`     | General Language Model                | 通用语言模型
-| `LoRA`    | Low-Rank Adaptation of Large Language Models | 大语言模型的低阶适应
+| `LoRA`    | Low-Rank Adaptation of Large Language Models | 大语言模型的低秩适配
 | `BERT`    | Bidirectional Encoder Representations from Transformers | 基于大规模无监督预训练的双向表示法
 | `GPT`     | Generative Pre-trained Transformer    | 生成式预训练语言模型
 | `LLaMA`   | Large Language Model Meta AI          | facebook 大语言模型
 | `RNN`     | Recurrent Neural Network              | 循环神经网络
 | `CNN`     | Convolutional Neural Network          | 卷积神经网络
-| `ELMO`    | Embeddings from Language Models       |  
+| `ELMo`    | Embeddings from Language Models       | 上下文相关的词表示
 | `SA`      | Self-Attention                        | 自注意力机制
 | `F-FNN`   | Feed-Forward Neural Networks          | 前向神经网络
 | `RC`      | Residual Connection                   | 残差连接
@@ -237,9 +263,10 @@ index: false
 
 ## `Transformer` vs `RNN` vs `CNN`
 
-- `Transformer` : (Multi-Head Attention) 多头自注意力机制
-    > 特色 : 自然语言处理
-- `RNN` : 循环神经网络
-    > 特色 : 处理序列数据和时序关系
-- `CNN` : 卷积神经网络
-    > 特色 : 处理网格数据(如: 图像处理)
+| 架构 | 信息如何传递 | 理解模型时可以问什么 |
+| --- | --- | --- |
+| Transformer | 注意力在可见位置间组合信息，配合前馈网络等模块 | 哪些位置彼此可见？上下文变长要保存哪些状态？ |
+| RNN | 按序更新隐藏状态，后一步使用前一步的结果 | 很早的输入如何影响最后一步？ |
+| CNN | 卷积核在局部范围共享权重，堆叠后扩大感受野 | 需要多少层才能覆盖目标范围？ |
+
+用[三个位置的自注意力计算](attention-transformer.md)观察键和值的不同作用，再读[下一词元预测](training-and-sampling.md)。
