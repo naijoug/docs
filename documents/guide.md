@@ -30,6 +30,19 @@ index: false
 | 准备面试 | [选择面试方向](interview/README.md) → [网络问答](interview/core/0x05.network.md) | 打开一个网页时，域名解析和建立连接各解决了什么问题？ |
 | 复核 AI 的改动 | [复现两类错误](trending/ai/failure-output-driven-ai-coding-drill.md) → [审查报告样例](trending/ai/ai-coding-audit-mock-report.md) | 检查通过后，还需要人确认什么？ |
 
+## 用一个问题串起多个专题
+
+每次选一行。先写下自己的判断，再沿着链接做实验，最后用右栏的问题检查能否把几个知识点连起来。
+
+| 问题 | 阅读顺序 | 换个条件再试 |
+| --- | --- | --- |
+| 为什么聊天记录翻页时重复了？ | [HTTP](programmer/network/0x01.http.md) → [Nginx](backend/server/web/nginx.md) → [PostgreSQL](backend/database/postgres.md) | 翻页前插入一条新消息，下一页的起点怎么选？ |
+| 热门链接到期后为什么还能读到？ | [缓存](programming/topic/cache.md) → [Redis](backend/database/redis.md) → [布隆过滤器](programmer/core/data-structure/0x13.bloom-filter.md) | 缓存中有旧值，过滤器也说可能存在，谁决定最终结果？ |
+| 断网后消息应该重发吗？ | [WebSocket](programmer/network/0x03.websocket.md) → [错误处理](programming/topic/error.md) → [即时通讯](programmer/biz/im.md) | 消息已经入库，确认却丢失，如何避免重复气泡？ |
+| 后台任务为什么会卡住界面？ | [进程与线程](programmer/system/process-thread.md) → [多线程](programming/topic/thread.md) → [GCD](frontend/client/ios/advanced/dispatch.md) → [内存管理](programming/topic/memory.md) | 页面已关闭，哪个回调还在持有页面？ |
+| 列表刷新后，状态跟着谁走？ | [Swift Codable](programming/lang/swift/basic/codable.md) → [Flutter 渲染](frontend/client/flutter/basic/0x06.rendering.md) → [JavaScript 模块化](programming/lang/javascript/basic/0x03.module.md) | 分别找出消息标识、列表项的 Key 和模块实例的作用范围。 |
+| 怎样选算法？ | [图](programmer/core/data-structure/0x09.graph.md) → [并查集](programmer/core/data-structure/0x12.union-find-disjoint-set.md) → [堆](programmer/core/data-structure/0x10.heap.md) → [动态规划](programmer/core/algorithm/0x08.dynamic-programming.md) | 求连通性、最短路径、前 k 大和最少硬币数，各需要记住哪些信息？ |
+
 ## 按主题查阅
 
 - [程序员必备技能](programmer/README.md)

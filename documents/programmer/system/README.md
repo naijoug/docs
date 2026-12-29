@@ -11,6 +11,8 @@ icon: microchip
 
 ## catalog
 
+- [进程与线程](process-thread.md)
+
 - [macOS](macos/README.md)
 - [Linux](linux/README.md)
 - [Windows](windows/README.md)

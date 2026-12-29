@@ -13,6 +13,8 @@ index: false
 - [SQL](sql.md)
 - [SQLite](sqlite.md)
 - [MySQL](mysql.md)
+- [PostgreSQL](postgres.md)
+- [Redis](redis.md)
 - [MongoDB](mongodb.md)
 
 ## reference

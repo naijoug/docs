@@ -9,3 +9,5 @@ index: false
 <!-- more -->
 
 ## catalog
+
+- [即时通讯](im.md)

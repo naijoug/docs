@@ -14,4 +14,6 @@ icon: mug-saucer
 - [设计模式](design-pattern.md)
 - [多线程](thread.md)
 - [内存管理](memory.md)
+- [错误处理](error.md)
+- [缓存](cache.md)
 - [密码学](cryptology.md)
