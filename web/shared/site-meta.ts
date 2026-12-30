@@ -1,7 +1,7 @@
 export const SITE_ORIGIN = "https://naijoug.github.io";
 export const SITE_ROOT_BASE = "/docs/";
 export const SITE_TITLE = "0x00";
-export const SITE_DESCRIPTION = "个人工程笔记与索引";
+export const SITE_DESCRIPTION = "Zero-indexed.";
 
 export type RendererId = "astro" | "vitepress" | "vuepress";
 export type UrlStyle = "clean" | "html";

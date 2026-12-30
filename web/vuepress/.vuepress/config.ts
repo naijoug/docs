@@ -82,7 +82,7 @@ export default defineUserConfig({
 
   lang: "zh-CN",
   title: "0x00",
-  description: "个人工程笔记与索引",
+  description: "Zero-indexed.",
 
   bundler: viteBundler({
     viteOptions: {

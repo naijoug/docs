@@ -8,7 +8,7 @@ bgImageDark: /assets/bg/hero-dark.svg
 bgImageStyle:
   background-attachment: fixed
 heroText: 0x00
-tagline: 个人工程笔记与索引
+tagline: Zero-indexed.
 actions:
   - text: 文档目录
     icon: compass
