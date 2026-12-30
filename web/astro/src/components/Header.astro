@@ -1,0 +1,192 @@
+---
+import config from "virtual:starlight/user-config";
+import Search from "virtual:starlight/components/Search";
+import SiteTitle from "virtual:starlight/components/SiteTitle";
+import SocialIcons from "virtual:starlight/components/SocialIcons";
+import ThemeSelect from "virtual:starlight/components/ThemeSelect";
+import { formatNavForRenderer } from "../../../shared/build/navigation";
+import { getRenderer } from "../../../shared/site-meta";
+import RendererSwitcher from "../../../shared/components/RendererSwitcher.vue";
+
+const shouldRenderSearch =
+  config.pagefind || config.components.Search !== "@astrojs/starlight/components/Search.astro";
+
+const navItems = formatNavForRenderer(getRenderer("astro"));
+const id = Astro.locals.starlightRoute?.id || "";
+const logicalPath =
+  !id || id === "index"
+    ? "/"
+    : id.endsWith("/index")
+      ? "/" + id.slice(0, -"/index".length) + "/"
+      : "/" + id + ".html";
+---
+
+<div class="header">
+  <div class="title-wrapper sl-flex">
+    <SiteTitle />
+  </div>
+
+  <nav class="top-nav" aria-label="知识分区导航">
+    {
+      navItems.map((group) => (
+        <div class="top-nav-item">
+          {group.href ? (
+            <a href={group.href} class="top-nav-link">
+              {group.text}
+            </a>
+          ) : (
+            <span class="top-nav-link" tabindex="0">
+              {group.text}
+            </span>
+          )}
+          {group.children?.length && (
+            <div class="top-nav-dropdown">
+              {group.children.map((child) => (
+                <div class="dropdown-group">
+                  {child.href ? (
+                    <a href={child.href} class="dropdown-link">
+                      {child.text}
+                    </a>
+                  ) : (
+                    <span class="dropdown-heading">{child.text}</span>
+                  )}
+                  {child.children?.length && (
+                    <div class="dropdown-sub">
+                      {child.children.map((sub) => (
+                        <a href={sub.href} class="dropdown-sub-link">
+                          {sub.text}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      ))
+    }
+  </nav>
+
+  <div class="sl-flex print:hidden search-slot">
+    {shouldRenderSearch && <Search />}
+  </div>
+
+  <div class="sl-flex print:hidden right-group">
+    <RendererSwitcher client:idle renderer="astro" logicalPath={logicalPath} />
+    <div class="sl-hidden md:sl-flex social-icons">
+      <SocialIcons />
+    </div>
+    <div class="sl-hidden md:sl-flex">
+      <ThemeSelect />
+    </div>
+  </div>
+</div>
+
+<style>
+  .header {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+  }
+  .title-wrapper {
+    overflow: clip;
+    padding: 0.25rem;
+    margin: -0.25rem;
+    min-width: 0;
+    flex-shrink: 0;
+  }
+  .top-nav {
+    display: none;
+    align-items: center;
+    gap: 0.25rem;
+    margin-inline-start: 0.5rem;
+  }
+  @media (min-width: 68rem) {
+    .top-nav {
+      display: flex;
+    }
+  }
+  .top-nav-item {
+    position: relative;
+  }
+  .top-nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.87rem;
+    font-weight: 500;
+    color: var(--sl-color-text);
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .top-nav-link:hover {
+    color: var(--sl-color-accent-high);
+    background: color-mix(in srgb, var(--sl-color-accent) 10%, transparent);
+  }
+  .top-nav-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 150;
+    min-width: 11.5rem;
+    padding: 0.45rem;
+    border-radius: 10px;
+    border: 1px solid var(--sl-color-hairline);
+    background: var(--sl-color-bg-nav);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+  }
+  .top-nav-item:hover .top-nav-dropdown,
+  .top-nav-item:focus-within .top-nav-dropdown {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .dropdown-link,
+  .dropdown-heading {
+    display: block;
+    padding: 0.35rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--sl-color-text);
+    text-decoration: none;
+  }
+  .dropdown-link:hover {
+    background: color-mix(in srgb, var(--sl-color-accent) 12%, transparent);
+    color: var(--sl-color-accent-high);
+  }
+  .dropdown-sub {
+    padding-left: 0.6rem;
+    display: grid;
+    gap: 0.1rem;
+    margin-bottom: 0.25rem;
+  }
+  .dropdown-sub-link {
+    display: block;
+    padding: 0.24rem 0.5rem;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+  }
+  .dropdown-sub-link:hover {
+    background: color-mix(in srgb, var(--sl-color-accent) 10%, transparent);
+    color: var(--sl-color-accent-high);
+  }
+  .search-slot {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+  .right-group,
+  .social-icons {
+    gap: 0.65rem;
+    align-items: center;
+    flex-shrink: 0;
+  }
+</style>

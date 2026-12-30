@@ -1,0 +1,48 @@
+---
+import EditLink from "virtual:starlight/components/EditLink";
+import LastUpdated from "virtual:starlight/components/LastUpdated";
+import Pagination from "virtual:starlight/components/Pagination";
+import ReadingActions from "../../../shared/components/ReadingActions.vue";
+
+const id = Astro.locals.starlightRoute?.id || "";
+const logicalPath =
+  !id || id === "index"
+    ? "/"
+    : id.endsWith("/index")
+      ? "/" + id.slice(0, -"/index".length) + "/"
+      : "/" + id + ".html";
+
+const isArticle =
+  !!id &&
+  id.includes("/") &&
+  !id.endsWith("/index") &&
+  !id.split("/").some((s) => s.startsWith(".") || s === "template");
+---
+
+{isArticle && <ReadingActions client:visible currentPath={logicalPath} />}
+
+<footer class="sl-flex">
+  <div class="meta sl-flex">
+    <EditLink />
+    <LastUpdated />
+  </div>
+  <Pagination />
+</footer>
+
+<style>
+  footer {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .meta {
+    gap: 0.75rem 3rem;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-top: 2.5rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  .meta > :global(p:only-child) {
+    margin-inline-start: auto;
+  }
+</style>

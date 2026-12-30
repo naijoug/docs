@@ -8,10 +8,6 @@ index: true
 
 <!-- more -->
 
-<script setup>
-import PracticeDeck from "../../web/vuepress/.vuepress/components/PracticeDeck.vue"
-</script>
-
 <PracticeDeck />
 
 ## 练习顺序

@@ -7,7 +7,7 @@ Use this guide when editing published content. Repository execution rules are in
 - Publish articles and topic media under `documents/`; use `documents/awesome/` for resource lists and `documents/digest/` for periodic summaries.
 - Use Chinese prose with bilingual technical terms where helpful. State the conclusion early, give concrete evidence, and use tables for actual comparisons.
 - Use lowercase hyphenated names such as `code-style.md`; use `README.md` for category indexes.
-- Keep topic images in a nearby `media/` directory with descriptive names. Shared website assets belong in `web/vuepress/.vuepress/public/`.
+- Keep topic images in a nearby `media/` directory with descriptive names. Shared website assets belong in `web/shared/public/`.
 - Operational root guides, PR templates, plans and unpublished summaries do not need VuePress article frontmatter.
 
 ## Article metadata and preview

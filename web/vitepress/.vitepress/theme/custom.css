@@ -1,0 +1,12 @@
+:root {
+  --vp-c-brand-1: #16a085;
+  --vp-c-brand-2: #128770;
+  --vp-c-brand-3: #0e6f5c;
+  --vp-c-brand-soft: rgba(22, 160, 133, 0.14);
+}
+.dark {
+  --vp-c-brand-1: #24c6a6;
+  --vp-c-brand-2: #1ea88d;
+  --vp-c-brand-3: #168c75;
+  --vp-c-brand-soft: rgba(36, 198, 166, 0.16);
+}

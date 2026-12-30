@@ -1,12 +1,13 @@
 import { defineUserConfig } from "vuepress";
 import { viteBundler } from "@vuepress/bundler-vite";
 import { fs, getDirname, path } from "vuepress/utils";
+import { canonicalSiteUrl, fileToLogicalPath } from "../../shared/site-meta";
 import { preparePractice } from "./study-data.js";
 import { learningPages, prepareLearning } from "./learning-data.js";
 import theme from "./theme/theme.js";
 
 const __dirname = getDirname(import.meta.url);
-const base = "/docs/";
+const base = "/docs/vuepress/";
 const searchWorker = path.resolve(
   __dirname,
   "../node_modules/@vuepress/plugin-slimsearch/dist/worker/dev.js",
@@ -38,8 +39,25 @@ const fixSlimsearchWorkerPlugin = () => ({
 
 export default defineUserConfig({
   base,
-  head: [["link", { rel: "icon", href: `${base}favicon.ico` }]],
-  extendsPage: learningPages,
+  head: [
+    ["link", { rel: "icon", href: `${base}favicon.ico` }],
+    ["meta", { name: "robots", content: "noindex, nofollow" }],
+  ],
+  extendsPage(page) {
+    learningPages(page);
+    if (page.filePathRelative === "interview/web/0x01.html.md" && !page.frontmatter.permalink) {
+      page.frontmatter.permalink = "/interview/web/0x01.html";
+      page.frontmatter.redirectFrom = "/interview/web/0x01.html.html";
+    }
+    const logicalPath = page.filePathRelative
+      ? fileToLogicalPath(page.filePathRelative)
+      : page.path;
+    page.frontmatter.head ??= [];
+    page.frontmatter.head.push([
+      "link",
+      { rel: "canonical", href: canonicalSiteUrl(logicalPath) },
+    ]);
+  },
   async onPrepared(app) {
     await Promise.all([preparePractice(app), prepareLearning(app)]);
   },
@@ -48,7 +66,7 @@ export default defineUserConfig({
     await fs.copyFile(app.dir.temp("knowledge.json"), app.dir.dest("knowledge.json"));
   },
   clientConfigFile: path.resolve(__dirname, "./client.ts"),
-  public: path.resolve(__dirname, "./public"),
+  public: path.resolve(__dirname, "../../shared/public"),
 
   lang: "zh-CN",
   title: "文档库",
@@ -62,6 +80,7 @@ export default defineUserConfig({
           // discovers them through the client import graph.
           allow: [
             ".",
+            path.resolve(__dirname, "../../shared"),
             path.resolve(__dirname, ".temp/internal/routes.js"),
             fs.realpathSync(searchWorker),
           ],
@@ -92,7 +111,5 @@ export default defineUserConfig({
   }),
   theme,
   plugins: [fixSlimsearchWorkerPlugin()],
-
-  // Enable it with pwa
-  // shouldPrefetch: false,
+  shouldPrefetch: false,
 });

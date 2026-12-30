@@ -10,10 +10,6 @@ lastUpdated: false
 contributors: false
 ---
 
-<script setup>
-import LearningCenter from "../web/vuepress/.vuepress/components/LearningCenter.vue"
-</script>
-
 <!-- more -->
 
 <LearningCenter />

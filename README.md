@@ -3,7 +3,10 @@
 个人程序员知识库。仓库现在把内容源和网站渲染器拆开：
 
 - `documents/`：唯一的 Markdown / media 内容源。
-- `web/vuepress/`：当前 VuePress + Theme Hope 网站工程。
+- `web/shared/`：三套渲染器共用的 Vue 交互组件、导航与数据生成脚本以及公共静态资源。
+- `web/astro/`：默认主站渲染器（Astro + Starlight + Pagefind，路由 `/docs/`）。
+- `web/vitepress/`：VitePress 对照渲染器（路由 `/docs/vitepress/`）。
+- `web/vuepress/`：VuePress + Theme Hope 基线渲染器（路由 `/docs/vuepress/`）。
 - `docs/`：项目调研与参考资料（如 `docs/research/` 外部知识库/产品调研笔记，不作为站点发布源）。
 - `scripts/`：Markdown 链接/元数据校验脚本、AI 目录校对脚本及其回归测试。
 - `plans/`：迁移、重构和功能实施计划。
@@ -15,34 +18,37 @@
 
 ## Local Development
 
-本项目锁定 pnpm 8。若本机默认 pnpm 不是 8，可直接用 `npx` 调用指定版本。
-
 ```bash
-cd web/vuepress
-npx -y pnpm@8.15.9 install --frozen-lockfile
-npx -y pnpm@8.15.9 run docs:dev
-```
+# 默认主站：Astro + Starlight（http://localhost:4321/docs/）
+cd web/astro && pnpm install --frozen-lockfile && pnpm run dev
 
-开发服务通常会输出 `http://localhost:8080/docs/`。
+# VitePress 对照版本（/docs/vitepress/）
+cd web/vitepress && pnpm install --frozen-lockfile && pnpm run docs:dev
+
+# VuePress + Theme Hope 基线版本（/docs/vuepress/，锁定 pnpm 8）
+cd web/vuepress && npx -y pnpm@8.15.9 install --frozen-lockfile && npx -y pnpm@8.15.9 run docs:dev
+```
 
 ## Build
 
 ```bash
-cd web/vuepress
-npx -y pnpm@8.15.9 run docs:build
+(cd web/astro && pnpm run build)
+(cd web/vitepress && NODE_OPTIONS=--max_old_space_size=4096 pnpm run docs:build)
+(cd web/vuepress && NODE_OPTIONS=--max_old_space_size=8192 npx -y pnpm@8.15.9 run docs:build)
+python3 -B scripts/assemble-site.py --verify
 ```
 
-构建产物位于 `web/vuepress/.vuepress/dist/`。GitHub Actions 会在推送到 `main` 后构建并发布到 `gh-pages`。
+合并后的多版本静态产物位于 `web/dist/`。GitHub Actions 会在推送到 `main` 后并行构建三套站点、校验跨站链接并通过 GitHub Pages Actions 部署。
 
 ## Editing Rules
 
 - 新增或修改文章时编辑 `documents/`。
 - awesome 类型内容放入 `documents/awesome/`，周期性摘要放入 `documents/digest/`。
-- 修改导航、侧边栏、主题、构建脚本或公共静态资源时编辑 `web/vuepress/`。
-- 不要重新创建根目录 `package.json` 作为 VuePress 入口；当前唯一 Node 工程在 `web/vuepress/`。
+- 修改公共交互组件、导航结构或公共静态资源时编辑 `web/shared/`；修改单一框架配置时编辑对应 `web/<renderer>/`。
+- 不要重新创建根目录 `package.json`；各渲染器在 `web/` 下保持独立 `package.json` 与锁文件。
 - `documents/.vuepress/styles` 是兼容 Theme Hope 样式加载的最小 symlink，不是第二份 VuePress 配置。
 
-文章元数据、链接、媒体和代码 tabs 示例见 [贡献指南](CONTRIBUTING.md)；导航和主题见 [渲染器说明](web/vuepress/README.md)；执行边界与按变更类型选择的检查命令见 [AGENTS.md](AGENTS.md)。按当前任务读取相关入口即可。
+文章元数据、链接、媒体和代码 tabs 示例见 [贡献指南](CONTRIBUTING.md)；多渲染器架构见 [渲染器总览](web/README.md) 与 [VuePress 说明](web/vuepress/README.md)；执行边界与按变更类型选择的检查命令见 [AGENTS.md](AGENTS.md)。按当前任务读取相关入口即可。
 
 ## AI-assisted PR Checklist
 
@@ -56,4 +62,4 @@ npx -y pnpm@8.15.9 run docs:build
 
 最小目标：下一位 reviewer 或 agent 能从 PR 说明复现第一条验证命令，并明确知道哪些结论还没有被验证。
 
-[verify-docs workflow](.github/workflows/verify-docs.yml) 在相关 `push` / `pull_request` 中运行 Markdown/目录检查、检查器回归以及 VuePress 构建与静态产物冒烟检查（覆盖搜索索引与关键页面链接）。它不发布站点，也不替代涉及渲染器或交互改动时的本地预览。
+[verify-docs workflow](.github/workflows/verify-docs.yml) 在相关 `push` / `pull_request` 中运行 Markdown/目录检查、检查器回归、三套渲染器并行构建以及合并产物链接与冒烟检查。它不发布站点，也不替代涉及渲染器或交互改动时的本地预览。

@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
-import { withBase } from "vuepress/client";
-import report from "@temp/health.json";
+import { getDocsRuntime, resolveDocUrl, type DocsRuntime } from "./runtime";
+
+const props = defineProps<{ runtime?: DocsRuntime }>();
+const rt = computed(() => props.runtime ?? getDocsRuntime());
+const report = computed(() => rt.value.health);
+const url = (path: string) => resolveDocUrl(path, rt.value);
 
 const names: Record<string, string> = {
   "empty-heading": "空章节",
@@ -12,11 +16,13 @@ const names: Record<string, string> = {
 };
 const src = ref(""),
   filter = ref("");
-const rules = Object.keys(names).concat(
-  [...new Set(report.issues.map((r) => r.rule))].filter((k) => !(k in names)),
+const rules = computed(() =>
+  Object.keys(names).concat(
+    [...new Set(report.value.issues.map((r) => r.rule))].filter((k) => !(k in names)),
+  ),
 );
 const filtered = computed(() =>
-  report.issues.filter(
+  report.value.issues.filter(
     (item) =>
       (!filter.value || item.rule === filter.value) &&
       [item.path, item.scope, item.title]
@@ -29,7 +35,7 @@ const links = ref<{ pages: number; targets: number; errors: number } | null>(nul
 onMounted(async () => {
   if (import.meta.env.DEV) return;
   try {
-    const response = await fetch(withBase("/link-health.json"), { cache: "no-store" });
+    const response = await fetch(url("/link-health.json"), { cache: "no-store" });
     if (response.ok && response.headers.get("content-type")?.includes("json"))
       links.value = await response.json();
   } catch {
@@ -37,6 +43,7 @@ onMounted(async () => {
   }
 });
 </script>
+
 <template>
   <section>
     <h2>内容健康报告</h2>
@@ -51,8 +58,14 @@ onMounted(async () => {
     </p>
     <p v-else>当前没有加载静态链接报告，链接状态待核对。</p>
     <div class="row">
-      <button :aria-pressed="!filter" @click="filter = ''">全部</button>
-      <button v-for="key in rules" :key="key" :aria-pressed="filter === key" @click="filter = key">
+      <button type="button" :aria-pressed="!filter" @click="filter = ''">全部</button>
+      <button
+        v-for="key in rules"
+        :key="key"
+        type="button"
+        :aria-pressed="filter === key"
+        @click="filter = key"
+      >
         {{ names[key] || key }} {{ report.issues.filter((r) => r.rule === key).length }}
       </button>
     </div>
@@ -66,7 +79,7 @@ onMounted(async () => {
     </div>
     <ul>
       <li v-for="(item, i) in filtered" :key="i">
-        <a v-if="item.url" :href="withBase(item.url)">{{ item.title }}</a
+        <a v-if="item.url" :href="url(item.url)">{{ item.title }}</a
         ><span v-else>{{ item.title }}</span> · {{ names[item.rule] || item.rule }} ·
         {{ item.scope }}
         <small>{{ item.path }} · 第 {{ item.line }} 行</small>
@@ -74,6 +87,7 @@ onMounted(async () => {
     </ul>
   </section>
 </template>
+
 <style scoped>
 ul {
   padding: 0;

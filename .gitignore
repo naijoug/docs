@@ -3,9 +3,15 @@ node_modules/
 .cache/
 
 dist/
+web/dist/
 web/vuepress/.vuepress/.temp/
 web/vuepress/.vuepress/.cache/
 web/vuepress/.vuepress/dist/
+web/vitepress/.vitepress/.temp/
+web/vitepress/.vitepress/cache/
+web/vitepress/.vitepress/dist/
+web/astro/.astro/
+web/astro/dist/
 
 # obsidian
 .obsidian/

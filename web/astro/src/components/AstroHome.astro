@@ -1,0 +1,202 @@
+---
+import {
+  formatRendererUrl,
+  getRenderer,
+  HOME_ACTIONS,
+  HOME_SECTIONS,
+  RENDERERS,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+} from "../../../shared/site-meta";
+
+const renderer = getRenderer("astro");
+const href = (link: string) => formatRendererUrl(link, renderer);
+---
+
+<div class="astro-home">
+  <section class="hero">
+    <img class="hero-logo" src={href("/logo.svg")} alt="文档库图标" width="84" height="84" />
+    <h1>{SITE_TITLE}</h1>
+    <p class="tagline">{SITE_DESCRIPTION}</p>
+    <div class="actions">
+      {
+        HOME_ACTIONS.map((act) => (
+          <a
+            href={act.external ? act.link : href(act.link)}
+            target={act.external ? "_blank" : undefined}
+            rel={act.external ? "noopener noreferrer" : undefined}
+            class:list={["action-btn", { primary: act.primary }]}
+          >
+            {act.text}
+          </a>
+        ))
+      }
+    </div>
+    <div class="renderers-bar" aria-label="多框架渲染版本对照">
+      <span class="renderers-label">渲染版本对照：</span>
+      {
+        RENDERERS.map((r) => (
+          <a
+            href={r.base}
+            class:list={["renderer-pill", { active: r.id === "astro" }]}
+            title={r.description}
+          >
+            <strong>{r.shortLabel}</strong>
+            <small>{r.id === "astro" ? "当前主站" : r.base.replace("/docs", "")}</small>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  {
+    HOME_SECTIONS.map((group) => (
+      <section class="group-section">
+        <header class="group-head">
+          <h2>{group.header}</h2>
+          {group.description && <p>{group.description}</p>}
+        </header>
+        <div class="card-grid">
+          {group.items.map((item) => (
+            <a href={href(item.link)} class="card">
+              <strong>{item.title}</strong>
+              {item.description && <p>{item.description}</p>}
+            </a>
+          ))}
+        </div>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .astro-home {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 1rem 0 3rem;
+  }
+  .hero {
+    text-align: center;
+    padding: 1rem 0 2.2rem;
+    border-bottom: 1px solid var(--sl-color-hairline);
+  }
+  .hero-logo {
+    margin: 0 auto 1rem;
+    display: block;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.2;
+  }
+  .tagline {
+    margin: 0.75rem auto 1.4rem;
+    font-size: 1.08rem;
+    color: var(--sl-color-gray-2);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+  }
+  .action-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.55rem 1.15rem;
+    border-radius: 999px;
+    border: 1px solid var(--sl-color-gray-5);
+    font-weight: 600;
+    font-size: 0.94rem;
+    color: var(--sl-color-text);
+    text-decoration: none;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+  .action-btn:hover {
+    border-color: var(--sl-color-accent);
+    color: var(--sl-color-accent-high);
+  }
+  .action-btn.primary {
+    background: var(--sl-color-accent);
+    border-color: var(--sl-color-accent);
+    color: #fff;
+  }
+  .action-btn.primary:hover {
+    filter: brightness(1.06);
+    color: #fff;
+  }
+  .renderers-bar {
+    margin-top: 1.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+  }
+  .renderers-label {
+    color: var(--sl-color-gray-3);
+  }
+  .renderer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid var(--sl-color-hairline);
+    color: var(--sl-color-text);
+    text-decoration: none;
+  }
+  .renderer-pill:hover,
+  .renderer-pill.active {
+    border-color: var(--sl-color-accent);
+    background: color-mix(in srgb, var(--sl-color-accent) 10%, transparent);
+  }
+  .renderer-pill small {
+    color: var(--sl-color-gray-3);
+  }
+  .group-section {
+    margin-top: 2.3rem;
+  }
+  .group-head h2 {
+    font-size: 1.35rem;
+    margin: 0 0 0.3rem;
+  }
+  .group-head p {
+    margin: 0 0 1rem;
+    color: var(--sl-color-gray-2);
+    font-size: 0.94rem;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 0.85rem;
+  }
+  .card {
+    display: block;
+    padding: 1.05rem 1.15rem;
+    border-radius: 12px;
+    border: 1px solid var(--sl-color-hairline);
+    background: var(--sl-color-bg-nav);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .card:hover {
+    border-color: var(--sl-color-accent);
+    transform: translateY(-2px);
+  }
+  .card strong {
+    display: block;
+    font-size: 1rem;
+    margin-bottom: 0.35rem;
+    color: var(--sl-color-white);
+  }
+  .card p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--sl-color-gray-2);
+  }
+</style>

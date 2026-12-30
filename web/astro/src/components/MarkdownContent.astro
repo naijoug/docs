@@ -1,0 +1,72 @@
+---
+import "@astrojs/starlight/style/markdown.css";
+import AstroHome from "./AstroHome.astro";
+import LearningCenter from "../../../shared/components/LearningCenter.vue";
+import PracticeDeck from "../../../shared/components/PracticeDeck.vue";
+import AlgorithmLab from "../../../shared/components/AlgorithmLab.vue";
+import BinarySearchDemo from "../../../shared/components/BinarySearchDemo.vue";
+
+const id = Astro.locals.starlightRoute?.id ?? "";
+const entryId = Astro.locals.starlightRoute?.entry?.id ?? "";
+const isHome = id === "" || id === "index" || entryId === "index";
+
+type Chunk =
+  | { type: "html"; value: string }
+  | { type: "island"; name: "LearningCenter" | "PracticeDeck" | "AlgorithmLab" | "BinarySearchDemo" };
+
+let chunks: Chunk[] = [];
+if (!isHome) {
+  const html = await Astro.slots.render("default");
+  const markerRe = /<div data-vue-island="(LearningCenter|PracticeDeck|AlgorithmLab|BinarySearchDemo)"><\/div>/g;
+  let lastIndex = 0;
+  for (const match of html.matchAll(markerRe)) {
+    const idx = match.index ?? 0;
+    if (idx > lastIndex) {
+      chunks.push({ type: "html", value: html.slice(lastIndex, idx) });
+    }
+    chunks.push({ type: "island", name: match[1] as Extract<Chunk, { type: "island" }>["name"] });
+    lastIndex = idx + match[0].length;
+  }
+  if (lastIndex < html.length) {
+    chunks.push({ type: "html", value: html.slice(lastIndex) });
+  }
+}
+---
+
+{
+  isHome ? (
+    <AstroHome />
+  ) : (
+    <div class="sl-markdown-content">
+      {chunks.map((chunk) => {
+        if (chunk.type === "html") return <Fragment set:html={chunk.value} />;
+        if (chunk.name === "LearningCenter") return <LearningCenter client:load />;
+        if (chunk.name === "PracticeDeck") return <PracticeDeck client:load />;
+        if (chunk.name === "AlgorithmLab") return <AlgorithmLab client:visible />;
+        if (chunk.name === "BinarySearchDemo") return <BinarySearchDemo client:visible />;
+        return null;
+      })}
+    </div>
+  )
+}
+
+<script>
+  document.addEventListener("click", (event) => {
+    const target = event.target instanceof Element ? event.target.closest(".hope-tab-btn") : null;
+    if (!target) return;
+    const container = target.closest("[data-hope-tabs]");
+    if (!container) return;
+    const idx = target.getAttribute("data-tab-index");
+    if (idx === null) return;
+    container.querySelectorAll(":scope > .hope-tab-list > .hope-tab-btn").forEach((btn) => {
+      btn.setAttribute("aria-selected", btn.getAttribute("data-tab-index") === idx ? "true" : "false");
+    });
+    container.querySelectorAll(":scope > .hope-tab-panel").forEach((panel) => {
+      if (panel.getAttribute("data-tab-panel") === idx) {
+        panel.removeAttribute("hidden");
+      } else {
+        panel.setAttribute("hidden", "");
+      }
+    });
+  });
+</script>

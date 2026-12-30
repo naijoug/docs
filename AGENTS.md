@@ -1,12 +1,12 @@
 # AGENTS.md
 
-Personal programming knowledge base, primarily in Chinese, rendered with VuePress + Theme Hope.
+Personal programming knowledge base, primarily in Chinese, rendered with Astro + Starlight at `/docs/` alongside VitePress (`/docs/vitepress/`) and VuePress + Theme Hope (`/docs/vuepress/`).
 
 ## Repository boundaries
 
 - `documents/` is the canonical published Markdown/media source. Resource lists belong in `documents/awesome/`; periodic digests belong in `documents/digest/`.
-- `web/vuepress/` is the only Node/renderer project. Versions live in its `package.json` and `pnpm-lock.yaml`; do not duplicate them here or recreate a root package.json.
-- `documents/.vuepress/styles` is a compatibility symlink to renderer styles. Preserve it.
+- `web/` hosts the multi-renderer projects (`web/astro/`, `web/vitepress/`, `web/vuepress/`) and framework-agnostic shared source (`web/shared/`). Each renderer keeps its own `package.json` and `pnpm-lock.yaml`; do not recreate a root `package.json`.
+- `documents/.vuepress/styles` is a compatibility symlink to VuePress renderer styles. Preserve it.
 - `plans/` and `summaries/` are working material, not published content. Root guides and GitHub templates do not need article frontmatter.
 - Pushing to `main` triggers GitHub Pages deployment. Local edits and verification do not require a push.
 
@@ -15,7 +15,7 @@ Personal programming knowledge base, primarily in Chinese, rendered with VuePres
 | Task | Reference |
 | --- | --- |
 | Article formatting, media, code tabs, LeetCode content | [CONTRIBUTING.md](CONTRIBUTING.md) |
-| Navigation, sidebar, theme, build or public assets | [Renderer guide](web/vuepress/README.md) |
+| Navigation, sidebar, theme, multi-renderer build or public assets | [Multi-renderer guide](web/README.md), [VuePress guide](web/vuepress/README.md) |
 | Proof checker behavior and limitations | [Checker guide](documents/trending/ai/ai-doc-change-proof-checker.md) |
 | Preparing a PR | [PR template](.github/pull_request_template.md) |
 | Collecting an external AI coding audit sample | `.github/ISSUE_TEMPLATE/ai-coding-audit.yml` |
@@ -45,7 +45,7 @@ Run from the repository root unless a command changes directory. Choose the rele
 | Add/remove AI articles or change their catalog | Above, plus `python3 scripts/check-ai-catalog.py` |
 | Checker logic, link resolution or frontmatter rules | Focused regression cases, `python3 scripts/test-check-markdown-proof.py`, and `python3 scripts/check-markdown-proof.py documents` |
 | Broad content moves, renames or deletions | Full content proof to catch incoming links; catalog proof where relevant; build/preview if routes or rendering change |
-| Renderer/sidebar/theme, dependencies, special rendering syntax | `cd web/vuepress && npx -y pnpm@8.15.9 run docs:build`; preview affected navigation/rendering with `docs:dev` |
+| Renderer/sidebar/theme, dependencies, special rendering syntax | Build affected renderer(s) under `web/` and run `python3 -B scripts/assemble-site.py --verify` (or per-site `check-built-links.py`); preview affected navigation/rendering locally |
 | CI workflow | Run its applicable local commands and validate workflow structure; report remote execution as unverified until it runs |
 
 - Article frontmatter/title checks apply only within `documents/`. Local links, include targets and accidental user paths are checked in all selected Markdown files.
@@ -57,16 +57,23 @@ Run from the repository root unless a command changes directory. Choose the rele
 
 ## Commands
 
-Node 20 and pnpm 8 match CI. Use the pinned form below unless local pnpm is already version 8:
+Node 20 matches CI (`pnpm@10.29.2` for Astro/VitePress; `pnpm@8.15.9` for VuePress):
 
 ```bash
-cd web/vuepress
-npx -y pnpm@8.15.9 install --frozen-lockfile
-npx -y pnpm@8.15.9 run docs:dev
-npx -y pnpm@8.15.9 run docs:build
+# Default root site (Astro + Starlight at /docs/)
+cd web/astro && pnpm install --frozen-lockfile && pnpm run build
+
+# VitePress comparison site (/docs/vitepress/)
+cd web/vitepress && pnpm install --frozen-lockfile && pnpm run docs:build
+
+# VuePress + Theme Hope baseline (/docs/vuepress/)
+cd web/vuepress && npx -y pnpm@8.15.9 install --frozen-lockfile && npx -y pnpm@8.15.9 run docs:build
+
+# Assemble into web/dist/ and verify all 3 renderers + cross-renderer links
+python3 -B scripts/assemble-site.py --verify
 ```
 
-Use `docs:clean-dev` for stale development caches. Dependency upgrades are a separate task; maintenance commands are in the renderer guide.
+See [web/README.md](web/README.md) and [web/vuepress/README.md](web/vuepress/README.md) for dev server commands and maintenance details. Dependency upgrades are a separate task.
 
 ## Handoff
 

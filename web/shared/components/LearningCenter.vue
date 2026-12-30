@@ -1,13 +1,17 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from "vue";
-import { withBase } from "vuepress/client";
-import articles from "@temp/reading.json";
 import { paths } from "./lessons";
 import { lessons } from "./learning";
+import { getDocsRuntime, resolveDocUrl, type DocsRuntime } from "./runtime";
 import { useProgress } from "./study";
 import LocalAnswers from "./LocalAnswers.vue";
 import HealthReport from "./HealthReport.vue";
 import AlgorithmLab from "./AlgorithmLab.vue";
+
+const props = defineProps<{ runtime?: DocsRuntime }>();
+const rt = computed(() => props.runtime ?? getDocsRuntime());
+const articles = computed(() => rt.value.reading);
+const url = (path: string) => resolveDocUrl(path, rt.value);
 
 const views = [
   ["map", "知识地图"],
@@ -27,7 +31,7 @@ const done = (path: string) => records.value[path]?.rating === "done";
 const total = computed(() => lessons.filter((l) => done(l.path)).length);
 const filter = ref("due");
 const marked = computed(() =>
-  articles
+  articles.value
     .filter((a) => records.value[a.path])
     .sort((a, b) => records.value[a.path].due - records.value[b.path].due),
 );
@@ -40,7 +44,9 @@ const review = computed(() =>
       : marked.value,
 );
 const first = computed(() => lessons.find((item) => !done(item.path)) || lessons[0]);
+
 function readLocation() {
+  if (typeof window === "undefined") return;
   const [name, t, s] = (new URLSearchParams(window.location.search).get("view") || "map").split(
     "-",
   );
@@ -53,9 +59,11 @@ function readLocation() {
 }
 function go(name: string, t = track.value, s = step.value) {
   const view = name === "map" ? "map-" + t + "-" + s : name;
-  const url = new URL(window.location.href);
-  url.searchParams.set("view", view);
-  history.replaceState(history.state, "", url);
+  if (typeof window !== "undefined") {
+    const u = new URL(window.location.href);
+    u.searchParams.set("view", view);
+    history.replaceState(history.state, "", u);
+  }
   readLocation();
   now.value = Date.now();
 }
@@ -65,7 +73,7 @@ function jump() {
 function viewRoute(t: number) {
   const next = paths[t].items.findIndex((i) => !done(i.path));
   go("map", t, Math.max(0, next));
-  if (window.innerWidth < 721) jump();
+  if (typeof window !== "undefined" && window.innerWidth < 721) jump();
 }
 onMounted(() => {
   readLocation();
@@ -86,10 +94,16 @@ onUnmounted(() => window.removeEventListener("popstate", readLocation));
       <div>
         <small>已记录文章</small><strong>{{ marked.length }}</strong>
       </div>
-      <a :href="withBase('/leetcode/training.html')">刷题训练 ↗</a>
+      <a :href="url('/leetcode/training.html')">刷题训练 ↗</a>
     </header>
     <nav class="row tabs" aria-label="学习工具">
-      <button v-for="[key, name] of views" :key="key" :aria-pressed="pane === key" @click="go(key)">
+      <button
+        v-for="[key, name] of views"
+        :key="key"
+        type="button"
+        :aria-pressed="pane === key"
+        @click="go(key)"
+      >
         {{ name }}
       </button>
     </nav>
@@ -98,6 +112,7 @@ onUnmounted(() => window.removeEventListener("popstate", readLocation));
       <div class="route-head">
         <h2>选择一条路线</h2>
         <button
+          type="button"
           @click="
             go('map', first.track, first.step);
             jump();
@@ -110,6 +125,7 @@ onUnmounted(() => window.removeEventListener("popstate", readLocation));
         <button
           v-for="(p, i) in paths"
           :key="p.title"
+          type="button"
           :aria-pressed="i === track"
           @click="viewRoute(i)"
         >
@@ -129,36 +145,50 @@ onUnmounted(() => window.removeEventListener("popstate", readLocation));
       <div class="journey">
         <ol>
           <li v-for="(item, i) in route.items" :key="item.path">
-            <button :aria-current="step === i ? 'step' : undefined" @click="go('map', track, i)">
+            <button
+              type="button"
+              :aria-current="step === i ? 'step' : undefined"
+              @click="go('map', track, i)"
+            >
               <b>{{ done(item.path) ? "✓" : i + 1 }}</b>
               <span>{{ item.name }}</span>
               <small v-if="records[item.path]?.rating === 'retry'">重练</small>
             </button>
           </li>
         </ol>
-        <section class="quiz" :key="selected.path">
+        <section :key="selected.path" class="quiz">
           <small>{{ step + 1 }} / {{ route.items.length }}　{{ selected.name }}</small>
           <p v-if="step" class="prior">
             先修 ·
-            <a :href="withBase(route.items[step - 1].path)">{{ route.items[step - 1].name }}</a>
+            <a :href="url(route.items[step - 1].path)">{{ route.items[step - 1].name }}</a>
           </p>
           <h3>{{ selected.question }}</h3>
           <div class="row">
-            <button class="solid" :aria-expanded="revealed" @click="revealed = !revealed">
+            <button
+              type="button"
+              class="solid"
+              :aria-expanded="revealed"
+              @click="revealed = !revealed"
+            >
               {{ revealed ? "收起答案" : "核对答案" }}
             </button>
-            <a :href="withBase(selected.path)">阅读原文 ↗</a>
+            <a :href="url(selected.path)">阅读原文 ↗</a>
           </div>
           <div v-if="revealed">
             <p>{{ selected.answer }}</p>
             <div class="row">
               <button
+                type="button"
                 :aria-pressed="records[selected.path]?.rating === 'retry'"
                 @click="mark(selected.path, 'retry')"
               >
                 明天再练
               </button>
-              <button :aria-pressed="done(selected.path)" @click="mark(selected.path, 'done')">
+              <button
+                type="button"
+                :aria-pressed="done(selected.path)"
+                @click="mark(selected.path, 'done')"
+              >
                 已掌握
               </button>
             </div>
@@ -168,12 +198,13 @@ onUnmounted(() => window.removeEventListener("popstate", readLocation));
           </p>
           <button
             v-if="step + 1 < route.items.length"
+            type="button"
             class="next"
             @click="go('map', track, step + 1)"
           >
             下一站 · {{ route.items[step + 1].name }} →
           </button>
-          <button v-else class="next" @click="viewRoute((track + 1) % paths.length)">
+          <button v-else type="button" class="next" @click="viewRoute((track + 1) % paths.length)">
             切换到下一条路线 →
           </button>
         </section>
@@ -190,6 +221,7 @@ onUnmounted(() => window.removeEventListener("popstate", readLocation));
             ['all', '全部记录'],
           ]"
           :key="id"
+          type="button"
           :aria-pressed="filter === id"
           @click="filter = id"
         >
@@ -199,8 +231,8 @@ onUnmounted(() => window.removeEventListener("popstate", readLocation));
       <p v-if="!review.length">
         这里暂无记录。可以先在知识地图做一道自测，或在文章末尾记录学习结果。
       </p>
-      <div class="review" v-for="page in review" :key="page.path">
-        <a :href="withBase(page.path)">{{ page.title }} ↗</a>
+      <div v-for="page in review" :key="page.path" class="review">
+        <a :href="url(page.path)">{{ page.title }} ↗</a>
         <small
           >{{ done(page.path) ? "已掌握" : "需复习" }} · {{ records[page.path].attempts }} 次 ·
           {{ new Date(records[page.path].due).toLocaleDateString("zh-CN") }}</small
@@ -210,22 +242,23 @@ onUnmounted(() => window.removeEventListener("popstate", readLocation));
           <p>{{ lessons.find((x) => x.path === page.path)?.answer }}</p>
         </details>
         <div class="row">
-          <button @click="mark(page.path, 'retry')">需复习</button>
-          <button @click="mark(page.path, 'done')">已掌握</button>
-          <button @click="mark(page.path, null)">清除记录</button>
+          <button type="button" @click="mark(page.path, 'retry')">需复习</button>
+          <button type="button" @click="mark(page.path, 'done')">已掌握</button>
+          <button type="button" @click="mark(page.path, null)">清除记录</button>
         </div>
       </div>
     </section>
     <section v-else-if="pane === 'lab'">
       <h2>窗口如何向右移动？</h2>
       <p>改变一项输入，先猜窗口里的最大值，再逐步运行。下标从 0 开始，描边表示本轮刚读到的元素。</p>
-      <AlgorithmLab />
-      <a :href="withBase('/leetcode/solutions/window-and-prefix.html')">查看复杂度分析与题解 →</a>
+      <AlgorithmLab :runtime="rt" />
+      <a :href="url('/leetcode/solutions/window-and-prefix.html')">查看复杂度分析与题解 →</a>
     </section>
-    <LocalAnswers v-else-if="pane === 'ask'" />
-    <HealthReport v-else />
+    <LocalAnswers v-else-if="pane === 'ask'" :runtime="rt" />
+    <HealthReport v-else :runtime="rt" />
     <footer>
-      学习记录只保留在当前浏览器，清除站点数据后将丢失。<a :href="withBase('/guide.html')"
+      学习记录只保留在当前浏览器，三套渲染版本共用同一份本机进度，清除站点数据后将丢失。<a
+        :href="url('/guide.html')"
         >全部目录</a
       >
     </footer>
@@ -234,7 +267,7 @@ onUnmounted(() => window.removeEventListener("popstate", readLocation));
 
 <style scoped>
 .hub {
-  --ink: var(--vp-c-accent, #198064);
+  --ink: var(--sl-color-accent, var(--vp-c-brand-1, var(--vp-c-accent, #198064)));
   --edge: color-mix(in srgb, currentColor 17%, transparent);
   --wash: color-mix(in srgb, var(--ink) 8%, transparent);
   font-size: 0.97rem;

@@ -1,6 +1,6 @@
 # VuePress Renderer
 
-这个目录是文档站当前的 VuePress 渲染器。内容源不在本目录，而是在仓库根目录的 `documents/`。
+这个目录是文档站的 VuePress + Theme Hope 历史基线对照渲染器，部署在 `/docs/vuepress/` 子路径下（默认主站为 `web/astro/` 的 `/docs/`，完整多版本架构见 [web/README.md](../README.md)）。内容源不在本目录，而是在仓库根目录的 `documents/`。
 
 ## Commands
 
@@ -15,11 +15,10 @@ npx -y pnpm@8.15.9 run docs:clean-dev
 
 ## Layout
 
-- `.vuepress/config.ts`：VuePress 主配置，显式设置 `public` 到本目录，并在 `onGenerated` 中修补本地搜索 worker 产物以兼容经典 Web Worker 加载。
-- `.vuepress/client.ts` 通过 `clientConfigFile` 加载。搜索结果按完整页名、完整小标题、部分页名、其余命中依次显示，组内保留原有排序。
-- `.vuepress/components/`：页面中直接引入的自定义 Vue 交互组件（如 `BinarySearchDemo.vue`）。
-- `.vuepress/theme/`：Theme Hope 导航、侧边栏、插件配置；顶层内容包括 knowledge sections、`awesome/` 和 `digest/`。
-- `.vuepress/public/`：网站公共静态资源。
+- `.vuepress/config.ts`：VuePress 主配置，将 `base` 设为 `/docs/vuepress/`、`public` 指向 `web/shared/public/`，关闭全局 `shouldPrefetch`，注入 `noindex, nofollow` 与指向 Astro 主站的 `canonical`，并在 `onGenerated` 中修补本地搜索 worker 产物以兼容经典 Web Worker 加载。
+- `.vuepress/client.ts` 通过 `clientConfigFile` 加载，接入 `web/shared/components/` 并全局注册 `LearningCenter`、`PracticeDeck`、`AlgorithmLab`、`BinarySearchDemo`、`ReadingActions`、`RendererSwitcher`。搜索结果按完整页名、完整小标题、部分页名、其余命中依次显示，组内保留原有排序。
+- 公共交互组件与公共静态资源已抽离到 `web/shared/components/` 与 `web/shared/public/`，由三套渲染器共享。
+- `.vuepress/theme/`：Theme Hope 导航、侧边栏、插件配置；顶层内容包括 knowledge sections、`awesome/`、`digest/` 与顶栏 `RendererSwitcher`。
 - `.vuepress/styles/`：Theme Hope 样式配置，被 `documents/.vuepress/styles` symlink 引用。
 - `.vuepress/dist/`、`.vuepress/.temp/`、`.vuepress/.cache/`：生成目录，已被忽略。
 
@@ -28,17 +27,17 @@ npx -y pnpm@8.15.9 run docs:clean-dev
 ## Configuration sources
 
 - 依赖版本以 [package.json](package.json) 和 [pnpm-lock.yaml](pnpm-lock.yaml) 为准。
-- 语言和站点 base 在 [.vuepress/config.ts](.vuepress/config.ts)：当前是 `zh-CN` 和 `/docs/`。
+- 语言和站点 base 在 [.vuepress/config.ts](.vuepress/config.ts)：当前是 `zh-CN` 和 `/docs/vuepress/`。
 - 开发服务器以 `documents/` 为根。Vue 和 `vuepress/client-app` 从渲染器的依赖目录解析。验证预览时打开页面并点击链接，确认客户端入口加载成功。
-- 站点路径只在 base 声明一次。主题的 hostname 使用 `https://naijoug.github.io`，检查生成的 `robots.txt`、站点地图与页面的 `og:url` 时应只出现一层 `/docs/`。
+- 站点路径只在 base 声明一次。主题的 hostname 使用 `https://naijoug.github.io`，检查生成的 `robots.txt`、站点地图与页面的 `og:url` 时应只出现一层 `/docs/vuepress/`，页面 `canonical` 统一指向 `/docs/` 主站。
 - [.vuepress/theme/theme.ts](.vuepress/theme/theme.ts) 配置 hostname、`docsDir: "documents"`、FontAwesome 图标、`slimsearch` 本地全文搜索（基于 `@vuepress/plugin-slimsearch`，使用站点 `zh-CN` 语言与 `Intl.Segmenter` 分词，构建产物生成 `.vuepress/dist/slimsearch.worker.js`）和 Giscus；Markdown 扩展位于 `markdown` 配置中。
 - 代码 tabs、details、include 等内容写法见 [贡献指南](../../CONTRIBUTING.md)。新增依赖某插件的语法前检查实际配置；例如 Mermaid 当前未启用。
 
 ## 学习中心与刷题训练
 
-- `documents/learn.md` 加载学习中心。首页和“练习”菜单都可进入。知识路线与自测题放在 `.vuepress/components/lessons.ts`，按顺序定义先修关系。构建会检查每个目标页面是否存在。
-- `documents/leetcode/training.md` 使用 `.vuepress/study-data.ts` 在准备阶段从题库生成训练索引。新增题目时，题头、region 和原题链接的编号需一致。新题解以加粗的方法名开头，历史题目在 methods 中维护分类。训练页的前四批按方法和题号取样，其余保留在进阶组。
-- `.vuepress/learning-data.ts` 给文章添加阅读记录和关联阅读。目录、模板和根页面不记录。进度按站点页面路径和题号分别保存在浏览器，切换域名、端口或浏览器后不会同步。存储受限时界面会提示。改变文章路径时应考虑旧进度的迁移。
+- `documents/learn.md` 加载学习中心（通过全局注册组件渲染，无需页面内 `<script setup>` 路径导入）。首页和“练习”菜单都可进入。知识路线与自测题放在 `web/shared/components/lessons.ts`，按顺序定义先修关系。构建会检查每个目标页面是否存在。
+- `documents/leetcode/training.md` 使用 `.vuepress/study-data.ts`（委托给 `web/shared/build/content-data.ts`）在准备阶段从题库生成训练索引。新增题目时，题头、region 和原题链接的编号需一致。新题解以加粗的方法名开头，历史题目在 `web/shared/build/content-data.ts` 中维护分类。训练页的前四批按方法和题号取样，其余保留在进阶组。
+- `.vuepress/learning-data.ts` 给文章添加阅读记录和关联阅读。目录、模板和根页面不记录。进度保存在当前浏览器 `localStorage`，三套渲染版本共用同一份规范化后的学习进度；切换域名、端口或浏览器后不会同步。存储受限时界面会提示。
 - 问答索引在构建时从已发布文章中提取段落与列表，跳过资源集合、简报、代码块与过短片段。构建时发布为单独的 knowledge.json，首次提问时按需加载，浏览器用中文相邻双字和英文词在标题、章节及正文中检索。显示最多三份原文和出处，不向模型提交问题。搜索结果可能漏掉同义词，也不保证原文仍有效。
 - 构建与开发预览需要 Python 3.11+。准备页面时调用 `scripts/check-content-health.py --json` 读取当前内容清单。若编辑过程中新索引没有更新，重新启动预览。生产构建后从仓库根目录执行 `python3 -B scripts/check-built-links.py --report`，会在构建目录写入 link-health.json。CI 和发布工作流都执行这一步。开发预览或没有报告时不宣称链接已通过。
 

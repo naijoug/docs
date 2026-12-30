@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
-import { withBase } from "vuepress/client";
 import { windows } from "./learning";
+import { getDocsRuntime, resolveDocUrl, type DocsRuntime } from "./runtime";
+
+const props = defineProps<{ runtime?: DocsRuntime }>();
+const rt = computed(() => props.runtime ?? getDocsRuntime());
+const url = (path: string) => resolveDocUrl(path, rt.value);
 
 const raw = ref("4, 2, 2, 5, 1, 3, 6, 2");
 const k = ref(3),
@@ -38,9 +42,9 @@ watch([raw, k], () => (step.value = 0));
 <template>
   <section class="lab" aria-label="数组算法实验">
     <div class="lab-row">
-      <button :aria-pressed="mode === 'max'" @click="mode = 'max'">单调队列</button>
-      <button :aria-pressed="mode === 'sum'" @click="mode = 'sum'">前缀和</button>
-      <a :href="withBase('/programmer/core/algorithm/0x02.search.html')">二分查找演示 ↗</a>
+      <button type="button" :aria-pressed="mode === 'max'" @click="mode = 'max'">单调队列</button>
+      <button type="button" :aria-pressed="mode === 'sum'" @click="mode = 'sum'">前缀和</button>
+      <a :href="url('/programmer/core/algorithm/0x02.search.html')">二分查找演示 ↗</a>
     </div>
     <div class="lab-row">
       <label class="array">数组<input v-model="raw" aria-label="输入数组" maxlength="120" /></label>
@@ -84,9 +88,9 @@ watch([raw, k], () => (step.value = 0));
         </template>
       </div>
       <div class="lab-row">
-        <button @click="step = 0">从头开始</button>
-        <button :disabled="step === 0" @click="step--">上一步</button>
-        <button :disabled="step === data.length - 1" @click="step++">下一步</button>
+        <button type="button" @click="step = 0">从头开始</button>
+        <button type="button" :disabled="step === 0" @click="step--">上一步</button>
+        <button type="button" :disabled="step === data.length - 1" @click="step++">下一步</button>
         <span>{{ step + 1 }} / {{ data.length }}</span>
       </div>
       <details>
@@ -114,7 +118,7 @@ console.log(p[{{step+1}}] - p[{{left}}])</code></pre>
 <style scoped>
 .lab {
   --line: color-mix(in srgb, currentColor 20%, transparent);
-  --ink: var(--vp-c-accent, #167965);
+  --ink: var(--sl-color-accent, var(--vp-c-brand-1, var(--vp-c-accent, #167965)));
   font-size: 0.95rem;
 }
 .lab-row,

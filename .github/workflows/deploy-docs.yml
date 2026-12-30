@@ -4,9 +4,16 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   examples:
@@ -14,15 +21,12 @@ jobs:
       contents: read
     uses: ./.github/workflows/docs-examples.yml
 
-  deploy-gh-pages:
-    needs: examples
+  markdown-proof:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Checker regressions
         run: |
@@ -34,13 +38,97 @@ jobs:
         run: >-
           python3 -B scripts/check-markdown-proof.py
           documents AGENTS.md CONTRIBUTING.md README.md
-          web/vuepress/README.md .github/pull_request_template.md
+          web/README.md web/vuepress/README.md .github/pull_request_template.md
 
       - name: Content health
         run: python3 -B scripts/check-content-health.py
 
       - name: AI catalog
         run: python3 -B scripts/check-ai-catalog.py
+
+  build-astro:
+    needs: [examples, markdown-proof]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.29.2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+          cache-dependency-path: web/astro/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --dir web/astro --frozen-lockfile
+
+      - name: Build Astro site
+        working-directory: web/astro
+        run: pnpm run build
+
+      - name: Upload Astro dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-dist-astro
+          path: web/astro/dist
+          retention-days: 1
+
+  build-vitepress:
+    needs: [examples, markdown-proof]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.29.2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+          cache-dependency-path: web/vitepress/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --dir web/vitepress --frozen-lockfile
+
+      - name: Build VitePress site
+        working-directory: web/vitepress
+        env:
+          NODE_OPTIONS: --max_old_space_size=4096
+        run: pnpm run docs:build
+
+      - name: Upload VitePress dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-dist-vitepress
+          path: web/vitepress/.vitepress/dist
+          retention-days: 1
+
+  build-vuepress:
+    needs: [examples, markdown-proof]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
@@ -57,19 +145,59 @@ jobs:
       - name: Install dependencies
         run: pnpm install --dir web/vuepress --frozen-lockfile
 
-      - name: Build
+      - name: Build VuePress site
         working-directory: web/vuepress
         env:
           NODE_OPTIONS: --max_old_space_size=8192
-        run: |-
-          pnpm run docs:build
-          > .vuepress/dist/.nojekyll
+        run: pnpm run docs:build
 
-      - name: Verify all rendered links and anchors
-        run: python3 -B scripts/check-built-links.py --report
-
-      - name: Deploy
-        uses: JamesIves/github-pages-deploy-action@v4
+      - name: Upload VuePress dist
+        uses: actions/upload-artifact@v4
         with:
-          branch: gh-pages
-          folder: web/vuepress/.vuepress/dist
+          name: pages-dist-vuepress
+          path: web/vuepress/.vuepress/dist
+          retention-days: 1
+
+  deploy-pages:
+    needs: [build-astro, build-vitepress, build-vuepress]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download Astro dist
+        uses: actions/download-artifact@v4
+        with:
+          name: pages-dist-astro
+          path: web/astro/dist
+
+      - name: Download VitePress dist
+        uses: actions/download-artifact@v4
+        with:
+          name: pages-dist-vitepress
+          path: web/vitepress/.vitepress/dist
+
+      - name: Download VuePress dist
+        uses: actions/download-artifact@v4
+        with:
+          name: pages-dist-vuepress
+          path: web/vuepress/.vuepress/dist
+
+      - name: Assemble and verify all 3 renderers + cross-links
+        run: python3 -B scripts/assemble-site.py --verify
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

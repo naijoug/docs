@@ -1,7 +1,11 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import { withBase } from "vuepress/client";
+import { computed, ref } from "vue";
 import { answer, type Knowledge } from "./learning";
+import { getDocsRuntime, resolveDocUrl, type DocsRuntime } from "./runtime";
+
+const props = defineProps<{ runtime?: DocsRuntime }>();
+const rt = computed(() => props.runtime ?? getDocsRuntime());
+const url = (path: string) => resolveDocUrl(path, rt.value);
 
 const input = ref(""),
   asked = ref(""),
@@ -15,6 +19,7 @@ const prompts = [
   "什么是 KV Cache",
 ];
 let index: Knowledge[] | undefined;
+
 async function ask(query: string) {
   if (!query.trim() || busy.value) return;
   input.value = asked.value = query.trim();
@@ -22,13 +27,7 @@ async function ask(query: string) {
   busy.value = true;
   try {
     if (!index) {
-      if (import.meta.env.DEV) {
-        index = (await import("@temp/knowledge.json")).default;
-      } else {
-        const response = await fetch(withBase("/knowledge.json"), { cache: "no-cache" });
-        if (!response.ok) throw new Error("Index unavailable");
-        index = (await response.json()) as Knowledge[];
-      }
+      index = await rt.value.loadKnowledge();
     }
     results.value = answer(index, asked.value);
   } catch {
@@ -53,10 +52,10 @@ async function ask(query: string) {
         placeholder="输入一个具体问题，例如，缓存击穿怎么处理"
         maxlength="120"
       />
-      <button class="solid" :disabled="!input.trim() || busy">查找答案</button>
+      <button type="submit" class="solid" :disabled="!input.trim() || busy">查找答案</button>
     </form>
     <div class="row">
-      <button v-for="p in prompts" :key="p" @click="ask(p)">{{ p }}</button>
+      <button v-for="p in prompts" :key="p" type="button" @click="ask(p)">{{ p }}</button>
     </div>
     <div aria-live="polite">
       <p v-if="busy">正在查找来源…</p>
@@ -66,7 +65,7 @@ async function ask(query: string) {
         <div v-for="(hit, i) in results" :key="hit.path" class="reference">
           <small>{{ i === 0 ? "最相关原文" : "补充阅读" }} · {{ i + 1 }}</small>
           <p>{{ hit.text }}</p>
-          <a :href="withBase(hit.path) + (hit.anchor ? '#' + encodeURIComponent(hit.anchor) : '')"
+          <a :href="url(hit.path) + (hit.anchor ? '#' + encodeURIComponent(hit.anchor) : '')"
             >{{ hit.title }} {{ hit.heading ? " / " + hit.heading : "" }} ↗</a
           >
         </div>

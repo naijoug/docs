@@ -23,6 +23,11 @@ export default hopeTheme({
 
   // navbar 导航栏
   navbar,
+  navbarLayout: {
+    start: ["Brand"],
+    center: ["Links"],
+    end: ["Language", "RendererSwitcher", "Repo", "Outlook", "Search"],
+  },
 
   // sidebar 侧边栏
   sidebar,

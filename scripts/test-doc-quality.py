@@ -82,6 +82,40 @@ class RenderedLinks(Fixture):
         self.write("index.html", '<link rel="icon" href="/docs/favicon.ico">')
         self.assertFalse(links.check(self.root)[2])
 
+    def test_custom_base_and_sibling_subsite_prefixes(self):
+        self.write("favicon.ico", "")
+        self.write(
+            "index.html",
+            '<link rel="icon" href="/docs/vuepress/favicon.ico">'
+            '<a href="/docs/vuepress/guide.html">self</a>'
+            '<a href="/docs/guide/">astro</a>'
+            '<a href="/docs/vitepress/guide.html">vp</a>',
+        )
+        self.write("guide.html", '<a href="/docs/vuepress/">home</a>')
+        # Without allow_prefixes, cross-renderer links to /docs/ fail.
+        self.assertTrue(links.check(self.root, base="/docs/vuepress/")[2])
+        # With allow_prefixes, sibling subsite links pass while local links are still checked.
+        count, targets, errors = links.check(
+            self.root,
+            base="/docs/vuepress/",
+            allow_prefixes=("/docs/",),
+        )
+        self.assertEqual(count, 2)
+        self.assertEqual(targets, 3)
+        self.assertFalse(errors)
+
+    def test_root_site_skips_mounted_sibling_prefixes(self):
+        self.write("index.html", '<a href="/docs/guide/">g</a><a href="/docs/vuepress/guide.html">vp</a>')
+        self.write("guide/index.html", '<a href="/docs/">home</a>')
+        count, targets, errors = links.check(
+            self.root,
+            base="/docs/",
+            allow_prefixes=("/docs/vuepress/", "/docs/vitepress/"),
+        )
+        self.assertEqual(count, 2)
+        self.assertEqual(targets, 2)
+        self.assertFalse(errors)
+
 
 class Health(Fixture):
     def rules(self, src, path="note.md"):

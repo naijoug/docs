@@ -6,7 +6,7 @@ on:
       - main
     paths:
       - 'documents/**'
-      - 'web/vuepress/**'
+      - 'web/**'
       - 'scripts/**'
       - 'AGENTS.md'
       - 'CONTRIBUTING.md'
@@ -19,7 +19,7 @@ on:
   pull_request:
     paths:
       - 'documents/**'
-      - 'web/vuepress/**'
+      - 'web/**'
       - 'scripts/**'
       - 'AGENTS.md'
       - 'CONTRIBUTING.md'
@@ -59,7 +59,7 @@ jobs:
         run: >-
           python3 -B scripts/check-markdown-proof.py
           documents AGENTS.md CONTRIBUTING.md README.md
-          web/vuepress/README.md .github/pull_request_template.md
+          web/README.md web/vuepress/README.md .github/pull_request_template.md
 
       - name: Content health
         run: python3 -B scripts/check-content-health.py
@@ -67,7 +67,79 @@ jobs:
       - name: AI catalog
         run: python3 -B scripts/check-ai-catalog.py
 
-  vuepress-build:
+  build-astro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.29.2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+          cache-dependency-path: web/astro/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --dir web/astro --frozen-lockfile
+
+      - name: Build Astro site
+        working-directory: web/astro
+        run: pnpm run build
+
+      - name: Upload Astro dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-astro
+          path: web/astro/dist
+          retention-days: 1
+
+  build-vitepress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.29.2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+          cache-dependency-path: web/vitepress/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --dir web/vitepress --frozen-lockfile
+
+      - name: Build VitePress site
+        working-directory: web/vitepress
+        env:
+          NODE_OPTIONS: --max_old_space_size=4096
+        run: pnpm run docs:build
+
+      - name: Upload VitePress dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-vitepress
+          path: web/vitepress/.vitepress/dist
+          retention-days: 1
+
+  build-vuepress:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -97,63 +169,38 @@ jobs:
           NODE_OPTIONS: --max_old_space_size=8192
         run: pnpm run docs:build
 
-      - name: Verify all rendered links and anchors
-        run: python3 -B scripts/check-built-links.py --report
+      - name: Upload VuePress dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-vuepress
+          path: web/vuepress/.vuepress/dist
+          retention-days: 1
 
-      - name: Smoke-check generated search index and pages
-        run: |
-          python3 -B - <<'PY'
-          from pathlib import Path
-          import re
-          import json
+  assemble-and-verify:
+    needs: [build-astro, build-vitepress, build-vuepress]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-          dist = Path("web/vuepress/.vuepress/dist")
-          worker = dist / "slimsearch.worker.js"
-          assert worker.is_file() and worker.stat().st_size > 0, "Missing slimsearch.worker.js"
-          worker_text = worker.read_text(encoding="utf-8")
-          for forbidden in ("vuepress/shared", "__SLIMSEARCH_SORT_STRATEGY__"):
-              assert forbidden not in worker_text, f"Unpatched token {forbidden} in slimsearch.worker.js"
-          assert not re.search(r"export\s*\{", worker_text[-200:]), "Trailing ESM export{} in slimsearch.worker.js"
-          for term in ("二分", "查找", "双指针"):
-              assert term in worker_text, f"Missing Chinese term {term!r} in slimsearch.worker.js"
+      - name: Download Astro dist
+        uses: actions/download-artifact@v4
+        with:
+          name: dist-astro
+          path: web/astro/dist
 
-          hub = (dist / "learn.html").read_text(encoding="utf-8")
-          assert "知识地图" in hub and "knowledge.json" not in hub, "Learning hub preload regression"
-          assert json.loads((dist / "knowledge.json").read_text(encoding="utf-8")), "Missing answer passages"
-          assert json.loads((dist / "link-health.json").read_text(encoding="utf-8"))["errors"] == 0
-          questions = json.loads((dist.parent / ".temp/practice.json").read_text(encoding="utf-8"))
-          assert questions, "Missing practice questions"
-          for q in questions:
-              page_path, anchor = q["url"].split("#", 1)
-              page = (dist / page_path.removeprefix("/docs/")).read_text(encoding="utf-8")
-              assert f'id="{anchor}"' in page, f'Unreachable question: {q["id"]}'
+      - name: Download VitePress dist
+        uses: actions/download-artifact@v4
+        with:
+          name: dist-vitepress
+          path: web/vitepress/.vitepress/dist
 
-          key_pages = [
-              dist / "learn.html",
-              dist / "leetcode/training.html",
-              dist / "guide.html",
-              dist / "leetcode/solutions/two-pointer.html",
-              dist / "programmer/core/algorithm/0x02.search.html",
-          ]
-          for page in key_pages:
-              assert page.is_file(), f"Missing rendered page: {page}"
-              html = page.read_text(encoding="utf-8")
-              assert "slimsearch-button" in html, f"Missing search button in {page}"
-              assert 'href=""' not in html, f"Empty href found in {page}"
+      - name: Download VuePress dist
+        uses: actions/download-artifact@v4
+        with:
+          name: dist-vuepress
+          path: web/vuepress/.vuepress/dist
 
-          guide_html = (dist / "guide.html").read_text(encoding="utf-8")
-          assert "选择面试方向" in guide_html and 'href="/docs/interview/' in guide_html
-
-          for name in ("robots.txt", "sitemap.xml"):
-              f = dist / name
-              assert f.is_file(), f"Missing {name}"
-              assert "/docs/docs/" not in f.read_text(encoding="utf-8"), f"Broken /docs/docs/ in {name}"
-
-          bad_pages = [
-              str(p.relative_to(dist))
-              for p in dist.rglob("*.html")
-              if "/docs/docs/" in p.read_text(encoding="utf-8")
-          ]
-          assert not bad_pages, f"Broken /docs/docs/ links in: {bad_pages[:5]}"
-          print(f"Smoke check passed: slimsearch.worker.js ({worker.stat().st_size:,} bytes), key pages valid, 0 /docs/docs/ paths.")
-          PY
+      - name: Assemble and verify all 3 renderers + cross-links
+        run: python3 -B scripts/assemble-site.py --verify

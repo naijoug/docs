@@ -6,10 +6,6 @@ index: true
 
 同样扫描数组，一题要求任意长度的最大连续和，另一题要求每个固定长度窗口的最大元素。先确认旧元素何时失效，再选状态。
 
-<script setup>
-import AlgorithmLab from "../../../web/vuepress/.vuepress/components/AlgorithmLab.vue"
-</script>
-
 <!-- more -->
 
 ## 和可以相减，最大值不能
