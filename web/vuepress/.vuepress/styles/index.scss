@@ -18,3 +18,21 @@
   border-radius: 18px;
   box-shadow: 0 14px 36px rgba(2, 6, 23, 0.22);
 }
+
+:root {
+  --nj-btn-primary-bg: #0f766e;
+  --nj-btn-primary-hover: #115e59;
+  --nj-btn-primary-fg: #ffffff;
+  --nj-done: #047857;
+  --nj-amber: #b45309;
+  --nj-danger: #be123c;
+}
+
+html[data-theme="dark"] {
+  --nj-btn-primary-bg: #0f766e;
+  --nj-btn-primary-hover: #0d9488;
+  --nj-btn-primary-fg: #ffffff;
+  --nj-done: #10b981;
+  --nj-amber: #f59e0b;
+  --nj-danger: #f43f5e;
+}

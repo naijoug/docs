@@ -7,6 +7,7 @@ import ReadingActions from "../../../shared/components/ReadingActions.vue";
 const id = Astro.locals.starlightRoute?.id ?? "";
 const entryId = Astro.locals.starlightRoute?.entry?.id ?? "";
 const isHome = id === "" || id === "index" || entryId === "index";
+const isLearn = id === "learn" || entryId === "learn";
 const logicalPath =
   !id || id === "index"
     ? "/"
@@ -24,7 +25,7 @@ const isArticle =
 {isArticle && <ReadingActions client:visible currentPath={logicalPath} />}
 
 {
-  !isHome && (
+  !isHome && !isLearn && (
     <footer class="sl-flex">
       <div class="meta sl-flex">
         <EditLink />

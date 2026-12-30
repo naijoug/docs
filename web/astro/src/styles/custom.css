@@ -8,6 +8,12 @@
   --sl-color-bg-sidebar: #0d101b;
   --sl-color-hairline: #1f273a;
   --sl-color-hairline-light: #1a2133;
+  --nj-btn-primary-bg: #0f766e;
+  --nj-btn-primary-hover: #0d9488;
+  --nj-btn-primary-fg: #ffffff;
+  --nj-done: #10b981;
+  --nj-amber: #f59e0b;
+  --nj-danger: #f43f5e;
 }
 
 :root[data-theme="light"] {
@@ -19,6 +25,12 @@
   --sl-color-bg-sidebar: #f4f5f2;
   --sl-color-hairline: #e4e6e1;
   --sl-color-hairline-light: #eceee9;
+  --nj-btn-primary-bg: #0f766e;
+  --nj-btn-primary-hover: #115e59;
+  --nj-btn-primary-fg: #ffffff;
+  --nj-done: #047857;
+  --nj-amber: #b45309;
+  --nj-danger: #be123c;
 }
 
 /* Subtle aurora top accent line across Starlight header */
@@ -34,20 +46,20 @@ nav.sidebar a[aria-current="page"] {
   font-weight: 650;
 }
 
-/* Editorial article prose polish */
-.sl-markdown-content h2 {
+/* Editorial article prose polish (opt out interactive .not-content islands) */
+.sl-markdown-content h2:not(:where(.not-content *)) {
   padding-top: 1rem;
   border-top: 1px solid var(--sl-color-hairline-light);
 }
 
-.sl-markdown-content blockquote {
+.sl-markdown-content blockquote:not(:where(.not-content *)) {
   border-inline-start: 3px solid var(--sl-color-accent);
   background: color-mix(in srgb, var(--sl-color-accent) 5%, transparent);
   padding: 0.7rem 1rem;
   border-radius: 0 10px 10px 0;
 }
 
-.sl-markdown-content table {
+.sl-markdown-content table:not(:where(.not-content *)) {
   border-radius: 10px;
   overflow: hidden;
 }
@@ -132,7 +144,7 @@ nav.sidebar a[aria-current="page"] {
   margin: 0;
 }
 
-.sl-markdown-content mark {
+.sl-markdown-content mark:not(:where(.not-content *)) {
   background: color-mix(in srgb, #f59e0b 32%, transparent);
   color: inherit;
   padding: 0.05em 0.25em;
