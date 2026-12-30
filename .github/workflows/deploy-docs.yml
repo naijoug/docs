@@ -158,13 +158,10 @@ jobs:
           path: web/vuepress/.vuepress/dist
           retention-days: 1
 
-  deploy-pages:
+  assemble-pages:
     needs: [build-astro, build-vitepress, build-vuepress]
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -198,6 +195,14 @@ jobs:
         with:
           path: web/dist
 
+  deploy-pages:
+    needs: [assemble-pages]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
