@@ -73,7 +73,7 @@ export default navbar([
       { text: "刷题训练", link: "/leetcode/training.html" },
       { text: "面试题", link: "/interview/" },
       { text: "LeetCode", link: "/leetcode/" },
-      { text: "AI 编程审查练习", link: "/trending/ai/failure-output-driven-ai-coding-drill.html" },
+      { text: "AI 编程审查练习", link: "/trending/ai/06-agentic-coding/failure-output-driven-ai-coding-drill.html" },
     ],
   },
   { // 热门技术
@@ -94,14 +94,6 @@ export default navbar([
       "programming/",
       "blockchain/",
       "tools/",
-    ],
-  },
-  {
-    text: "Digest", icon: "newspaper", link: "/digest/", prefix: "/digest/",
-    children: [
-      "daily/",
-      "weekly/",
-      "monthly/",
     ],
   },
 ]);

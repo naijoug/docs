@@ -22,7 +22,7 @@ index: false
 | 访问控制 | [账号归属](../programmer/biz/account-identity.md) → [分享撤销](service/short-link.md) |
 | 文件交付 | [分片续传](service/resumable-upload.md) → [事务发件箱](service/notification-delivery.md) |
 | 多次通知同一订单 | [用周期记录计算权益](service/subscription-entitlements.md) |
-| AI 回答只收到半段 | [恢复事件流](service/chat-stream.md) → [区分等待与生成耗时](../trending/ai/prefill-kv-cache.md) |
+| AI 回答只收到半段 | [恢复事件流](service/chat-stream.md) → [区分等待与生成耗时](../trending/ai/02-inference/prefill-kv-cache.md) |
 
 ## reference
 

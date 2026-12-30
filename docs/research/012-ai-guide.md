@@ -31,7 +31,7 @@
 
 ## 与本站及同类项目的异同
 
-本站[AI 资源区](../../documents/awesome/ai/README.md)按工具和概念找资料，[审查入口](../../documents/trending/ai/ai-generated-pr-review-entry.md)关心改动与证据。两者已有明确分工，适合让读者从选工具继续走到验证第一次改动。
+本站[AI 资源区](../../documents/awesome/ai/README.md)按工具和概念找资料，[审查入口](../../documents/trending/ai/06-agentic-coding/ai-generated-pr-review-entry.md)关心改动与证据。两者已有明确分工，适合让读者从选工具继续走到验证第一次改动。
 
 **对照 [老金的 AI 编程与办公教程](015-ai-coding-guide-zh.md)**　鱼皮的入口先按经验和项目选择内容，老金让读者拿同一份材料比较操作结果。前者帮助选择，后者帮助判断作品是否可信。
 

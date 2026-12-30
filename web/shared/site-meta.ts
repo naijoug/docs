@@ -241,16 +241,15 @@ export const HOME_SECTIONS: HomeSectionGroup[] = [
     ],
   },
   {
-    header: "热门技术、资源与简报",
-    description: "AI 工程与 Agent 实践、精选资源清单与周期摘要。",
+    header: "热门技术与资源",
+    description: "AI 工程、Agent 实践与精选资源清单。",
     icon: "brain",
     illustration: "/assets/illustrations/trending-digest.svg",
     illustrationAlt: "文档切片、向量检索图谱与带引用来源的 AI 问答生成流水线示意图",
     items: [
-      { title: "人工智能", link: "/trending/ai/", icon: "brain", description: "RAG、Agent、评测、成本路由与代码审计" },
+      { title: "人工智能", link: "/trending/ai/", icon: "brain", description: "模型原理、推理部署、上下文工程、RAG 评测、Agent 与编程实践" },
       { title: "区块链与前沿专题", link: "/trending/blockchain/", icon: "chain", description: "比特币、以太坊与前沿主题笔记" },
       { title: "Awesome 资源清单", link: "/awesome/", icon: "curated", description: "按领域整理的工具、项目与参考资料" },
-      { title: "Digest 周期简报", link: "/digest/", icon: "digest", description: "每日热点、每周与每月技术总结" },
     ],
   },
 ];

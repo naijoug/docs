@@ -222,7 +222,7 @@ export function buildKnowledgeFromMarkdown(
   const knowledge: Knowledge[] = [];
   for (const file of files) {
     if (!file.isArticle) continue;
-    if (file.logicalPath.startsWith("/awesome/") || file.logicalPath.startsWith("/digest/")) continue;
+    if (file.logicalPath.startsWith("/awesome/")) continue;
 
     const body = file.content.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "");
     const lines = body.split(/\r?\n/);

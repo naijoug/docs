@@ -106,7 +106,7 @@ export const NAV_ITEMS: NavItemSpec[] = [
       { text: "刷题训练", link: "/leetcode/training.html" },
       { text: "面试题", link: "/interview/" },
       { text: "LeetCode", link: "/leetcode/" },
-      { text: "AI 编程审查练习", link: "/trending/ai/failure-output-driven-ai-coding-drill.html" },
+      { text: "AI 编程审查练习", link: "/trending/ai/06-agentic-coding/failure-output-driven-ai-coding-drill.html" },
     ],
   },
   {
@@ -129,15 +129,6 @@ export const NAV_ITEMS: NavItemSpec[] = [
       { text: "编程", link: "/awesome/programming/" },
       { text: "区块链", link: "/awesome/blockchain/" },
       { text: "工具", link: "/awesome/tools/" },
-    ],
-  },
-  {
-    text: "Digest",
-    link: "/digest/",
-    children: [
-      { text: "每日热点", link: "/digest/daily/" },
-      { text: "每周总结", link: "/digest/weekly/" },
-      { text: "每月总结", link: "/digest/monthly/" },
     ],
   },
 ];
@@ -260,11 +251,6 @@ export const SECTION_SIDEBARS: Record<string, SidebarNodeSpec[]> = {
     { text: "编程", link: "programming/", prefix: "programming/", collapsible: true, children: "structure" },
     { text: "区块链", link: "blockchain/", prefix: "blockchain/", collapsible: true, children: "structure" },
     { text: "工具", link: "tools/", prefix: "tools/", collapsible: true, children: "structure" },
-  ],
-  "/digest/": [
-    { text: "每日热点", link: "daily/", prefix: "daily/", collapsible: true, children: "structure" },
-    { text: "每周总结", link: "weekly/", prefix: "weekly/", collapsible: true, children: "structure" },
-    { text: "每月总结", link: "monthly/", prefix: "monthly/", collapsible: true, children: "structure" },
   ],
 };
 

@@ -202,7 +202,7 @@ function docsSharedDataIntegration() {
           "/programmer/core/algorithm/0x02.search.html",
           "/leetcode/solutions/two-pointer.html",
           "/leetcode/solutions/window-and-prefix.html",
-          "/trending/ai/failure-output-driven-ai-coding-drill.html",
+          "/trending/ai/06-agentic-coding/failure-output-driven-ai-coding-drill.html",
           ...lessonPaths.flatMap((track) => track.items.map((item) => item.path)),
         ]);
         for (const logical of legacyPaths) {

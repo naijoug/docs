@@ -30,7 +30,7 @@ index: false
 | --- | --- | --- |
 | 复习算法 | [二分查找](programmer/core/algorithm/0x02.search.md) → [LeetCode 题库](leetcode/README.md) | 没找到目标时，为什么第 704 题返回 -1，第 35 题却返回插入位置？ |
 | 准备面试 | [选择面试方向](interview/README.md) → [网络问答](interview/core/0x05.network.md) | 打开一个网页时，域名解析和建立连接各解决了什么问题？ |
-| 复核 AI 的改动 | [复现两类错误](trending/ai/failure-output-driven-ai-coding-drill.md) → [审查报告样例](trending/ai/ai-coding-audit-mock-report.md) | 检查通过后，还需要人确认什么？ |
+| 复核 AI 的改动 | [复现两类错误](trending/ai/06-agentic-coding/failure-output-driven-ai-coding-drill.md) → [PR 最小审查入口](trending/ai/06-agentic-coding/ai-generated-pr-review-entry.md) | 检查通过后，还需要人确认什么？ |
 
 ## 用一个问题串起多个专题
 
@@ -79,15 +79,15 @@ index: false
 
 | 场景 | 推荐顺序 | 验收方法 |
 | --- | --- | --- |
-| 撤销链接后仍能读到资料 | [账号与成员](programmer/biz/account-identity.md) → [短链接](backend/service/short-link.md) → [索引更新](trending/ai/rag-chunking.md) | 列出原文、旧地址、AI 引用三条读取路径 |
+| 撤销链接后仍能读到资料 | [账号与成员](programmer/biz/account-identity.md) → [短链接](backend/service/short-link.md) → [索引更新](trending/ai/04-rag-eval/rag-chunking.md) | 列出原文、旧地址、AI 引用三条读取路径 |
 | 会议录音断网后重复上传 | [实时通话](programmer/biz/voip.md) → [码率与缓冲](programmer/biz/media.md) → [分片上传](backend/service/resumable-upload.md) | 估算十分钟文件大小，写出缺片清单 |
 | 续期后又收到过期提醒 | [订阅权益](backend/service/subscription-entitlements.md) → [通知投递](backend/service/notification-delivery.md) → [本地化](programmer/biz/localization.md) | 在时间线上标明生效时间、收到时间和用户当地时间 |
-| 长文问答首字慢、重连后重复 | [分词与预算](trending/ai/token-context-budget.md) → [注意力](trending/ai/attention-transformer.md) → [KV 缓存](trending/ai/prefill-kv-cache.md) → [流式响应](backend/service/chat-stream.md) | 计算缓存占用，再验证重复事件不会多写一段 |
-| 回答援引了错误资料 | [向量表示](trending/ai/embedding-similarity.md) → [混合检索](trending/ai/hybrid-retrieval.md) → [采样](trending/ai/training-and-sampling.md) → [问答评测](trending/ai/answer-evaluation.md) | 固定问题，分别替换证据和回答 |
-| 工单创建后进程退出 | [工具调用](trending/ai/structured-tool-calls.md) → [任务恢复](trending/ai/agent-state-recovery.md) | 指出哪个操作必须先核对结果再重试 |
-| 换模型后费用下降，问题解决了吗？ | [产品指标](programmer/biz/product-metrics.md) → [模型路由](trending/ai/model-routing-cost.md) | 用相同分母计算通过率和有效回答成本 |
+| 长文问答首字慢、重连后重复 | [分词与预算](trending/ai/01-foundation/token-context-budget.md) → [注意力](trending/ai/01-foundation/attention-transformer.md) → [KV 缓存](trending/ai/02-inference/prefill-kv-cache.md) → [流式响应](backend/service/chat-stream.md) | 计算缓存占用，再验证重复事件不会多写一段 |
+| 回答援引了错误资料 | [向量表示](trending/ai/01-foundation/embedding-similarity.md) → [混合检索](trending/ai/04-rag-eval/hybrid-retrieval.md) → [采样](trending/ai/01-foundation/training-and-sampling.md) → [问答评测](trending/ai/04-rag-eval/answer-evaluation.md) | 固定问题，分别替换证据和回答 |
+| 工单创建后进程退出 | [工具调用](trending/ai/05-agent/structured-tool-calls.md) → [任务恢复](trending/ai/05-agent/agent-state-recovery.md) | 指出哪个操作必须先核对结果再重试 |
+| 换模型后费用下降，问题解决了吗？ | [产品指标](programmer/biz/product-metrics.md) → [模型路由](trending/ai/02-inference/model-routing-cost.md) | 用相同分母计算通过率和有效回答成本 |
 
-**动手入口**　[用 Python 在本地排查四道问答题](trending/ai/offline-rag-lab.md)。无需联网和模型账号，先预测第 3 到第 6 行输出，再运行对照。
+**动手入口**　[用 Python 在本地排查四道问答题](trending/ai/04-rag-eval/offline-rag-lab.md)。无需联网和模型账号，先预测第 3 到第 6 行输出，再运行对照。
 
 ## 从操作系统到线上排障
 
@@ -120,4 +120,3 @@ index: false
 - [LeetCode](leetcode/README.md)
 - [热门技术](trending/README.md)
 - [Awesome](awesome/README.md)
-- [Digest](digest/README.md)

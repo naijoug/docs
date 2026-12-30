@@ -23,7 +23,7 @@ const href = (link: string) => formatRendererUrl(link, renderer);
 const byHeader = new Map(HOME_SECTIONS.map((s) => [s.header, s]));
 const bentoCards = [
   { group: byHeader.get("练习、面试与刷题")!, span: "span-7", tone: "featured", tag: "WORKBENCH" },
-  { group: byHeader.get("热门技术、资源与简报")!, span: "span-5", tone: "accent", tag: "AI & CURATED" },
+  { group: byHeader.get("热门技术与资源")!, span: "span-5", tone: "accent", tag: "AI & CURATED" },
   { group: byHeader.get("程序员必备技能")!, span: "span-6", tone: "default", tag: "CORE CS" },
   { group: byHeader.get("后端与系统设计")!, span: "span-6", tone: "default", tag: "SYSTEMS" },
   { group: byHeader.get("编程知识")!, span: "span-6", tone: "default", tag: "LANGUAGES" },
@@ -33,8 +33,8 @@ const bentoCards = [
 const quickRoutes = [
   { label: "三天练习路线", meta: "10–30 min", link: "/guide.html" },
   { label: "二分查找交互演示", meta: "Algorithm Lab", link: "/programmer/core/algorithm/0x02.search.html" },
-  { label: "KV Cache 与首字延迟", meta: "AI Systems", link: "/trending/ai/prefill-kv-cache.html" },
-  { label: "AI 编程审查演练", meta: "Audit Drill", link: "/trending/ai/failure-output-driven-ai-coding-drill.html" },
+  { label: "KV Cache 与首字延迟", meta: "AI Systems", link: "/trending/ai/02-inference/prefill-kv-cache.html" },
+  { label: "AI 编程审查演练", meta: "Audit Drill", link: "/trending/ai/06-agentic-coding/failure-output-driven-ai-coding-drill.html" },
 ];
 
 const stats = [

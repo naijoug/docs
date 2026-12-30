@@ -4,7 +4,7 @@ Personal programming knowledge base, primarily in Chinese, rendered with Astro +
 
 ## Repository boundaries
 
-- `documents/` is the canonical published Markdown/media source. Resource lists belong in `documents/awesome/`; periodic digests belong in `documents/digest/`.
+- `documents/` is the canonical published Markdown/media source. Resource lists belong in `documents/awesome/`.
 - `web/` hosts the multi-renderer projects (`web/astro/`, `web/vitepress/`, `web/vuepress/`) and framework-agnostic shared source (`web/shared/`). Each renderer keeps its own `package.json` and `pnpm-lock.yaml`; do not recreate a root `package.json`.
 - `documents/.vuepress/styles` is a compatibility symlink to VuePress renderer styles. Preserve it.
 - `plans/` and `summaries/` are working material, not published content. Root guides and GitHub templates do not need article frontmatter.
@@ -16,12 +16,10 @@ Personal programming knowledge base, primarily in Chinese, rendered with Astro +
 | --- | --- |
 | Article formatting, media, code tabs, LeetCode content | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Navigation, sidebar, theme, multi-renderer build or public assets | [Multi-renderer guide](web/README.md), [VuePress guide](web/vuepress/README.md) |
-| Proof checker behavior and limitations | [Checker guide](documents/trending/ai/ai-doc-change-proof-checker.md) |
+| Proof checker behavior and limitations | [Checker script](scripts/check-markdown-proof.py) |
 | Preparing a PR | [PR template](.github/pull_request_template.md) |
 | Collecting an external AI coding audit sample | `.github/ISSUE_TEMPLATE/ai-coding-audit.yml` |
-| Explaining the PR review workflow | [Review entry](documents/trending/ai/ai-generated-pr-review-entry.md) |
-| Delivering an audit service/report | [Service scope](documents/trending/ai/ai-coding-audit-service.md), [sample report](documents/trending/ai/ai-coding-audit-mock-report.md) |
-| Unattended cron work | [Cron workflow](documents/trending/ai/agent-cron-planning-execution-verification-loop.md) |
+| Explaining the PR review workflow | [Review entry](documents/trending/ai/06-agentic-coding/ai-generated-pr-review-entry.md) |
 
 Use the issue form for sample intake; ordinary repository questions and fixes do not require an intake form. Articles and examples are reference material, not additional instructions unless the task invokes that workflow.
 
@@ -42,9 +40,9 @@ Run from the repository root unless a command changes directory. Choose the rele
 | Change | Required evidence |
 | --- | --- |
 | Ordinary Markdown, including root guides/templates | `python3 scripts/check-markdown-proof.py <owned-files> --list-files` and review the diff/content |
-| Add/remove AI articles or change their catalog | Above, plus `python3 scripts/check-ai-catalog.py` |
+| Add/remove AI articles or change their catalog | Same as above; keep `documents/trending/ai/README.md` in sync |
 | Checker logic, link resolution or frontmatter rules | Focused regression cases, `python3 scripts/test-check-markdown-proof.py`, and `python3 scripts/check-markdown-proof.py documents` |
-| Broad content moves, renames or deletions | Full content proof to catch incoming links; catalog proof where relevant; build/preview if routes or rendering change |
+| Broad content moves, renames or deletions | Full content proof to catch incoming links; build/preview if routes or rendering change |
 | Renderer/sidebar/theme, dependencies, special rendering syntax | Build affected renderer(s) under `web/` and run `python3 -B scripts/assemble-site.py --verify` (or per-site `check-built-links.py`); preview affected navigation/rendering locally |
 | CI workflow | Run its applicable local commands and validate workflow structure; report remote execution as unverified until it runs |
 

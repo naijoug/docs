@@ -50,7 +50,6 @@ jobs:
       - name: Checker regressions
         run: |
           python3 -B scripts/test-check-markdown-proof.py
-          python3 -B scripts/test-check-ai-catalog.py
           python3 -B scripts/test-doc-quality.py
 
       # A full lightweight baseline also catches incoming links to deleted pages.
@@ -63,9 +62,6 @@ jobs:
 
       - name: Content health
         run: python3 -B scripts/check-content-health.py
-
-      - name: AI catalog
-        run: python3 -B scripts/check-ai-catalog.py
 
   build-astro:
     runs-on: ubuntu-latest

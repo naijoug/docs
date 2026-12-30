@@ -32,7 +32,7 @@
 
 ## 与本站及同类项目的异同
 
-本站已有[断链失败练习](../../documents/trending/ai/failure-output-driven-ai-coding-drill.md)、[审查样板报告](../../documents/trending/ai/ai-coding-audit-mock-report.md)和 [PR 模板](../../.github/pull_request_template.md)。练习现在会自行创建临时样本并在结束后清理，报告仍明确标为模拟案例。
+本站已有[断链失败练习](../../documents/trending/ai/06-agentic-coding/failure-output-driven-ai-coding-drill.md)、[PR 最小审查入口](../../documents/trending/ai/06-agentic-coding/ai-generated-pr-review-entry.md)和 [PR 模板](../../.github/pull_request_template.md)。练习现在会自行创建临时样本并在结束后清理（原模拟审查样板报告已随 2026-12 清理移除）。
 
 **对照 [鱼皮 AI 指南](012-ai-guide.md)**　鱼皮 AI 指南适合选工具和选项目，这里控制输入不变、比较产出。本站若以审查为目标，可以固定同一处缺陷，换人或换工具验证判断是否一致。
 

@@ -50,4 +50,4 @@ assert missing_parts(16, 8, {1: 8, 2: 8}) == []
 
 合并时冻结清单，按编号排列，核对最终长度与内容。可以先将对象写入不可见位置，再用数据库事务登记资料版本和[待处理事件](notification-delivery.md)。定期处理过期分片与孤立对象，保留正在核实的任务。分片协议可对照 [S3 分段上传说明](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html)，上面的分片与并发数是练习参数。
 
-**自测**　上传完成后立刻问 AI “录像里谁负责发布”，没查到相关内容。先确认转写和[索引发布](../../trending/ai/rag-chunking.md)是否完成。文件可下载与内容可检索应分别展示。
+**自测**　上传完成后立刻问 AI “录像里谁负责发布”，没查到相关内容。先确认转写和[索引发布](../../trending/ai/04-rag-eval/rag-chunking.md)是否完成。文件可下载与内容可检索应分别展示。

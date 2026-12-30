@@ -39,7 +39,7 @@ index: true
 
 **自测**　客户端、网关和应用各自最多尝试 3 次，一个请求最多触发多少次下游调用？若每一层都用尽次数，最多 27 次。选定一层负责重试，并向下传递截止时间。
 
-延伸阅读见 [超时、重试和随机退避](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) 与 [Agent 工具调用问答](../../trending/ai/agent-interview-questions.md)。
+延伸阅读见 [超时、重试和随机退避](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) 与 [Agent 工具调用问答](../../trending/ai/07-landscape/agent-interview-questions.md)。
 
 ## reference
 

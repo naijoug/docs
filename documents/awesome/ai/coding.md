@@ -12,7 +12,7 @@ index: true
 | --- | --- | --- |
 | 给已有仓库写清协作规则 | [SwiftAgents](https://github.com/twostraws/SwiftAgents) | 示例面向 Swift，先换成本仓库的构建命令和改动范围 |
 | 在开始开发前明确交付条件 | [Spec Kit](https://github.com/github/spec-kit) | 把目标改写成一个可复现的输入和预期结果 |
-| 复核助手声称已经完成的修复 | [断链与片段练习](../../trending/ai/failure-output-driven-ai-coding-drill.md) | 检查命令是否真的覆盖了改动，再按[审查入口](../../trending/ai/ai-generated-pr-review-entry.md)记录遗漏 |
+| 复核助手声称已经完成的修复 | [断链与片段练习](../../trending/ai/06-agentic-coding/failure-output-driven-ai-coding-drill.md) | 检查命令是否真的覆盖了改动，再按[审查入口](../../trending/ai/06-agentic-coding/ai-generated-pr-review-entry.md)记录遗漏 |
 
 第一次练习可以自己修断链。有经验的读者可以只看一次修复差异，先预测验证会遗漏什么，再运行同一份练习。
 

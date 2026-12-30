@@ -48,4 +48,4 @@ data: {"run":"R1","answer":"A8"}
 
 关闭网络连接可能只是断网。收到明确取消请求后，服务端尝试停止推理，按约定在完成、失败、已取消之间只提交一个终态。假设完成先成功提交，迟到的取消返回已完成。输出可标记为部分可见，用量按实际记录核对。
 
-**自测**　在模型提交最后一段后、客户端收到完成事件前断网。恢复后应只有一份 A8、一个完成状态和一份 R1 用量。再确认 R2 的内容不会混入 R1。对照[即时通讯](../../programmer/biz/im.md)的连续游标、[上下文预算](../../trending/ai/token-context-budget.md)和[推理延迟](../../trending/ai/prefill-kv-cache.md)。
+**自测**　在模型提交最后一段后、客户端收到完成事件前断网。恢复后应只有一份 A8、一个完成状态和一份 R1 用量。再确认 R2 的内容不会混入 R1。对照[即时通讯](../../programmer/biz/im.md)的连续游标、[上下文预算](../../trending/ai/01-foundation/token-context-budget.md)和[推理延迟](../../trending/ai/02-inference/prefill-kv-cache.md)。

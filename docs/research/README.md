@@ -51,7 +51,7 @@
 | 入口和内容 | [顶栏](../../web/vuepress/.vuepress/theme/navbar.ts)与[总目录](../../documents/guide.md)已能进入面试和题库。路线按 10、15、30 分钟组织，题库和面试区也能独立使用 | 目录、学习计划、限时任务可以引用同一正文 |
 | 渲染与演示 | [VuePress 与 Vite](../../web/vuepress/.vuepress/config.ts)加载[主题配置](../../web/vuepress/.vuepress/theme/theme.ts)。[双指针](../../documents/leetcode/solutions/two-pointer.md)按片段嵌入原题，[二分组件](../../web/vuepress/.vuepress/components/BinarySearchDemo.vue)根据目标和区间生成轨迹 | 同一轨迹可前后跳转，改目标时从第一步开始。演示页当前步数与学习完成状态要分开 |
 | 检查与发布 | [PR 工作流](../../.github/workflows/verify-docs.yml)运行检查，[文档检查器](../../scripts/check-markdown-proof.py)解析题库片段，[发布流程](../../.github/workflows/deploy-docs.yml)在 main 推送后构建 | 已核对初评的 0407、0429、1201、LCR 147 四组起止编号均配对，[侧栏](../../web/vuepress/.vuepress/theme/sidebar/leetcode.ts)也已写作 Solutions |
-| 实践和维护 | [系统设计](../../documents/backend/service/share-snippet.md)已有到期案例，[AI 练习](../../documents/trending/ai/failure-output-driven-ai-coding-drill.md)已有可重复的断链与错号样本，[日报](../../documents/digest/daily/2026-05-09.md)与[长期资料](../../documents/awesome/ai/llms.md)已有互链 | 新功能应复用现有样本和入口，把维护成本放在关系与核对上 |
+| 实践和维护 | [系统设计](../../documents/backend/service/share-snippet.md)已有到期案例，[AI 练习](../../documents/trending/ai/06-agentic-coding/failure-output-driven-ai-coding-drill.md)已有可重复的断链与错号样本，长期资料见[大模型资源](../../documents/awesome/ai/llms.md)（原 Digest 日报已随 2026-12 清理移除） | 新功能应复用现有样本和入口，把维护成本放在关系与核对上 |
 
 ### 一次实测揭示的功能缺口
 
@@ -63,7 +63,7 @@
 | `0080` | 退出 0 | 合法引用可以选错题。结构检查不会从自然语言推断目标 |
 | `not-a-region` | 退出 1，定位到第 2 行 | 缺失编号已能被发现 |
 
-[当前说明](../../documents/trending/ai/ai-doc-change-proof-checker.md)限定了结构检查范围。建议让作者显式写下预期题号，再比对实际引用。若预期和实际都由同一个错误编号生成，两者永远相符，测试也就失去了意义。
+[检查器](../../scripts/check-markdown-proof.py)仅校验结构范围（原说明页已随 2026-12 清理移除）。建议让作者显式写下预期题号，再比对实际引用。若预期和实际都由同一个错误编号生成，两者永远相符，测试也就失去了意义。
 
 ### 可直接用于功能评审的方案
 
@@ -109,13 +109,13 @@
 
 ### 3. 把 AI 审查材料变成一次能独立完成的练习
 
-[AI 目录](../../documents/trending/ai/README.md)已有按审查任务组织的路径。[断链练习](../../documents/trending/ai/failure-output-driven-ai-coding-drill.md)展示了失败输出，[样板报告](../../documents/trending/ai/ai-coding-audit-mock-report.md)展示了交付形式，[PR 模板](../../.github/pull_request_template.md)要求记录验证范围。与同类教程相比，本站可以让学习者同时扮演修改者和复核者。
+[AI 目录](../../documents/trending/ai/README.md)已按七阶段演进路线重组。[断链练习](../../documents/trending/ai/06-agentic-coding/failure-output-driven-ai-coding-drill.md)展示了失败输出，[PR 最小审查入口](../../documents/trending/ai/06-agentic-coding/ai-generated-pr-review-entry.md)展示了交付形式（原样板报告已移除），[PR 模板](../../.github/pull_request_template.md)要求记录验证范围。与同类教程相比，本站可以让学习者同时扮演修改者和复核者。
 
 最小练习可以直接取材于上面的发现。给读者一个文件不存在的例子，再给一个文件存在但片段编号错误的例子。要求先预测检查结果，再解释漏检原因，最后提交带有行号、差异和未验证项的短报告。完成标准是另一人能按报告重现判断。
 
 ### 4. 给资源和摘要不同的维护方式
 
-[Awesome](../../documents/awesome/README.md) 已分为七类，适合按场景比较工具。[Digest](../../documents/digest/README.md) 已有日、周、月入口，当前只有[每日热点](../../documents/digest/daily/README.md)列出一期正文。适合先给这一期补直接来源，再把仍有长期价值的条目放入专题清单。当前样本不足以判断持续更新能力或读者留存。
+[Awesome](../../documents/awesome/README.md) 已分为七类，适合按场景比较工具。原 Digest 分区已随 2026-12 清理移除。
 
 ## 样本与复核方法
 

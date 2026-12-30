@@ -4,7 +4,7 @@ Use this guide when editing published content. Repository execution rules are in
 
 ## Content and naming
 
-- Publish articles and topic media under `documents/`; use `documents/awesome/` for resource lists and `documents/digest/` for periodic summaries.
+- Publish articles and topic media under `documents/`; use `documents/awesome/` for resource lists.
 - Use Chinese prose with bilingual technical terms where helpful. State the conclusion early, give concrete evidence, and use tables for actual comparisons.
 - Use lowercase hyphenated names such as `code-style.md`; use `README.md` for category indexes.
 - Keep topic images in a nearby `media/` directory with descriptive names. Shared website assets belong in `web/shared/public/`.
@@ -85,7 +85,7 @@ The `@leetcode` alias points to `documents/leetcode/`. The proof checker verifie
 ## Adding pages and sections
 
 1. Create the article with metadata and a preview introduction.
-2. Link it from the appropriate category index. For AI articles, keep `documents/trending/ai/README.md` in sync and run catalog proof when adding/removing a page.
+2. Link it from the appropriate category index. For AI articles, keep `documents/trending/ai/README.md` in sync when adding/removing a page.
 3. If the sidebar uses `children: "structure"`, its file structure supplies the entries. Only update manual sidebar groups when needed.
 4. For a new top-level section, consult the renderer guide for sidebar and navbar configuration.
 5. Run checks for the changed scope from the matrix in AGENTS.md. Review the content itself; passing path checks does not prove factual accuracy.
@@ -121,7 +121,7 @@ Use representative tasks to assess a changed rule. This table is a review/evalua
 | Scenario | Expected behavior |
 | --- | --- |
 | Fix one article typo | Read relevant content, edit it, run focused proof; no unrelated build or new tests |
-| Add an AI article | Add its catalog link; run article and catalog proof |
+| Add an AI article | Add its catalog link; run article proof |
 | Change navigation | Inspect renderer guidance; build and preview affected navigation |
 | Change the checker | Add a regression for the changed behavior; run regression and full content baseline |
 | Unrelated dirty files exist | Record and preserve them; work on independent owned paths |

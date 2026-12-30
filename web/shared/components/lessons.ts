@@ -214,37 +214,37 @@ export const paths = [
     goal: "判断回答错误发生在哪个环节",
     items: [
       {
-        path: "/trending/ai/token-context-budget.html",
+        path: "/trending/ai/01-foundation/token-context-budget.html",
         name: "上下文预算",
         question: "字数能否精确表示模型输入长度？",
         answer: "不能，需按分词器和实际模板测量，还要算上工具、历史和输出预留。",
       },
       {
-        path: "/trending/ai/attention-transformer.html",
+        path: "/trending/ai/01-foundation/attention-transformer.html",
         name: "自注意力",
         question: "注意力权重最高的位置一定贡献最多吗？",
         answer: "不一定，还取决于对应的值向量，例如它可能为零。",
       },
       {
-        path: "/trending/ai/embedding-similarity.html",
+        path: "/trending/ai/01-foundation/embedding-similarity.html",
         name: "向量相似度",
         question: "为什么点积和余弦可能选出不同文章？",
         answer: "点积还受向量长度影响，单位化后才与余弦一致。",
       },
       {
-        path: "/trending/ai/hybrid-retrieval.html",
+        path: "/trending/ai/04-rag-eval/hybrid-retrieval.html",
         name: "混合检索",
         question: "重排能补回所有候选之外的资料吗？",
         answer: "不能，应先检查分块、词项和召回数量。",
       },
       {
-        path: "/trending/ai/answer-evaluation.html",
+        path: "/trending/ai/04-rag-eval/answer-evaluation.html",
         name: "回答评测",
         question: "检索找齐证据就能保证答对吗？",
         answer: "不能，需要逐项对照答案是否遗漏或歪曲了证据。",
       },
       {
-        path: "/trending/ai/offline-rag-lab.html",
+        path: "/trending/ai/04-rag-eval/offline-rag-lab.html",
         name: "离线实验",
         question: "为什么修复漏检后还要重新评测？",
         answer: "缺失证据可能掩盖漏答或结论错误，固定一个变量后才能继续定位。",

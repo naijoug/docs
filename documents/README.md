@@ -185,15 +185,15 @@ highlights:
 
 # -------------------------------------------------
 
-  - header: 热门技术、资源与简报
-    description: AI 工程与 Agent 实践、精选资源清单与周期摘要。
+  - header: 热门技术与资源
+    description: AI 工程、Agent 实践与精选资源清单。
     image: /assets/illustrations/trending-digest.svg
     bgImage: /assets/bg/section-b-light.svg
     bgImageDark: /assets/bg/section-b-dark.svg
     highlights:
       - title: 人工智能
         icon: brain
-        details: RAG、Agent、评测与代码审计
+        details: 模型原理、推理部署、上下文工程、RAG 评测、Agent 与编程实践
         link: /trending/ai/
 
       - title: 区块链与其它技术
@@ -205,10 +205,5 @@ highlights:
         icon: curated
         details: 资源、工具、项目与资料清单
         link: /awesome/
-
-      - title: Digest
-        icon: digest
-        details: 每日热点、每周总结与每月总结
-        link: /digest/
 
 ---

@@ -29,7 +29,7 @@
 
 ## 与本站及同类项目的异同
 
-本站[总目录](../../documents/guide.md)同样横跨多个学科，并独立维护资源和摘要。[周总结](../../documents/digest/weekly/README.md)和[月总结](../../documents/digest/monthly/README.md)已在[上一级](../../documents/digest/README.md)显示待整理。
+本站[总目录](../../documents/guide.md)同样横跨多个学科，并独立维护资源清单（原 Digest 摘要分区已随 2026-12 清理移除）。
 
 **对照 [CS-Notes](005-cs-notes.md)**　两者都能按学科查笔记。fullstack-tutorial 强调范围和待办，CS-Notes 额外规定一天内怎样用这些材料。知识覆盖与学习进度应分开表达。
 
