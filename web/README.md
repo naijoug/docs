@@ -1,12 +1,12 @@
 # Web Renderers
 
-仓库使用单一内容源 [documents/](../documents/)，由 `web/` 下的三套独立静态渲染器并行构建并拼装发布到同一个 GitHub Pages 站点（`https://naijoug.github.io/docs/`），支持通过顶栏渲染版本切换器在同一篇文章下原地对照三种渲染效果。
+仓库使用单一内容源 [documents/](../documents/)，由 `web/` 下的三套独立静态渲染器并行构建并拼装发布到同一个 GitHub Pages 站点（`https://naijoug.github.io/docs/`）。主站默认直接展示 Astro 版本，界面中不暴露其他渲染器入口；`/docs/vitepress/` 与 `/docs/vuepress/` 作为静默对照路由通过 URL 直接访问。
 
 ## Layout
 
 | 目录 | 角色 | URL `base` | 搜索方案 | 说明 |
 | --- | --- | --- | --- | --- |
-| `web/shared/` | 共享源码层（无独立 `node_modules`） | — | — | 7 个公共 Vue 3 交互组件 + `RendererSwitcher.vue`、统一导航与侧栏描述、学习/题库/健康数据生成、`@include` 解析器与公共静态资源 `public/` |
+| `web/shared/` | 共享源码层（无独立 `node_modules`） | — | — | 7 个公共 Vue 3 交互组件、自定义几何图标库、统一导航与侧栏描述、学习/题库/健康数据生成、`@include` 解析器与公共静态资源 `public/` |
 | `web/astro/` | **默认主站**（Astro 5 + Starlight + `@astrojs/vue`） | `/docs/` | Pagefind（分片中文索引） | 零默认水合 JS、局部 Vue Island、保留旧 `.html` 入口兼容跳转、承担 SEO 主收录与 `sitemap-index.xml` |
 | `web/vitepress/` | 对照版本（VitePress 1.x + Vue 3） | `/docs/vitepress/` | MiniSearch + `Intl.Segmenter` | 轻量 Vue 3 正式版、`metaChunk: true`、注入 `noindex` 与指向主站的 `canonical` |
 | `web/vuepress/` | 历史基线对照版本（VuePress 2 + Theme Hope） | `/docs/vuepress/` | Slimsearch | 完整保留原 Theme Hope 渲染体验，详见 [VuePress 说明](vuepress/README.md)；注入 `noindex` 与 `canonical` |

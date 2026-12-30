@@ -8,7 +8,6 @@ import BinarySearchDemo from "../../../shared/components/BinarySearchDemo.vue";
 import LearningCenter from "../../../shared/components/LearningCenter.vue";
 import PracticeDeck from "../../../shared/components/PracticeDeck.vue";
 import ReadingActions from "../../../shared/components/ReadingActions.vue";
-import RendererSwitcher from "../../../shared/components/RendererSwitcher.vue";
 import { setDocsRuntime } from "../../../shared/components/runtime";
 import { zhTokenize } from "../../../shared/build/markdown-containers";
 import type { Knowledge } from "../../../shared/components/learning";
@@ -53,6 +52,5 @@ export default {
     app.component("AlgorithmLab", AlgorithmLab);
     app.component("BinarySearchDemo", BinarySearchDemo);
     app.component("ReadingActions", ReadingActions);
-    app.component("RendererSwitcher", RendererSwitcher);
   },
 } satisfies Theme;

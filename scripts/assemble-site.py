@@ -65,14 +65,15 @@ def smoke_check(out: Path) -> None:
     assert "/docs/docs/" not in robots
 
     astro_home = (out / "index.html").read_text(encoding="utf-8")
-    assert "astro-home" in astro_home and "渲染版本对照" in astro_home, "Astro: missing AstroHome on root index.html"
+    assert "astro-home" in astro_home, "Astro: missing AstroHome on root index.html"
+    assert "rs-trigger" not in astro_home and "渲染版本对照" not in astro_home, "Astro: renderer switcher UI should stay hidden"
     assert "/docs/assets/illustrations/cs-fundamentals.svg" in astro_home, "Astro: missing custom home illustration"
     assert (out / "assets/illustrations/cs-fundamentals.svg").is_file()
     assert (out / "assets/bg/hero-dark.svg").is_file()
 
     astro_hub = (out / "learn/index.html").read_text(encoding="utf-8")
     assert "知识地图" in astro_hub, "Astro: missing LearningCenter SSR"
-    assert "rs-trigger" in astro_hub, "Astro: missing RendererSwitcher"
+    assert "rs-trigger" not in astro_hub, "Astro: renderer switcher UI should stay hidden"
     assert 'name="robots" content="noindex' not in astro_hub, "Astro root should not be noindex"
 
     astro_guide = (out / "guide/index.html").read_text(encoding="utf-8")
@@ -87,7 +88,9 @@ def smoke_check(out: Path) -> None:
     assert vp_search, "VitePress: missing local search index chunk"
     assert "二分" in vp_search[0].read_text(encoding="utf-8"), "VitePress: missing Chinese terms in search"
     vp_hub = (vp / "learn.html").read_text(encoding="utf-8")
-    assert "知识地图" in vp_hub and "rs-trigger" in vp_hub
+    assert "知识地图" in vp_hub and "rs-trigger" not in vp_hub
+    vp_home = (vp / "index.html").read_text(encoding="utf-8")
+    assert "渲染版本对照" not in vp_home and "VitePress 渲染版本" not in vp_home
     assert 'name="robots" content="noindex, nofollow"' in vp_hub
     assert 'rel="canonical" href="https://naijoug.github.io/docs/learn/"' in vp_hub
     vp_guide = (vp / "guide.html").read_text(encoding="utf-8")
@@ -111,7 +114,7 @@ def smoke_check(out: Path) -> None:
     assert "/docs/vuepress/assets/illustrations/cs-fundamentals.svg" in vph_home, "VuePress: missing custom home illustration"
 
     vph_hub = (vph / "learn.html").read_text(encoding="utf-8")
-    assert "知识地图" in vph_hub and "knowledge.json" not in vph_hub and "rs-trigger" in vph_hub
+    assert "知识地图" in vph_hub and "knowledge.json" not in vph_hub and "rs-trigger" not in vph_hub
     assert 'name="robots" content="noindex, nofollow"' in vph_hub
     assert 'rel="canonical" href="https://naijoug.github.io/docs/learn/"' in vph_hub
     vph_guide = (vph / "guide.html").read_text(encoding="utf-8")

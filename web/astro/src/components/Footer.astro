@@ -4,7 +4,9 @@ import LastUpdated from "virtual:starlight/components/LastUpdated";
 import Pagination from "virtual:starlight/components/Pagination";
 import ReadingActions from "../../../shared/components/ReadingActions.vue";
 
-const id = Astro.locals.starlightRoute?.id || "";
+const id = Astro.locals.starlightRoute?.id ?? "";
+const entryId = Astro.locals.starlightRoute?.entry?.id ?? "";
+const isHome = id === "" || id === "index" || entryId === "index";
 const logicalPath =
   !id || id === "index"
     ? "/"
@@ -21,13 +23,17 @@ const isArticle =
 
 {isArticle && <ReadingActions client:visible currentPath={logicalPath} />}
 
-<footer class="sl-flex">
-  <div class="meta sl-flex">
-    <EditLink />
-    <LastUpdated />
-  </div>
-  <Pagination />
-</footer>
+{
+  !isHome && (
+    <footer class="sl-flex">
+      <div class="meta sl-flex">
+        <EditLink />
+        <LastUpdated />
+      </div>
+      <Pagination />
+    </footer>
+  )
+}
 
 <style>
   footer {

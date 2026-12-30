@@ -1,40 +1,87 @@
+/* Astro + Starlight Editorial Obsidian / Alabaster Workbench Theme */
 :root {
-  --sl-color-accent-low: #0e3830;
-  --sl-color-accent: #16a085;
+  --sl-color-accent-low: #0d2e2b;
+  --sl-color-accent: #14b8a6;
   --sl-color-accent-high: #7ce6cf;
+  --sl-color-bg: #0b0e17;
+  --sl-color-bg-nav: #0f1320;
+  --sl-color-bg-sidebar: #0d101b;
+  --sl-color-hairline: #1f273a;
+  --sl-color-hairline-light: #1a2133;
 }
 
 :root[data-theme="light"] {
   --sl-color-accent-low: #d6f4ed;
-  --sl-color-accent: #16a085;
-  --sl-color-accent-high: #0c5d4d;
+  --sl-color-accent: #0f766e;
+  --sl-color-accent-high: #0a524b;
+  --sl-color-bg: #fafaf8;
+  --sl-color-bg-nav: #ffffff;
+  --sl-color-bg-sidebar: #f4f5f2;
+  --sl-color-hairline: #e4e6e1;
+  --sl-color-hairline-light: #eceee9;
+}
+
+/* Subtle aurora top accent line across Starlight header */
+header.header {
+  border-bottom: 1px solid var(--sl-color-hairline);
+  background: color-mix(in srgb, var(--sl-color-bg-nav) 88%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+/* Refined sidebar active item pill */
+nav.sidebar a[aria-current="page"] {
+  border-radius: 8px;
+  font-weight: 650;
+}
+
+/* Editorial article prose polish */
+.sl-markdown-content h2 {
+  padding-top: 1rem;
+  border-top: 1px solid var(--sl-color-hairline-light);
+}
+
+.sl-markdown-content blockquote {
+  border-inline-start: 3px solid var(--sl-color-accent);
+  background: color-mix(in srgb, var(--sl-color-accent) 5%, transparent);
+  padding: 0.7rem 1rem;
+  border-radius: 0 10px 10px 0;
+}
+
+.sl-markdown-content table {
+  border-radius: 10px;
+  overflow: hidden;
 }
 
 /* Collapsible details blocks (`::: details`) */
 .sl-markdown-content details.hope-details {
   margin: 1rem 0;
-  padding: 0.75rem 1rem;
+  padding: 0.8rem 1.05rem;
   border: 1px solid var(--sl-color-hairline);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--sl-color-accent) 4%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--sl-color-accent) 4%, var(--sl-color-bg-nav));
+  transition: border-color 0.15s ease;
+}
+
+.sl-markdown-content details.hope-details[open] {
+  border-color: color-mix(in srgb, var(--sl-color-accent) 42%, var(--sl-color-hairline));
 }
 
 .sl-markdown-content details.hope-details > summary {
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 650;
   list-style-position: outside;
   margin-left: 1rem;
 }
 
 .sl-markdown-content details.hope-details[open] > summary {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.8rem;
 }
 
 /* Multi-language code tabs (`::: code-tabs`) */
 .sl-markdown-content .hope-code-tabs {
-  margin: 1rem 0;
+  margin: 1.1rem 0;
   border: 1px solid var(--sl-color-hairline);
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
   background: var(--sl-color-bg-nav);
 }
@@ -42,10 +89,10 @@
 .sl-markdown-content .hope-tab-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem;
-  padding: 0.4rem 0.6rem;
+  gap: 0.3rem;
+  padding: 0.45rem 0.65rem;
   border-bottom: 1px solid var(--sl-color-hairline);
-  background: color-mix(in srgb, var(--sl-color-accent) 6%, transparent);
+  background: color-mix(in srgb, var(--sl-color-accent) 5%, transparent);
 }
 
 .sl-markdown-content .hope-tab-btn {
@@ -53,12 +100,13 @@
   border: 1px solid transparent;
   background: transparent;
   color: var(--sl-color-gray-2);
-  font: inherit;
-  font-size: 0.84rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
   font-weight: 600;
-  padding: 0.3rem 0.7rem;
-  border-radius: 6px;
+  padding: 0.3rem 0.72rem;
+  border-radius: 7px;
   cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .sl-markdown-content .hope-tab-btn:hover {
@@ -68,11 +116,11 @@
 .sl-markdown-content .hope-tab-btn[aria-selected="true"] {
   color: var(--sl-color-accent-high);
   background: var(--sl-color-bg);
-  border-color: var(--sl-color-accent);
+  border-color: color-mix(in srgb, var(--sl-color-accent) 60%, transparent);
 }
 
 .sl-markdown-content .hope-tab-panel {
-  padding: 0.5rem 0.75rem;
+  padding: 0.55rem 0.75rem;
 }
 
 .sl-markdown-content .hope-tab-panel[hidden] {

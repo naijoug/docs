@@ -1,14 +1,23 @@
+/* VitePress Iconic Indigo-Cyan Theme (distinct from Astro Jade-Obsidian & VuePress Hope Teal) */
 :root {
-  --vp-c-brand-1: #16a085;
-  --vp-c-brand-2: #128770;
-  --vp-c-brand-3: #0e6f5c;
-  --vp-c-brand-soft: rgba(22, 160, 133, 0.14);
-  --nj-hero-bg: url("/docs/vitepress/assets/bg/hero-light.svg");
+  --vp-c-brand-1: #5b63f6;
+  --vp-c-brand-2: #4f46e5;
+  --vp-c-brand-3: #4338ca;
+  --vp-c-brand-soft: rgba(91, 99, 246, 0.12);
 }
+
 html.dark {
-  --vp-c-brand-1: #24c6a6;
-  --vp-c-brand-2: #1ea88d;
-  --vp-c-brand-3: #168c75;
-  --vp-c-brand-soft: rgba(36, 198, 166, 0.16);
-  --nj-hero-bg: url("/docs/vitepress/assets/bg/hero-dark.svg");
+  --vp-c-brand-1: #818cf8;
+  --vp-c-brand-2: #6366f1;
+  --vp-c-brand-3: #4f46e5;
+  --vp-c-brand-soft: rgba(129, 140, 248, 0.16);
+}
+
+.vp-doc details.custom-block {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+}
+
+.vp-doc .vp-code-group .tabs {
+  border-bottom: 1px solid var(--vp-c-divider);
 }

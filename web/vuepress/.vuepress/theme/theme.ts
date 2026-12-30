@@ -26,7 +26,7 @@ export default hopeTheme({
   navbarLayout: {
     start: ["Brand"],
     center: ["Links"],
-    end: ["Language", "RendererSwitcher", "Repo", "Outlook", "Search"],
+    end: ["Language", "Repo", "Outlook", "Search"],
   },
 
   // sidebar 侧边栏

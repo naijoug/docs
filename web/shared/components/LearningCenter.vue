@@ -257,7 +257,7 @@ onUnmounted(() => window.removeEventListener("popstate", readLocation));
     <LocalAnswers v-else-if="pane === 'ask'" :runtime="rt" />
     <HealthReport v-else :runtime="rt" />
     <footer>
-      学习记录只保留在当前浏览器，三套渲染版本共用同一份本机进度，清除站点数据后将丢失。<a
+      学习记录只保留在当前浏览器，清除站点数据后将丢失。<a
         :href="url('/guide.html')"
         >全部目录</a
       >

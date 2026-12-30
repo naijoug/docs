@@ -9,7 +9,6 @@ import BinarySearchDemo from "../../shared/components/BinarySearchDemo.vue";
 import LearningCenter from "../../shared/components/LearningCenter.vue";
 import PracticeDeck from "../../shared/components/PracticeDeck.vue";
 import ReadingActions from "../../shared/components/ReadingActions.vue";
-import RendererSwitcher from "../../shared/components/RendererSwitcher.vue";
 import { setDocsRuntime } from "../../shared/components/runtime";
 import { renderCustomIconSvg } from "../../shared/icons";
 import type { Knowledge } from "../../shared/components/learning";
@@ -73,14 +72,6 @@ const VuePressReadingActions = defineComponent({
   },
 });
 
-const VuePressRendererSwitcher = defineComponent({
-  name: "VuePressRendererSwitcher",
-  setup() {
-    const page = usePageData();
-    return () => h(RendererSwitcher, { renderer: "vuepress", logicalPath: page.value.path });
-  },
-});
-
 const CustomVPIcon = defineComponent({
   name: "VPIcon",
   props: {
@@ -128,6 +119,5 @@ export default defineClientConfig({
     app.component("AlgorithmLab", AlgorithmLab);
     app.component("BinarySearchDemo", BinarySearchDemo);
     app.component("ReadingActions", VuePressReadingActions);
-    app.component("RendererSwitcher", VuePressRendererSwitcher);
   },
 });

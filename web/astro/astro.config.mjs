@@ -262,6 +262,7 @@ export default defineConfig({
       routeMiddleware: "./src/starlightRouteData.ts",
       components: {
         Header: "./src/components/Header.astro",
+        PageTitle: "./src/components/PageTitle.astro",
         MarkdownContent: "./src/components/MarkdownContent.astro",
         Footer: "./src/components/Footer.astro",
       },

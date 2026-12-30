@@ -4,7 +4,6 @@ import DefaultTheme from "vitepress/theme";
 import { useData } from "vitepress";
 import { fileToLogicalPath } from "../../../shared/site-meta";
 import ReadingActions from "../../../shared/components/ReadingActions.vue";
-import RendererSwitcher from "../../../shared/components/RendererSwitcher.vue";
 import HomeView from "./HomeView.vue";
 
 const { Layout } = DefaultTheme;
@@ -18,11 +17,6 @@ const isHome = computed(() => frontmatter.value.home === true || page.value.file
 
 <template>
   <Layout>
-    <template #nav-bar-content-after>
-      <div class="vp-switcher-slot">
-        <RendererSwitcher renderer="vitepress" :logical-path="logicalPath" />
-      </div>
-    </template>
     <template v-if="isHome" #page-top>
       <HomeView />
     </template>
@@ -31,11 +25,3 @@ const isHome = computed(() => frontmatter.value.home === true || page.value.file
     </template>
   </Layout>
 </template>
-
-<style scoped>
-.vp-switcher-slot {
-  display: inline-flex;
-  align-items: center;
-  margin-left: 0.75rem;
-}
-</style>

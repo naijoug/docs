@@ -6,19 +6,11 @@ import SocialIcons from "virtual:starlight/components/SocialIcons";
 import ThemeSelect from "virtual:starlight/components/ThemeSelect";
 import { formatNavForRenderer } from "../../../shared/build/navigation";
 import { getRenderer } from "../../../shared/site-meta";
-import RendererSwitcher from "../../../shared/components/RendererSwitcher.vue";
 
 const shouldRenderSearch =
   config.pagefind || config.components.Search !== "@astrojs/starlight/components/Search.astro";
 
 const navItems = formatNavForRenderer(getRenderer("astro"));
-const id = Astro.locals.starlightRoute?.id || "";
-const logicalPath =
-  !id || id === "index"
-    ? "/"
-    : id.endsWith("/index")
-      ? "/" + id.slice(0, -"/index".length) + "/"
-      : "/" + id + ".html";
 ---
 
 <div class="header">
@@ -72,14 +64,11 @@ const logicalPath =
     {shouldRenderSearch && <Search />}
   </div>
 
-  <div class="sl-flex print:hidden right-group">
-    <RendererSwitcher client:idle renderer="astro" logicalPath={logicalPath} />
-    <div class="sl-hidden md:sl-flex social-icons">
+  <div class="sl-hidden md:sl-flex print:hidden right-group">
+    <div class="sl-flex social-icons">
       <SocialIcons />
     </div>
-    <div class="sl-hidden md:sl-flex">
-      <ThemeSelect />
-    </div>
+    <ThemeSelect />
   </div>
 </div>
 

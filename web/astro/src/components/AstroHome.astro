@@ -1,25 +1,65 @@
 ---
+import reading from "virtual:docs-reading";
+import practice from "virtual:docs-practice";
+import health from "virtual:docs-health";
 import {
   formatRendererUrl,
   getRenderer,
   HOME_ACTIONS,
   HOME_SECTIONS,
-  RENDERERS,
   SITE_DESCRIPTION,
   SITE_TITLE,
 } from "../../../shared/site-meta";
+import { paths as lessonPaths } from "../../../shared/components/lessons";
 import { renderCustomIconSvg } from "../../../shared/icons";
 
 const renderer = getRenderer("astro");
 const href = (link: string) => formatRendererUrl(link, renderer);
+
+// Reorder sections into a curated 12-column Bento layout:
+// Row 1: Practice Workbench (7 cols) + AI / Awesome / Digest (5 cols)
+// Row 2: CS Fundamentals (6 cols) + Backend Systems (6 cols)
+// Row 3: Programming Languages (6 cols) + Frontend & Client (6 cols)
+const byHeader = new Map(HOME_SECTIONS.map((s) => [s.header, s]));
+const bentoCards = [
+  { group: byHeader.get("练习、面试与刷题")!, span: "span-7", tone: "featured", tag: "WORKBENCH" },
+  { group: byHeader.get("热门技术、资源与简报")!, span: "span-5", tone: "accent", tag: "AI & CURATED" },
+  { group: byHeader.get("程序员必备技能")!, span: "span-6", tone: "default", tag: "CORE CS" },
+  { group: byHeader.get("后端与系统设计")!, span: "span-6", tone: "default", tag: "SYSTEMS" },
+  { group: byHeader.get("编程知识")!, span: "span-6", tone: "default", tag: "LANGUAGES" },
+  { group: byHeader.get("前端与客户端")!, span: "span-6", tone: "default", tag: "CLIENT & WEB" },
+];
+
+const quickRoutes = [
+  { label: "三天练习路线", meta: "10–30 min", link: "/guide.html" },
+  { label: "二分查找交互演示", meta: "Algorithm Lab", link: "/programmer/core/algorithm/0x02.search.html" },
+  { label: "KV Cache 与首字延迟", meta: "AI Systems", link: "/trending/ai/prefill-kv-cache.html" },
+  { label: "AI 编程审查演练", meta: "Audit Drill", link: "/trending/ai/failure-output-driven-ai-coding-drill.html" },
+];
+
+const stats = [
+  { value: String(health.pages), label: "知识文档" },
+  { value: String(practice.length), label: "算法题库" },
+  { value: String(lessonPaths.length), label: "学习路线" },
+  { value: String(reading.length), label: "可追踪专题" },
+];
 ---
 
 <div class="astro-home">
-  <section class="hero">
-    <div class="hero-inner">
-      <img class="hero-logo" src={href("/logo.svg")} alt="文档库图标" width="92" height="92" />
-      <h1>{SITE_TITLE}</h1>
-      <p class="tagline">{SITE_DESCRIPTION}</p>
+  <!-- Asymmetric Editorial Split Hero -->
+  <section class="editorial-hero">
+    <div class="hero-copy">
+      <div class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>ENGINEERING CODEX · KNOWLEDGE WORKBENCH</span>
+      </div>
+      <div class="title-lockup">
+        <img class="hero-logo" src={href("/logo.svg")} alt="文档库图标" width="56" height="56" />
+        <h1 id="_top">{SITE_TITLE}</h1>
+      </div>
+      <p class="lead">
+        {SITE_DESCRIPTION} — 面向计算机基础、客户端与后端架构、AI 工程实践和交互式算法训练的结构化参考手册。
+      </p>
       <div class="actions">
         {
           HOME_ACTIONS.map((act) => (
@@ -35,280 +75,542 @@ const href = (link: string) => formatRendererUrl(link, renderer);
           ))
         }
       </div>
-      <div class="renderers-bar" aria-label="多框架渲染版本对照">
-        <span class="renderers-label">渲染版本对照：</span>
+    </div>
+
+    <!-- Right-hand Live Telemetry & Quick-Start Deck -->
+    <aside class="telemetry-deck" aria-label="知识库概览与快捷入口">
+      <div class="deck-bar">
+        <span class="deck-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="deck-title">codex://overview</span>
+        <span class="deck-badge">LIVE INDEX</span>
+      </div>
+      <div class="stats-grid">
         {
-          RENDERERS.map((r) => (
-            <a
-              href={r.base}
-              rel="external"
-              class:list={["renderer-pill", { active: r.id === "astro" }]}
-              title={r.description}
-            >
-              <strong>{r.shortLabel}</strong>
-              <small>{r.id === "astro" ? "当前主站" : r.base.replace("/docs", "")}</small>
+          stats.map((s) => (
+            <div class="stat-cell">
+              <strong>{s.value}</strong>
+              <span>{s.label}</span>
+            </div>
+          ))
+        }
+      </div>
+      <div class="deck-divider"></div>
+      <div class="quick-list">
+        <span class="quick-heading">推荐起点</span>
+        {
+          quickRoutes.map((r) => (
+            <a href={href(r.link)} class="quick-item">
+              <span class="quick-label">{r.label}</span>
+              <span class="quick-meta">{r.meta} →</span>
             </a>
           ))
         }
       </div>
-    </div>
+    </aside>
   </section>
 
-  {
-    HOME_SECTIONS.map((group, idx) => (
-      <section class:list={["group-section", { reverse: idx % 2 === 1 }]}>
-        <div class="group-visual">
-          <img
-            src={href(group.illustration)}
-            alt={group.illustrationAlt}
-            width="480"
-            height="300"
-            loading={idx === 0 ? "eager" : "lazy"}
-            decoding="async"
-          />
-        </div>
-        <div class="group-body">
-          <header class="group-head">
-            <span class="group-icon">
-              <Fragment set:html={renderCustomIconSvg(group.icon, 20, "sec-icon")} />
-            </span>
-            <div>
-              <h2>{group.header}</h2>
-              {group.description && <p>{group.description}</p>}
+  <!-- 12-Column Asymmetric Bento Grid -->
+  <section class="bento-section" aria-label="知识版图">
+    <div class="bento-header">
+      <h2>知识版图与专题入口</h2>
+      <p>按计算机基础、工程栈、演练工作台与前沿动态分区组织</p>
+    </div>
+
+    <div class="bento-grid">
+      {
+        bentoCards.map(({ group, span, tone, tag }, idx) => (
+          <article class:list={["bento-card", span, tone]}>
+            <div class="bento-top">
+              <div class="bento-meta">
+                <span class="bento-icon">
+                  <Fragment set:html={renderCustomIconSvg(group.icon, 18, "sec-icon")} />
+                </span>
+                <span class="bento-tag">{tag}</span>
+              </div>
+              <h3>{group.header}</h3>
+              {group.description && <p class="bento-desc">{group.description}</p>}
             </div>
-          </header>
-          <div class="card-grid">
-            {group.items.map((item) => (
-              <a href={href(item.link)} class="card">
-                <div class="card-top">
-                  <span class="card-icon">
-                    <Fragment set:html={renderCustomIconSvg(item.icon, 17, "item-icon")} />
+
+            <div class="bento-visual">
+              <img
+                src={href(group.illustration)}
+                alt={group.illustrationAlt}
+                width="480"
+                height="300"
+                loading={idx < 2 ? "eager" : "lazy"}
+                decoding="async"
+              />
+            </div>
+
+            <div class="bento-links">
+              {group.items.map((item) => (
+                <a href={href(item.link)} class="bento-link">
+                  <span class="link-head">
+                    <span class="link-icon">
+                      <Fragment set:html={renderCustomIconSvg(item.icon, 15, "item-icon")} />
+                    </span>
+                    <strong>{item.title}</strong>
+                    <span class="link-arrow" aria-hidden="true">↗</span>
                   </span>
-                  <strong>{item.title}</strong>
-                </div>
-                {item.description && <p>{item.description}</p>}
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-    ))
-  }
+                  {item.description && <small>{item.description}</small>}
+                </a>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
 </div>
 
 <style>
   .astro-home {
-    max-width: 1140px;
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 0.5rem 0 3.5rem;
+    padding: 0.25rem 0 3.5rem;
   }
-  .hero {
-    position: relative;
-    text-align: center;
-    padding: 2.5rem 1.5rem 2.4rem;
-    border-radius: 22px;
+
+  /* Asymmetric Split Editorial Hero */
+  .editorial-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.95fr);
+    gap: 2rem;
+    align-items: stretch;
+    padding: 2.2rem;
+    border-radius: 24px;
     border: 1px solid var(--sl-color-hairline);
-    background-image: url("/docs/assets/bg/hero-dark.svg");
-    background-size: cover;
-    background-position: center;
+    background:
+      radial-gradient(620px 280px at 8% 0%, rgba(20, 184, 166, 0.16), transparent 62%),
+      radial-gradient(520px 260px at 94% 100%, rgba(129, 140, 248, 0.14), transparent 62%),
+      var(--sl-color-bg-nav);
+    position: relative;
     overflow: hidden;
   }
-  :global(:root[data-theme="light"]) .hero {
-    background-image: url("/docs/assets/bg/hero-light.svg");
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.15rem;
   }
-  .hero-inner {
-    position: relative;
-    z-index: 1;
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    padding: 0.28rem 0.72rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--sl-color-accent) 34%, transparent);
+    background: color-mix(in srgb, var(--sl-color-accent) 10%, transparent);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--sl-color-accent-high);
   }
+
+  .eyebrow-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--sl-color-accent);
+    box-shadow: 0 0 10px var(--sl-color-accent);
+  }
+
+  .title-lockup {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
   .hero-logo {
-    margin: 0 auto 1rem;
-    display: block;
-    filter: drop-shadow(0 10px 24px rgba(15, 118, 110, 0.25));
+    border-radius: 14px;
+    box-shadow: 0 10px 26px rgba(15, 118, 110, 0.24);
+    flex-shrink: 0;
   }
-  .hero h1 {
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 800;
+
+  .hero-copy h1 {
+    font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+    font-weight: 850;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
     margin: 0;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
   }
-  .tagline {
-    margin: 0.7rem auto 1.45rem;
-    font-size: 1.06rem;
+
+  .lead {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.7;
     color: var(--sl-color-gray-2);
+    max-width: 52ch;
   }
+
   .actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.65rem;
+    gap: 0.6rem;
+    margin-top: 0.25rem;
   }
+
   .action-btn {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    padding: 0.55rem 1.12rem;
-    border-radius: 999px;
-    border: 1px solid var(--sl-color-gray-5);
-    background: color-mix(in srgb, var(--sl-color-bg) 82%, transparent);
+    padding: 0.56rem 1.05rem;
+    border-radius: 10px;
+    border: 1px solid var(--sl-color-hairline);
+    background: var(--sl-color-bg);
     font-weight: 600;
-    font-size: 0.92rem;
+    font-size: 0.89rem;
     color: var(--sl-color-text);
     text-decoration: none;
-    transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    transition: border-color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
   }
+
   .action-btn:hover {
     border-color: var(--sl-color-accent);
     color: var(--sl-color-accent-high);
     transform: translateY(-1px);
   }
+
   .action-btn.primary {
-    background: var(--sl-color-accent);
-    border-color: var(--sl-color-accent);
+    background: linear-gradient(135deg, #0f766e, #14b8a6);
+    border-color: transparent;
     color: #fff;
+    box-shadow: 0 6px 20px rgba(20, 184, 166, 0.28);
   }
+
   .action-btn.primary:hover {
     filter: brightness(1.06);
     color: #fff;
   }
-  .renderers-bar {
-    margin-top: 1.4rem;
+
+  /* Right-hand Telemetry & Quick-Start Deck */
+  .telemetry-deck {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.84rem;
-  }
-  .renderers-label {
-    color: var(--sl-color-gray-3);
-  }
-  .renderer-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.25rem 0.65rem;
-    border-radius: 8px;
-    border: 1px solid var(--sl-color-hairline);
-    background: color-mix(in srgb, var(--sl-color-bg) 78%, transparent);
-    color: var(--sl-color-text);
-    text-decoration: none;
-  }
-  .renderer-pill:hover,
-  .renderer-pill.active {
-    border-color: var(--sl-color-accent);
-    background: color-mix(in srgb, var(--sl-color-accent) 12%, transparent);
-  }
-  .renderer-pill small {
-    color: var(--sl-color-gray-3);
-  }
-  .group-section {
-    margin-top: 3rem;
-    padding-top: 2.2rem;
-    border-top: 1px solid var(--sl-color-hairline);
-    display: grid;
-    grid-template-columns: minmax(260px, 400px) 1fr;
-    gap: 2rem;
-    align-items: center;
-  }
-  .group-section.reverse {
-    grid-template-columns: 1fr minmax(260px, 400px);
-  }
-  .group-section.reverse .group-visual {
-    order: 2;
-  }
-  .group-visual img {
-    width: 100%;
-    height: auto;
-    display: block;
+    flex-direction: column;
     border-radius: 18px;
-    box-shadow: 0 14px 36px rgba(2, 6, 23, 0.22);
+    border: 1px solid var(--sl-color-hairline);
+    background: color-mix(in srgb, var(--sl-color-bg) 88%, transparent);
+    overflow: hidden;
   }
-  .group-head {
+
+  .deck-bar {
     display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    margin-bottom: 1.05rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.65rem 0.95rem;
+    border-bottom: 1px solid var(--sl-color-hairline);
+    background: color-mix(in srgb, var(--sl-color-accent) 6%, transparent);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.74rem;
   }
-  .group-icon {
-    flex-shrink: 0;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 10px;
+
+  .deck-dots {
+    display: inline-flex;
+    gap: 5px;
+  }
+
+  .deck-dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sl-color-gray-4);
+    opacity: 0.6;
+  }
+
+  .deck-title {
+    color: var(--sl-color-gray-2);
+  }
+
+  .deck-badge {
+    padding: 0.14rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--sl-color-accent-high);
+    background: color-mix(in srgb, var(--sl-color-accent) 16%, transparent);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--sl-color-hairline);
+  }
+
+  .stat-cell {
+    background: var(--sl-color-bg);
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+  }
+
+  .stat-cell strong {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 1.45rem;
+    line-height: 1.15;
+    font-weight: 800;
+    color: var(--sl-color-white);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-cell span {
+    font-size: 0.78rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  .deck-divider {
+    height: 1px;
+    background: var(--sl-color-hairline);
+  }
+
+  .quick-list {
+    padding: 0.85rem 0.95rem 0.95rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .quick-heading {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--sl-color-gray-3);
+    margin-bottom: 0.15rem;
+  }
+
+  .quick-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.48rem 0.65rem;
+    border-radius: 9px;
+    text-decoration: none;
+    color: var(--sl-color-text);
+    font-size: 0.85rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .quick-item:hover {
+    background: color-mix(in srgb, var(--sl-color-accent) 12%, transparent);
+    color: var(--sl-color-accent-high);
+  }
+
+  .quick-meta {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.73rem;
+    color: var(--sl-color-gray-3);
+    white-space: nowrap;
+  }
+
+  /* 12-Column Bento Grid */
+  .bento-section {
+    margin-top: 2.6rem;
+  }
+
+  .bento-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .bento-header h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .bento-header p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .bento-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.35rem;
+    border-radius: 20px;
+    border: 1px solid var(--sl-color-hairline);
+    background: var(--sl-color-bg-nav);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .bento-card:hover {
+    border-color: color-mix(in srgb, var(--sl-color-accent) 55%, var(--sl-color-hairline));
+    box-shadow: 0 12px 32px rgba(2, 6, 23, 0.12);
+  }
+
+  .bento-card.featured {
+    background:
+      radial-gradient(420px 200px at 100% 0%, rgba(20, 184, 166, 0.12), transparent 60%),
+      var(--sl-color-bg-nav);
+  }
+
+  .bento-card.accent {
+    background:
+      radial-gradient(360px 200px at 0% 0%, rgba(129, 140, 248, 0.12), transparent 60%),
+      var(--sl-color-bg-nav);
+  }
+
+  .span-7 {
+    grid-column: span 7;
+  }
+  .span-5 {
+    grid-column: span 5;
+  }
+  .span-6 {
+    grid-column: span 6;
+  }
+
+  .bento-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .bento-icon {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     color: var(--sl-color-accent-high);
     background: color-mix(in srgb, var(--sl-color-accent) 14%, transparent);
-    border: 1px solid color-mix(in srgb, var(--sl-color-accent) 28%, transparent);
+    border: 1px solid color-mix(in srgb, var(--sl-color-accent) 26%, transparent);
   }
-  .group-head h2 {
-    font-size: 1.35rem;
-    margin: 0 0 0.25rem;
-    line-height: 1.3;
+
+  .bento-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--sl-color-gray-3);
   }
-  .group-head p {
+
+  .bento-top h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.24rem;
+    font-weight: 750;
+    letter-spacing: -0.015em;
+  }
+
+  .bento-desc {
     margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
     color: var(--sl-color-gray-2);
-    font-size: 0.92rem;
   }
-  .card-grid {
+
+  .bento-visual img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid color-mix(in srgb, var(--sl-color-hairline) 70%, transparent);
+  }
+
+  .bento-links {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.8rem;
+    gap: 0.6rem;
+    margin-top: auto;
   }
-  .card {
-    display: block;
-    padding: 0.95rem 1.05rem;
-    border-radius: 12px;
+
+  .span-5 .bento-links {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.7rem 0.8rem;
+    border-radius: 11px;
     border: 1px solid var(--sl-color-hairline);
-    background: var(--sl-color-bg-nav);
+    background: var(--sl-color-bg);
     text-decoration: none;
     color: inherit;
     transition: border-color 0.15s ease, transform 0.15s ease;
   }
-  .card:hover {
+
+  .bento-link:hover {
     border-color: var(--sl-color-accent);
-    transform: translateY(-2px);
+    transform: translateY(-1px);
   }
-  .card-top {
+
+  .link-head {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.35rem;
+    gap: 0.45rem;
   }
-  .card-icon {
+
+  .link-icon {
     display: inline-flex;
     align-items: center;
     color: var(--sl-color-accent);
     flex-shrink: 0;
   }
-  .card strong {
-    font-size: 0.96rem;
+
+  .link-head strong {
+    font-size: 0.9rem;
     color: var(--sl-color-white);
   }
-  .card p {
-    margin: 0;
-    font-size: 0.85rem;
-    line-height: 1.5;
+
+  .link-arrow {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: var(--sl-color-gray-3);
+    transition: transform 0.15s ease, color 0.15s ease;
+  }
+
+  .bento-link:hover .link-arrow {
+    color: var(--sl-color-accent);
+    transform: translate(1px, -1px);
+  }
+
+  .bento-link small {
+    font-size: 0.79rem;
+    line-height: 1.45;
     color: var(--sl-color-gray-2);
   }
-  @media (max-width: 860px) {
-    .group-section,
-    .group-section.reverse {
+
+  @media (max-width: 960px) {
+    .editorial-hero {
       grid-template-columns: 1fr;
-      gap: 1.25rem;
+      padding: 1.5rem;
     }
-    .group-section.reverse .group-visual {
-      order: 0;
+    .span-7,
+    .span-5,
+    .span-6 {
+      grid-column: span 12;
     }
-    .group-visual img {
-      max-width: 480px;
-      margin: 0 auto;
+    .span-5 .bento-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
-  @media (max-width: 540px) {
-    .card-grid {
+
+  @media (max-width: 560px) {
+    .bento-links,
+    .span-5 .bento-links {
       grid-template-columns: 1fr;
     }
   }

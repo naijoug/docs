@@ -16,9 +16,9 @@ npx -y pnpm@8.15.9 run docs:clean-dev
 ## Layout
 
 - `.vuepress/config.ts`：VuePress 主配置，将 `base` 设为 `/docs/vuepress/`、`public` 指向 `web/shared/public/`，关闭全局 `shouldPrefetch`，注入 `noindex, nofollow` 与指向 Astro 主站的 `canonical`，并在 `onGenerated` 中修补本地搜索 worker 产物以兼容经典 Web Worker 加载。
-- `.vuepress/client.ts` 通过 `clientConfigFile` 加载，接入 `web/shared/components/` 并全局注册 `LearningCenter`、`PracticeDeck`、`AlgorithmLab`、`BinarySearchDemo`、`ReadingActions`、`RendererSwitcher`。搜索结果按完整页名、完整小标题、部分页名、其余命中依次显示，组内保留原有排序。
+- `.vuepress/client.ts` 通过 `clientConfigFile` 加载，接入 `web/shared/components/` 并全局注册 `LearningCenter`、`PracticeDeck`、`AlgorithmLab`、`BinarySearchDemo`、`ReadingActions` 与自定义 `VPIcon`。搜索结果按完整页名、完整小标题、部分页名、其余命中依次显示，组内保留原有排序。
 - 公共交互组件与公共静态资源已抽离到 `web/shared/components/` 与 `web/shared/public/`，由三套渲染器共享。
-- `.vuepress/theme/`：Theme Hope 导航、侧边栏、插件配置；顶层内容包括 knowledge sections、`awesome/`、`digest/` 与顶栏 `RendererSwitcher`。
+- `.vuepress/theme/`：Theme Hope 导航、侧边栏、插件配置；顶层内容包括 knowledge sections、`awesome/` 与 `digest/`。
 - `.vuepress/styles/`：Theme Hope 样式配置，被 `documents/.vuepress/styles` symlink 引用。
 - `.vuepress/dist/`、`.vuepress/.temp/`、`.vuepress/.cache/`：生成目录，已被忽略。
 
