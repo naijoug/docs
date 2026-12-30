@@ -4,7 +4,7 @@ import {
   resolveSectionSidebars,
   type ResolvedSidebarItem,
 } from "../../shared/build/navigation";
-import { formatRendererUrl, getRenderer } from "../../shared/site-meta";
+import { formatRendererUrl, getRenderer, SITE_TITLE } from "../../shared/site-meta";
 
 const ASTRO_RENDERER = getRenderer("astro");
 const docsDir = path.resolve(process.cwd(), "../../documents");
@@ -100,6 +100,10 @@ function flattenLinks(entries: StarlightSidebarEntry[]): Extract<StarlightSideba
 
 export const onRequest = defineRouteMiddleware((context) => {
   const route = context.locals.starlightRoute;
+  if (!route.id || route.id === "index") {
+    const titleTag = route.head.find((h) => h.tag === "title");
+    if (titleTag) titleTag.content = SITE_TITLE;
+  }
   const currentPathname = normalizePathname(context.url.pathname);
   const sections = getSections();
 

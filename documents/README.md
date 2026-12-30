@@ -1,14 +1,14 @@
 ---
 home: true
 icon: codex
-title: 文档库
+title: 0x00
 heroImage: /logo.svg
 bgImage: /assets/bg/hero-light.svg
 bgImageDark: /assets/bg/hero-dark.svg
 bgImageStyle:
   background-attachment: fixed
-heroText: 文档库
-tagline: 一个程序员的个人文档库
+heroText: 0x00
+tagline: 个人工程笔记与索引
 actions:
   - text: 文档目录
     icon: compass

@@ -69,7 +69,7 @@ const featureHighlights = [
 
       <div class="vp-hero-image">
         <div class="vp-image-bg" aria-hidden="true"></div>
-        <img :src="href('/logo.svg')" alt="文档库图标" width="210" height="210" class="vp-logo-img" />
+        <img :src="href('/logo.svg')" alt="0x00 图标" width="210" height="210" class="vp-logo-img" />
       </div>
     </section>
 

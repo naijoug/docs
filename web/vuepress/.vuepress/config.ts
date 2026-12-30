@@ -81,8 +81,8 @@ export default defineUserConfig({
   public: path.resolve(__dirname, "../../shared/public"),
 
   lang: "zh-CN",
-  title: "文档库",
-  description: "一个程序员的个人文档库",
+  title: "0x00",
+  description: "个人工程笔记与索引",
 
   bundler: viteBundler({
     viteOptions: {
