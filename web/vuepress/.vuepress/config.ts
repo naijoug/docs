@@ -49,6 +49,18 @@ export default defineUserConfig({
       page.frontmatter.permalink = "/interview/web/0x01.html";
       page.frontmatter.redirectFrom = "/interview/web/0x01.html.html";
     }
+    // Theme Hope HighlightSection injects highlights[].bgImage / bgImageDark verbatim into CSS
+    // without prepending `base`, so normalize root-relative `/assets/` paths here.
+    if (page.filePathRelative === "README.md" && Array.isArray(page.frontmatter.highlights)) {
+      for (const section of page.frontmatter.highlights as Record<string, unknown>[]) {
+        for (const key of ["bgImage", "bgImageDark"]) {
+          const val = section[key];
+          if (typeof val === "string" && val.startsWith("/") && !val.startsWith(base)) {
+            section[key] = base + val.slice(1);
+          }
+        }
+      }
+    }
     const logicalPath = page.filePathRelative
       ? fileToLogicalPath(page.filePathRelative)
       : page.path;

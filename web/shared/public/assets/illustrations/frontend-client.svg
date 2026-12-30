@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" fill="none">
+  <defs>
+    <linearGradient id="fe-frame" x1="12" y1="12" x2="468" y2="288" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#112731"/>
+    </linearGradient>
+    <radialGradient id="fe-glow" cx="320" cy="180" r="155" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="10" y="10" width="460" height="280" rx="22" fill="url(#fe-frame)" stroke="#2dd4bf" stroke-opacity="0.24" stroke-width="1.5"/>
+  <rect x="10" y="10" width="460" height="280" rx="22" fill="url(#fe-glow)"/>
+
+  <!-- Desktop Browser Frame -->
+  <rect x="30" y="34" width="308" height="214" rx="14" fill="#0b1322" stroke="#334155" stroke-width="1.4"/>
+  <rect x="30" y="34" width="308" height="30" rx="14" fill="#162338"/>
+  <rect x="30" y="52" width="308" height="12" fill="#162338"/>
+  <circle cx="48" cy="49" r="3.8" fill="#475569"/><circle cx="62" cy="49" r="3.8" fill="#475569"/><circle cx="76" cy="49" r="3.8" fill="#475569"/>
+  <rect x="96" y="42" width="160" height="14" rx="7" fill="#0b1322"/>
+  <text x="176" y="52" text-anchor="middle" fill="#64748b" font-family="ui-monospace, Menlo, monospace" font-size="9">web · vue · react · dom</text>
+
+  <!-- Sidebar & Component Grid inside Browser -->
+  <rect x="44" y="78" width="62" height="154" rx="8" fill="#111d30"/>
+  <rect x="52" y="90" width="46" height="8" rx="4" fill="#2dd4bf" fill-opacity="0.8"/>
+  <rect x="52" y="106" width="38" height="7" rx="3.5" fill="#334155"/>
+  <rect x="52" y="120" width="42" height="7" rx="3.5" fill="#334155"/>
+  <rect x="52" y="134" width="32" height="7" rx="3.5" fill="#334155"/>
+
+  <!-- Reactive component tree diagram -->
+  <rect x="118" y="78" width="204" height="82" rx="10" fill="#111d30" stroke="#1e293b"/>
+  <rect x="190" y="90" width="60" height="18" rx="6" fill="#0f766e"/>
+  <text x="220" y="102" text-anchor="middle" fill="#f0fdfa" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700">&lt;App /&gt;</text>
+  <path d="M220 108 L164 130 M220 108 L220 130 M220 108 L276 130" stroke="#2dd4bf" stroke-opacity="0.65" stroke-width="1.6"/>
+  <rect x="136" y="130" width="56" height="18" rx="6" fill="#1e293b" stroke="#2dd4bf" stroke-opacity="0.5"/>
+  <text x="164" y="142" text-anchor="middle" fill="#99f6e4" font-family="ui-monospace, Menlo, monospace" font-size="8.5">State</text>
+  <rect x="198" y="130" width="44" height="18" rx="6" fill="#1e293b" stroke="#fbbf24" stroke-opacity="0.6"/>
+  <text x="220" y="142" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, Menlo, monospace" font-size="8.5">View</text>
+  <rect x="248" y="130" width="56" height="18" rx="6" fill="#1e293b" stroke="#475569"/>
+  <text x="276" y="142" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="8.5">Layout</text>
+
+  <!-- Browser bottom UI wireframe cards -->
+  <rect x="118" y="172" width="96" height="60" rx="8" fill="#111d30"/>
+  <rect x="128" y="184" width="50" height="8" rx="4" fill="#5eead4" fill-opacity="0.65"/>
+  <rect x="128" y="199" width="74" height="6" rx="3" fill="#334155"/>
+  <rect x="128" y="211" width="60" height="6" rx="3" fill="#334155"/>
+
+  <rect x="226" y="172" width="96" height="60" rx="8" fill="#111d30"/>
+  <rect x="236" y="184" width="44" height="8" rx="4" fill="#fbbf24" fill-opacity="0.72"/>
+  <rect x="236" y="199" width="72" height="6" rx="3" fill="#334155"/>
+  <rect x="236" y="211" width="52" height="6" rx="3" fill="#334155"/>
+
+  <!-- Overlapping Sleek Mobile Client Device (iOS / Flutter) -->
+  <rect x="328" y="66" width="122" height="206" rx="22" fill="#09101d" stroke="#2dd4bf" stroke-opacity="0.65" stroke-width="1.8"/>
+  <rect x="371" y="76" width="36" height="5" rx="2.5" fill="#334155"/>
+  <text x="389" y="102" text-anchor="middle" fill="#99f6e4" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700">iOS · Flutter</text>
+  <!-- Mobile cards -->
+  <rect x="342" y="114" width="94" height="44" rx="10" fill="#132a33" stroke="#2dd4bf" stroke-opacity="0.4"/>
+  <text x="352" y="132" fill="#5eead4" font-family="ui-monospace, Menlo, monospace" font-size="9.5">120fps Render</text>
+  <rect x="352" y="140" width="74" height="6" rx="3" fill="#0f172a"/>
+  <rect x="352" y="140" width="58" height="6" rx="3" fill="#2dd4bf"/>
+
+  <rect x="342" y="168" width="94" height="42" rx="10" fill="#162338"/>
+  <circle cx="358" cy="189" r="8" fill="#fbbf24" fill-opacity="0.24" stroke="#fbbf24" stroke-width="1.4"/>
+  <rect x="372" y="182" width="52" height="6" rx="3" fill="#cbd5e1" fill-opacity="0.7"/>
+  <rect x="372" y="193" width="36" height="5" rx="2.5" fill="#64748b"/>
+
+  <rect x="342" y="220" width="94" height="32" rx="10" fill="#162338"/>
+  <circle cx="364" cy="236" r="4" fill="#2dd4bf"/>
+  <circle cx="389" cy="236" r="4" fill="#475569"/>
+  <circle cx="414" cy="236" r="4" fill="#475569"/>
+</svg>

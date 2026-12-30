@@ -66,6 +66,9 @@ def smoke_check(out: Path) -> None:
 
     astro_home = (out / "index.html").read_text(encoding="utf-8")
     assert "astro-home" in astro_home and "渲染版本对照" in astro_home, "Astro: missing AstroHome on root index.html"
+    assert "/docs/assets/illustrations/cs-fundamentals.svg" in astro_home, "Astro: missing custom home illustration"
+    assert (out / "assets/illustrations/cs-fundamentals.svg").is_file()
+    assert (out / "assets/bg/hero-dark.svg").is_file()
 
     astro_hub = (out / "learn/index.html").read_text(encoding="utf-8")
     assert "知识地图" in astro_hub, "Astro: missing LearningCenter SSR"
@@ -101,6 +104,12 @@ def smoke_check(out: Path) -> None:
     for term in ("二分", "查找", "双指针"):
         assert term in wt, f"VuePress: missing Chinese term {term!r} in slimsearch.worker.js"
     assert (vph / "knowledge.json").is_file(), "VuePress: missing knowledge.json"
+    vph_home = (vph / "index.html").read_text(encoding="utf-8")
+    assert "theme-hope-assets.vuejs.press" not in vph_home, "VuePress: legacy Theme Hope CDN background still present"
+    assert "font-awesome" not in vph_home and "fontawesome" not in vph_home, "VuePress: external FontAwesome CDN still loaded"
+    assert "nj-vp-icon" in vph_home, "VuePress: missing custom SVG VPIcon"
+    assert "/docs/vuepress/assets/illustrations/cs-fundamentals.svg" in vph_home, "VuePress: missing custom home illustration"
+
     vph_hub = (vph / "learn.html").read_text(encoding="utf-8")
     assert "知识地图" in vph_hub and "knowledge.json" not in vph_hub and "rs-trigger" in vph_hub
     assert 'name="robots" content="noindex, nofollow"' in vph_hub

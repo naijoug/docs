@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 520" width="1440" height="520" fill="none">
+  <defs>
+    <pattern id="sbd-lines" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M0 64 L64 0" stroke="#5eead4" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="sbd-g" cx="18%" cy="75%" r="48%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1440" height="520" fill="#0b1120"/>
+  <rect width="1440" height="520" fill="url(#sbd-lines)"/>
+  <rect width="1440" height="520" fill="url(#sbd-g)"/>
+</svg>

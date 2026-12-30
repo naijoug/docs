@@ -1,1 +1,20 @@
-// place your custom styles here
+// Custom inline SVG icon alignment for VuePress Theme Hope
+.nj-vp-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: -0.18em;
+}
+
+.nj-vp-icon .nj-svg-icon {
+  width: 1em;
+  height: 1em;
+  display: block;
+}
+
+.vp-highlight-image {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 18px;
+  box-shadow: 0 14px 36px rgba(2, 6, 23, 0.22);
+}

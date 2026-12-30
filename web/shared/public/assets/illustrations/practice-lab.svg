@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" fill="none">
+  <defs>
+    <linearGradient id="pr-frame" x1="12" y1="12" x2="468" y2="288" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#142b2d"/>
+    </linearGradient>
+    <radialGradient id="pr-glow" cx="230" cy="105" r="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="10" y="10" width="460" height="280" rx="22" fill="url(#pr-frame)" stroke="#2dd4bf" stroke-opacity="0.24" stroke-width="1.5"/>
+  <rect x="10" y="10" width="460" height="280" rx="22" fill="url(#pr-glow)"/>
+
+  <!-- Top Card: Sliding Window Array Interactive Trace -->
+  <rect x="30" y="30" width="420" height="122" rx="14" fill="#0b1322" stroke="#334155" stroke-width="1.2"/>
+  <text x="48" y="54" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="600">ALGORITHM LAB · SLIDING WINDOW (k = 3)</text>
+  <!-- Highlighted Window Bracket -->
+  <rect x="112" y="68" width="194" height="58" rx="10" fill="#14b8a6" fill-opacity="0.14" stroke="#2dd4bf" stroke-width="2"/>
+  <!-- Array Cells (6 uniform 50px cells, 14px gap) -->
+  <g font-family="ui-monospace, Menlo, monospace" text-anchor="middle">
+    <rect x="52" y="76" width="50" height="42" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="77" y="103" fill="#64748b" font-size="18" font-weight="700">4</text>
+
+    <rect x="120" y="76" width="50" height="42" rx="8" fill="#0f2f31" stroke="#2dd4bf"/>
+    <text x="145" y="103" fill="#f0fdfa" font-size="18" font-weight="700">2</text>
+
+    <rect x="184" y="76" width="50" height="42" rx="8" fill="#0f2f31" stroke="#2dd4bf"/>
+    <text x="209" y="103" fill="#f0fdfa" font-size="18" font-weight="700">2</text>
+
+    <rect x="248" y="76" width="50" height="42" rx="8" fill="#422006" stroke="#fbbf24" stroke-width="2"/>
+    <text x="273" y="103" fill="#fef3c7" font-size="18" font-weight="700">5</text>
+
+    <rect x="316" y="76" width="50" height="42" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="341" y="103" fill="#94a3b8" font-size="18" font-weight="700">1</text>
+
+    <rect x="380" y="76" width="50" height="42" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="405" y="103" fill="#94a3b8" font-size="18" font-weight="700">6</text>
+  </g>
+  <text x="240" y="142" text-anchor="middle" fill="#5eead4" font-family="ui-monospace, Menlo, monospace" font-size="10">max(window) = 5 · deque: [3 → 5]</text>
+
+  <!-- Bottom Left: Spaced Repetition Mastery Curve -->
+  <rect x="30" y="166" width="218" height="104" rx="14" fill="#0b1322" stroke="#334155" stroke-width="1.2"/>
+  <text x="46" y="189" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="600">SPACED REVIEW</text>
+  <path d="M48 244 C76 244, 82 212, 110 218 C138 224, 150 202, 178 205 C200 207, 214 196, 232 196" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="80" cy="224" r="4" fill="#fbbf24"/><circle cx="136" cy="215" r="4" fill="#2dd4bf"/><circle cx="186" cy="204" r="4" fill="#2dd4bf"/><circle cx="232" cy="196" r="4.5" fill="#5eead4"/>
+  <g fill="#64748b" font-family="ui-monospace, Menlo, monospace" font-size="9.5" text-anchor="middle">
+    <text x="54" y="260">1d</text>
+    <text x="96" y="260">3d</text>
+    <text x="138" y="260">7d</text>
+    <text x="182" y="260">14d</text>
+    <text x="226" y="260">30d</text>
+  </g>
+
+  <!-- Bottom Right: Problem Deck Status -->
+  <rect x="262" y="166" width="188" height="104" rx="14" fill="#0b1322" stroke="#334155" stroke-width="1.2"/>
+  <text x="278" y="189" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="600">PRACTICE DECK</text>
+  <rect x="278" y="200" width="156" height="24" rx="6" fill="#132a33"/>
+  <circle cx="292" cy="212" r="5" fill="#2dd4bf"/>
+  <text x="304" y="216" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="10">0026 · 双指针  ✓</text>
+  <rect x="278" y="232" width="156" height="24" rx="6" fill="#1e293b"/>
+  <circle cx="292" cy="244" r="5" fill="#fbbf24"/>
+  <text x="304" y="248" fill="#fde68a" font-family="ui-monospace, Menlo, monospace" font-size="10">0239 · 单调队列 ↻</text>
+</svg>

@@ -122,9 +122,9 @@ export default hopeTheme({
   },
 
   plugins: {
+    // 禁用 Theme Hope 自动加载外部 FontAwesome 图标集，改由 client.ts 中自定义几何 VPIcon 统一渲染
     icon: {
-      assets: "fontawesome",
-      // prefix: "fas fa-", // 设置图标前缀
+      assets: [],
     },
 
     // 本地全文搜索（基于 @vuepress/plugin-slimsearch，按 zh-CN Intl.Segmenter 分词）

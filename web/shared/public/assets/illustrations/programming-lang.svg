@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" fill="none">
+  <defs>
+    <linearGradient id="pl-frame" x1="16" y1="14" x2="464" y2="286" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172536"/>
+    </linearGradient>
+    <radialGradient id="pl-glow" cx="350" cy="95" r="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="10" y="10" width="460" height="280" rx="22" fill="url(#pl-frame)" stroke="#2dd4bf" stroke-opacity="0.24" stroke-width="1.5"/>
+  <rect x="10" y="10" width="460" height="280" rx="22" fill="url(#pl-glow)"/>
+  <!-- Multi-language IDE Window -->
+  <rect x="30" y="34" width="278" height="232" rx="14" fill="#0b1322" stroke="#334155" stroke-width="1.2"/>
+  <!-- Window chrome & language tabs -->
+  <rect x="30" y="34" width="278" height="36" rx="14" fill="#131f33"/>
+  <rect x="30" y="56" width="278" height="14" fill="#131f33"/>
+  <circle cx="48" cy="52" r="4" fill="#475569"/><circle cx="62" cy="52" r="4" fill="#475569"/><circle cx="76" cy="52" r="4" fill="#475569"/>
+  <rect x="94" y="42" width="50" height="22" rx="6" fill="#0f766e"/>
+  <text x="119" y="57" text-anchor="middle" fill="#f0fdfa" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">Swift</text>
+  <rect x="150" y="42" width="50" height="22" rx="6" fill="#1e293b"/>
+  <text x="175" y="57" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="10">Python</text>
+  <rect x="206" y="42" width="42" height="22" rx="6" fill="#1e293b"/>
+  <text x="227" y="57" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="10">TS</text>
+  <rect x="254" y="42" width="42" height="22" rx="6" fill="#1e293b"/>
+  <text x="275" y="57" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="10">Rust</text>
+  <!-- Syntax lines -->
+  <g font-family="ui-monospace, Menlo, monospace" font-size="11.5">
+    <text x="48" y="96" fill="#64748b">01</text>
+    <rect x="74" y="86" width="42" height="11" rx="4" fill="#2dd4bf" fill-opacity="0.78"/>
+    <rect x="122" y="86" width="68" height="11" rx="4" fill="#e2e8f0" fill-opacity="0.82"/>
+    <rect x="196" y="86" width="38" height="11" rx="4" fill="#fbbf24" fill-opacity="0.8"/>
+
+    <text x="48" y="122" fill="#64748b">02</text>
+    <rect x="88" y="112" width="56" height="11" rx="4" fill="#38bdf8" fill-opacity="0.72"/>
+    <rect x="150" y="112" width="94" height="11" rx="4" fill="#475569"/>
+
+    <text x="48" y="148" fill="#64748b">03</text>
+    <rect x="88" y="138" width="34" height="11" rx="4" fill="#2dd4bf" fill-opacity="0.7"/>
+    <rect x="128" y="138" width="76" height="11" rx="4" fill="#94a3b8" fill-opacity="0.55"/>
+    <rect x="210" y="138" width="48" height="11" rx="4" fill="#fbbf24" fill-opacity="0.72"/>
+
+    <text x="48" y="174" fill="#64748b">04</text>
+    <rect x="104" y="164" width="84" height="11" rx="4" fill="#5eead4" fill-opacity="0.45"/>
+    <rect x="194" y="164" width="42" height="11" rx="4" fill="#475569"/>
+
+    <text x="48" y="200" fill="#64748b">05</text>
+    <rect x="88" y="190" width="46" height="11" rx="4" fill="#2dd4bf" fill-opacity="0.75"/>
+    <rect x="140" y="190" width="72" height="11" rx="4" fill="#e2e8f0" fill-opacity="0.65"/>
+
+    <text x="48" y="226" fill="#64748b">06</text>
+    <rect x="74" y="216" width="24" height="11" rx="4" fill="#475569"/>
+  </g>
+  <rect x="48" y="238" width="242" height="16" rx="5" fill="#132a33"/>
+  <text x="58" y="249" fill="#5eead4" font-family="ui-monospace, Menlo, monospace" font-size="9.5">type-safe · zero-copy · concurrency</text>
+
+  <!-- Right Concept Stack: Types, Concurrency, Patterns -->
+  <path d="M308 98 L334 98 M308 156 L334 156 M308 214 L334 214" stroke="#2dd4bf" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="4 3"/>
+  <rect x="334" y="62" width="116" height="58" rx="12" fill="#0b1322" stroke="#2dd4bf" stroke-opacity="0.55" stroke-width="1.4"/>
+  <text x="392" y="87" text-anchor="middle" fill="#2dd4bf" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700">&lt;T&gt;</text>
+  <text x="392" y="106" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10.5">类型系统与泛型</text>
+
+  <rect x="334" y="132" width="116" height="58" rx="12" fill="#0b1322" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="1.4"/>
+  <text x="392" y="157" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">async / ∥</text>
+  <text x="392" y="176" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10.5">并发与内存模型</text>
+
+  <rect x="334" y="202" width="116" height="58" rx="12" fill="#0b1322" stroke="#475569" stroke-width="1.4"/>
+  <text x="392" y="227" text-anchor="middle" fill="#99f6e4" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">{ Pattern }</text>
+  <text x="392" y="246" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10.5">设计模式与规范</text>
+</svg>

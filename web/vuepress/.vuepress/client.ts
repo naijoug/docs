@@ -11,6 +11,7 @@ import PracticeDeck from "../../shared/components/PracticeDeck.vue";
 import ReadingActions from "../../shared/components/ReadingActions.vue";
 import RendererSwitcher from "../../shared/components/RendererSwitcher.vue";
 import { setDocsRuntime } from "../../shared/components/runtime";
+import { renderCustomIconSvg } from "../../shared/icons";
 import type { Knowledge } from "../../shared/components/learning";
 
 // Slimsearch separates Chinese query terms with spaces after segmentation.
@@ -80,8 +81,48 @@ const VuePressRendererSwitcher = defineComponent({
   },
 });
 
+const CustomVPIcon = defineComponent({
+  name: "VPIcon",
+  props: {
+    icon: { type: String, default: "" },
+    color: { type: String, default: undefined },
+    size: { type: [String, Number], default: undefined },
+    verticalAlign: { type: String, default: undefined },
+    sizing: { type: String, default: "height" },
+  },
+  setup(props) {
+    return () => {
+      if (!props.icon) return null;
+      if (/^(?:https?:)?\//.test(props.icon)) {
+        const src = props.icon.startsWith("/") ? withBase(props.icon) : props.icon;
+        return h("img", {
+          class: "vp-icon",
+          src,
+          alt: "",
+          "aria-hidden": "true",
+          "no-view": "",
+        });
+      }
+      const style: Record<string, string> = {};
+      if (props.color) style.color = props.color;
+      if (props.size) {
+        style["--icon-size"] = Number.isNaN(Number(props.size)) ? String(props.size) : `${props.size}px`;
+      }
+      if (props.verticalAlign) style["--icon-vertical-align"] = props.verticalAlign;
+      return h("span", {
+        class: "vp-icon nj-vp-icon",
+        "aria-hidden": "true",
+        sizing: props.sizing,
+        style,
+        innerHTML: renderCustomIconSvg(props.icon, 16, "nj-svg-icon"),
+      });
+    };
+  },
+});
+
 export default defineClientConfig({
   enhance({ app }) {
+    app.component("VPIcon", CustomVPIcon);
     app.component("LearningCenter", LearningCenter);
     app.component("PracticeDeck", PracticeDeck);
     app.component("AlgorithmLab", AlgorithmLab);

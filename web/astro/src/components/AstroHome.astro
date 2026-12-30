@@ -8,6 +8,7 @@ import {
   SITE_DESCRIPTION,
   SITE_TITLE,
 } from "../../../shared/site-meta";
+import { renderCustomIconSvg } from "../../../shared/icons";
 
 const renderer = getRenderer("astro");
 const href = (link: string) => formatRendererUrl(link, renderer);
@@ -15,54 +16,80 @@ const href = (link: string) => formatRendererUrl(link, renderer);
 
 <div class="astro-home">
   <section class="hero">
-    <img class="hero-logo" src={href("/logo.svg")} alt="文档库图标" width="84" height="84" />
-    <h1>{SITE_TITLE}</h1>
-    <p class="tagline">{SITE_DESCRIPTION}</p>
-    <div class="actions">
-      {
-        HOME_ACTIONS.map((act) => (
-          <a
-            href={act.external ? act.link : href(act.link)}
-            target={act.external ? "_blank" : undefined}
-            rel={act.external ? "noopener noreferrer" : undefined}
-            class:list={["action-btn", { primary: act.primary }]}
-          >
-            {act.text}
-          </a>
-        ))
-      }
-    </div>
-    <div class="renderers-bar" aria-label="多框架渲染版本对照">
-      <span class="renderers-label">渲染版本对照：</span>
-      {
-        RENDERERS.map((r) => (
-          <a
-            href={r.base}
-            class:list={["renderer-pill", { active: r.id === "astro" }]}
-            title={r.description}
-          >
-            <strong>{r.shortLabel}</strong>
-            <small>{r.id === "astro" ? "当前主站" : r.base.replace("/docs", "")}</small>
-          </a>
-        ))
-      }
+    <div class="hero-inner">
+      <img class="hero-logo" src={href("/logo.svg")} alt="文档库图标" width="92" height="92" />
+      <h1>{SITE_TITLE}</h1>
+      <p class="tagline">{SITE_DESCRIPTION}</p>
+      <div class="actions">
+        {
+          HOME_ACTIONS.map((act) => (
+            <a
+              href={act.external ? act.link : href(act.link)}
+              target={act.external ? "_blank" : undefined}
+              rel={act.external ? "noopener noreferrer" : undefined}
+              class:list={["action-btn", { primary: act.primary }]}
+            >
+              <Fragment set:html={renderCustomIconSvg(act.icon, 16, "btn-icon")} />
+              <span>{act.text}</span>
+            </a>
+          ))
+        }
+      </div>
+      <div class="renderers-bar" aria-label="多框架渲染版本对照">
+        <span class="renderers-label">渲染版本对照：</span>
+        {
+          RENDERERS.map((r) => (
+            <a
+              href={r.base}
+              rel="external"
+              class:list={["renderer-pill", { active: r.id === "astro" }]}
+              title={r.description}
+            >
+              <strong>{r.shortLabel}</strong>
+              <small>{r.id === "astro" ? "当前主站" : r.base.replace("/docs", "")}</small>
+            </a>
+          ))
+        }
+      </div>
     </div>
   </section>
 
   {
-    HOME_SECTIONS.map((group) => (
-      <section class="group-section">
-        <header class="group-head">
-          <h2>{group.header}</h2>
-          {group.description && <p>{group.description}</p>}
-        </header>
-        <div class="card-grid">
-          {group.items.map((item) => (
-            <a href={href(item.link)} class="card">
-              <strong>{item.title}</strong>
-              {item.description && <p>{item.description}</p>}
-            </a>
-          ))}
+    HOME_SECTIONS.map((group, idx) => (
+      <section class:list={["group-section", { reverse: idx % 2 === 1 }]}>
+        <div class="group-visual">
+          <img
+            src={href(group.illustration)}
+            alt={group.illustrationAlt}
+            width="480"
+            height="300"
+            loading={idx === 0 ? "eager" : "lazy"}
+            decoding="async"
+          />
+        </div>
+        <div class="group-body">
+          <header class="group-head">
+            <span class="group-icon">
+              <Fragment set:html={renderCustomIconSvg(group.icon, 20, "sec-icon")} />
+            </span>
+            <div>
+              <h2>{group.header}</h2>
+              {group.description && <p>{group.description}</p>}
+            </div>
+          </header>
+          <div class="card-grid">
+            {group.items.map((item) => (
+              <a href={href(item.link)} class="card">
+                <div class="card-top">
+                  <span class="card-icon">
+                    <Fragment set:html={renderCustomIconSvg(item.icon, 17, "item-icon")} />
+                  </span>
+                  <strong>{item.title}</strong>
+                </div>
+                {item.description && <p>{item.description}</p>}
+              </a>
+            ))}
+          </div>
         </div>
       </section>
     ))
@@ -71,28 +98,43 @@ const href = (link: string) => formatRendererUrl(link, renderer);
 
 <style>
   .astro-home {
-    max-width: 1120px;
+    max-width: 1140px;
     margin: 0 auto;
-    padding: 1rem 0 3rem;
+    padding: 0.5rem 0 3.5rem;
   }
   .hero {
+    position: relative;
     text-align: center;
-    padding: 1rem 0 2.2rem;
-    border-bottom: 1px solid var(--sl-color-hairline);
+    padding: 2.5rem 1.5rem 2.4rem;
+    border-radius: 22px;
+    border: 1px solid var(--sl-color-hairline);
+    background-image: url("/docs/assets/bg/hero-dark.svg");
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+  }
+  :global(:root[data-theme="light"]) .hero {
+    background-image: url("/docs/assets/bg/hero-light.svg");
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 1;
   }
   .hero-logo {
     margin: 0 auto 1rem;
     display: block;
+    filter: drop-shadow(0 10px 24px rgba(15, 118, 110, 0.25));
   }
   .hero h1 {
     font-size: clamp(2rem, 4vw, 3rem);
     font-weight: 800;
     margin: 0;
     line-height: 1.2;
+    letter-spacing: -0.02em;
   }
   .tagline {
-    margin: 0.75rem auto 1.4rem;
-    font-size: 1.08rem;
+    margin: 0.7rem auto 1.45rem;
+    font-size: 1.06rem;
     color: var(--sl-color-gray-2);
   }
   .actions {
@@ -104,18 +146,21 @@ const href = (link: string) => formatRendererUrl(link, renderer);
   .action-btn {
     display: inline-flex;
     align-items: center;
-    padding: 0.55rem 1.15rem;
+    gap: 0.45rem;
+    padding: 0.55rem 1.12rem;
     border-radius: 999px;
     border: 1px solid var(--sl-color-gray-5);
+    background: color-mix(in srgb, var(--sl-color-bg) 82%, transparent);
     font-weight: 600;
-    font-size: 0.94rem;
+    font-size: 0.92rem;
     color: var(--sl-color-text);
     text-decoration: none;
-    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
   }
   .action-btn:hover {
     border-color: var(--sl-color-accent);
     color: var(--sl-color-accent-high);
+    transform: translateY(-1px);
   }
   .action-btn.primary {
     background: var(--sl-color-accent);
@@ -133,7 +178,7 @@ const href = (link: string) => formatRendererUrl(link, renderer);
     justify-content: center;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
   }
   .renderers-label {
     color: var(--sl-color-gray-3);
@@ -145,37 +190,76 @@ const href = (link: string) => formatRendererUrl(link, renderer);
     padding: 0.25rem 0.65rem;
     border-radius: 8px;
     border: 1px solid var(--sl-color-hairline);
+    background: color-mix(in srgb, var(--sl-color-bg) 78%, transparent);
     color: var(--sl-color-text);
     text-decoration: none;
   }
   .renderer-pill:hover,
   .renderer-pill.active {
     border-color: var(--sl-color-accent);
-    background: color-mix(in srgb, var(--sl-color-accent) 10%, transparent);
+    background: color-mix(in srgb, var(--sl-color-accent) 12%, transparent);
   }
   .renderer-pill small {
     color: var(--sl-color-gray-3);
   }
   .group-section {
-    margin-top: 2.3rem;
+    margin-top: 3rem;
+    padding-top: 2.2rem;
+    border-top: 1px solid var(--sl-color-hairline);
+    display: grid;
+    grid-template-columns: minmax(260px, 400px) 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+  .group-section.reverse {
+    grid-template-columns: 1fr minmax(260px, 400px);
+  }
+  .group-section.reverse .group-visual {
+    order: 2;
+  }
+  .group-visual img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 18px;
+    box-shadow: 0 14px 36px rgba(2, 6, 23, 0.22);
+  }
+  .group-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 1.05rem;
+  }
+  .group-icon {
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--sl-color-accent-high);
+    background: color-mix(in srgb, var(--sl-color-accent) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--sl-color-accent) 28%, transparent);
   }
   .group-head h2 {
     font-size: 1.35rem;
-    margin: 0 0 0.3rem;
+    margin: 0 0 0.25rem;
+    line-height: 1.3;
   }
   .group-head p {
-    margin: 0 0 1rem;
+    margin: 0;
     color: var(--sl-color-gray-2);
-    font-size: 0.94rem;
+    font-size: 0.92rem;
   }
   .card-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 0.85rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
   }
   .card {
     display: block;
-    padding: 1.05rem 1.15rem;
+    padding: 0.95rem 1.05rem;
     border-radius: 12px;
     border: 1px solid var(--sl-color-hairline);
     background: var(--sl-color-bg-nav);
@@ -187,16 +271,45 @@ const href = (link: string) => formatRendererUrl(link, renderer);
     border-color: var(--sl-color-accent);
     transform: translateY(-2px);
   }
-  .card strong {
-    display: block;
-    font-size: 1rem;
+  .card-top {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     margin-bottom: 0.35rem;
+  }
+  .card-icon {
+    display: inline-flex;
+    align-items: center;
+    color: var(--sl-color-accent);
+    flex-shrink: 0;
+  }
+  .card strong {
+    font-size: 0.96rem;
     color: var(--sl-color-white);
   }
   .card p {
     margin: 0;
-    font-size: 0.88rem;
+    font-size: 0.85rem;
     line-height: 1.5;
     color: var(--sl-color-gray-2);
+  }
+  @media (max-width: 860px) {
+    .group-section,
+    .group-section.reverse {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    .group-section.reverse .group-visual {
+      order: 0;
+    }
+    .group-visual img {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+  }
+  @media (max-width: 540px) {
+    .card-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

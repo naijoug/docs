@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 520" width="1440" height="520" fill="none">
+  <defs>
+    <pattern id="sad-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#5eead4" fill-opacity="0.09"/>
+    </pattern>
+    <radialGradient id="sad-g" cx="85%" cy="25%" r="50%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1440" height="520" fill="#0f172a"/>
+  <rect width="1440" height="520" fill="url(#sad-dots)"/>
+  <rect width="1440" height="520" fill="url(#sad-g)"/>
+</svg>
